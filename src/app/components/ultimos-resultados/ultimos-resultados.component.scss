@@ -409,6 +409,10 @@
    MOBILE
 ========================================= */
 
+/* =========================================
+   MOBILE
+========================================= */
+
 @media (max-width: 768px) {
 
   .results {
@@ -448,7 +452,7 @@
   .result {
     min-height: 130px;
 
-    grid-template-columns: 55px 1fr 45px;
+    grid-template-columns: 55px minmax(0, 1fr) 45px;
 
     gap: 10px;
 
@@ -464,26 +468,73 @@
 
 
   .result-teams {
-    grid-template-columns: 1fr 70px 1fr;
+    grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr);
+
+    gap: 10px;
+
+    min-width: 0;
+  }
+
+
+  .team {
+    min-width: 0;
+  }
+
+
+  .team-player {
+    display: flex;
+
+    align-items: center;
 
     gap: 8px;
+
+    min-width: 0;
+  }
+
+
+  .team-home .team-player {
+    justify-content: flex-end;
+  }
+
+
+  .team-away .team-player {
+    justify-content: flex-start;
   }
 
 
   .team-name {
+    min-width: 0;
+
     font-size: 15px;
 
-    letter-spacing: -0.5px;
+    font-weight: 900;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.3px;
+
+    overflow-wrap: anywhere;
+  }
+
+
+  .team-logo {
+    width: 30px;
+
+    height: 30px;
+
+    flex: 0 0 30px;
+
+    object-fit: contain;
   }
 
 
   .score {
-    gap: 5px;
+    gap: 4px;
   }
 
 
   .score strong {
-    min-width: 22px;
+    min-width: 20px;
 
     font-size: 30px;
   }

@@ -585,15 +585,15 @@
     para evitar que a tabela fique espremida.
   */
 
-  .table-header {
-    grid-template-columns:
-      35px
-      minmax(120px, 1fr)
-      45px
-      55px;
+ .table-header {
+  grid-template-columns:
+    35px
+    minmax(120px, 1fr)
+    45px
+    55px;
 
-    padding: 0 12px 15px;
-  }
+  padding: 0 12px 15px;
+}
 
 
   .table-header span:nth-child(4),
@@ -605,18 +605,18 @@
 
 
   .standing-row {
-    grid-template-columns:
-      35px
-      minmax(120px, 1fr)
-      45px
-      55px;
+  grid-template-columns:
+    40px
+    minmax(120px, 1fr)
+    45px
+    55px;
 
-    min-height: 70px;
+  min-height: 70px;
 
-    padding: 0 12px;
+  padding: 0 12px;
 
-    font-size: 10px;
-  }
+  font-size: 10px;
+}
 
 
   .standing-row span:nth-child(4),
@@ -634,49 +634,44 @@
   }
 
 
-  .player {
-    gap: 8px;
-  }
+  .team-position-logo {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+}
 
 
-  .player-name {
-    font-size: 11px;
+.team-position-logo .team-logo {
+  width: 30px;
 
-    white-space: nowrap;
+  height: 30px;
 
-    overflow: hidden;
+  object-fit: contain;
 
-    text-overflow: ellipsis;
-  }
-
-
-  .player-status {
-    display: none;
-  }
+  flex: 0 0 30px;
+}
 
 
-  .standing-row.leader .player-name {
-    font-size: 12px;
-  }
+.player {
+  gap: 12px;
+
+  min-width: 0;
+}
 
 
-  .points {
-    font-size: 18px;
-  }
+.player-name {
+  min-width: 0;
 
+  font-size: 11px;
 
-  .standings-footer {
-    flex-direction: column;
+  white-space: nowrap;
 
-    align-items: flex-start;
+  overflow: hidden;
 
-    gap: 25px;
-  }
-
-
-  .standings-footer > span {
-    line-height: 1.6;
-  }
+  text-overflow: ellipsis;
+}
 
 }
 
