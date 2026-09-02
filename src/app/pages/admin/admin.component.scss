@@ -1,0 +1,984 @@
+.admin {
+
+  min-height: 100vh;
+
+  background: #090909;
+
+  color: #ffffff;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.admin-header {
+
+  min-height: 82px;
+
+  padding: 0 6vw;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  border-bottom: 1px solid #242424;
+
+}
+
+
+.brand {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+}
+
+
+.brand-mark {
+
+  width: 48px;
+
+  height: 48px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: #ffffff;
+
+  color: #000000;
+
+  font-size: 18px;
+
+  font-weight: 900;
+
+  letter-spacing: -1px;
+
+}
+
+
+.brand-info {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+
+}
+
+
+.brand-info span {
+
+  font-size: 10px;
+
+  letter-spacing: 3px;
+
+  color: #777777;
+
+}
+
+
+.brand-info strong {
+
+  font-size: 14px;
+
+  letter-spacing: 1px;
+
+}
+
+
+.header-right {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 35px;
+
+}
+
+
+.season {
+
+  font-size: 10px;
+
+  color: #777777;
+
+  letter-spacing: 2px;
+
+}
+
+
+.back-site {
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 11px;
+
+  letter-spacing: 1px;
+
+  font-weight: 700;
+
+  transition: 0.2s ease;
+
+}
+
+
+.back-site span {
+
+  margin-left: 10px;
+
+  font-size: 18px;
+
+}
+
+
+.back-site:hover {
+
+  opacity: 0.6;
+
+}
+
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.admin-content {
+
+  width: min(1400px, 88%);
+
+  margin: 0 auto;
+
+  padding: 80px 0 50px;
+
+}
+
+
+/* =========================================
+   WELCOME
+========================================= */
+
+.welcome {
+
+  display: grid;
+
+  grid-template-columns: 1fr 420px;
+
+  gap: 80px;
+
+  align-items: end;
+
+  margin-bottom: 65px;
+
+}
+
+
+.eyebrow {
+
+  display: block;
+
+  margin-bottom: 15px;
+
+  font-size: 10px;
+
+  letter-spacing: 4px;
+
+  color: #777777;
+
+}
+
+
+.welcome h1 {
+
+  margin: 0;
+
+  font-size: clamp(52px, 7vw, 100px);
+
+  line-height: 0.85;
+
+  letter-spacing: -5px;
+
+  font-weight: 900;
+
+}
+
+
+.welcome h1 strong {
+
+  display: block;
+
+  color: #777777;
+
+}
+
+
+.welcome p {
+
+  margin: 0;
+
+  color: #888888;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+
+  max-width: 400px;
+
+}
+
+
+/* =========================================
+   OVERVIEW
+========================================= */
+
+.overview {
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  border-top: 1px solid #292929;
+
+  border-bottom: 1px solid #292929;
+
+  margin-bottom: 80px;
+
+}
+
+
+.overview-card {
+
+  min-height: 150px;
+
+  padding: 25px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  border-right: 1px solid #292929;
+
+}
+
+
+.overview-card:last-child {
+
+  border-right: none;
+
+}
+
+
+.card-number {
+
+  font-size: 10px;
+
+  color: #555555;
+
+  letter-spacing: 2px;
+
+}
+
+
+.card-info {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+}
+
+
+.card-info strong {
+
+  font-size: 48px;
+
+  line-height: 1;
+
+  font-weight: 900;
+
+}
+
+
+.card-info span {
+
+  font-size: 9px;
+
+  letter-spacing: 2px;
+
+  color: #777777;
+
+}
+
+
+.overview-card.highlight .card-info strong {
+
+  color: #ffffff;
+
+}
+
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.section-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 30px;
+
+}
+
+
+.section-header > div {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+}
+
+
+.section-number {
+
+  font-size: 11px;
+
+  color: #777777;
+
+}
+
+
+.section-label {
+
+  font-size: 11px;
+
+  letter-spacing: 3px;
+
+  font-weight: 700;
+
+}
+
+
+.section-status {
+
+  font-size: 9px;
+
+  color: #555555;
+
+  letter-spacing: 2px;
+
+}
+
+
+/* =========================================
+   MODULES
+========================================= */
+
+.modules-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 2px;
+
+}
+
+
+.module-card {
+
+  min-height: 320px;
+
+  padding: 32px;
+
+  background: #111111;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+
+}
+
+
+.module-card:hover {
+
+  background: #181818;
+
+  transform: translateY(-3px);
+
+}
+
+
+.module-top {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+}
+
+
+.module-number {
+
+  font-size: 10px;
+
+  color: #555555;
+
+  letter-spacing: 2px;
+
+}
+
+
+.module-icon {
+
+  width: 42px;
+
+  height: 42px;
+
+  border: 1px solid #333333;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+}
+
+
+.module-content {
+
+  margin-top: 30px;
+
+}
+
+
+.module-content > span {
+
+  font-size: 9px;
+
+  letter-spacing: 3px;
+
+  color: #666666;
+
+}
+
+
+.module-content h2 {
+
+  margin: 10px 0 15px;
+
+  font-size: 34px;
+
+  letter-spacing: -1px;
+
+}
+
+
+.module-content p {
+
+  max-width: 430px;
+
+  margin: 0;
+
+  color: #777777;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+
+}
+
+
+.module-footer {
+
+  padding-top: 25px;
+
+  border-top: 1px solid #242424;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+}
+
+
+.module-footer span {
+
+  font-size: 9px;
+
+  letter-spacing: 2px;
+
+  color: #888888;
+
+}
+
+
+.module-footer strong {
+
+  font-size: 22px;
+
+  font-weight: 400;
+
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+.system-status {
+
+  margin-top: 70px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #242424;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 30px;
+
+  font-size: 9px;
+
+  color: #555555;
+
+  letter-spacing: 2px;
+
+}
+
+
+.status-indicator {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: #888888;
+
+}
+
+
+.dot {
+
+  width: 7px;
+
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+}
+
+
+/* =========================================
+   RESPONSIVO
+========================================= */
+
+@media (max-width: 900px) {
+
+  .admin-header {
+
+    padding: 0 5%;
+
+  }
+
+
+  .season {
+
+    display: none;
+
+  }
+
+
+  .admin-content {
+
+    width: 90%;
+
+    padding-top: 55px;
+
+  }
+
+
+  .welcome {
+
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+
+  }
+
+
+  .overview {
+
+    grid-template-columns: repeat(2, 1fr);
+
+  }
+
+
+  .overview-card:nth-child(2) {
+
+    border-right: none;
+
+  }
+
+
+  .modules-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .admin-header {
+
+    min-height: 70px;
+
+  }
+
+
+  .brand-mark {
+
+    width: 40px;
+
+    height: 40px;
+
+    font-size: 15px;
+
+  }
+
+
+  .brand-info strong {
+
+    font-size: 11px;
+
+  }
+
+
+  .brand-info span {
+
+    font-size: 8px;
+
+  }
+
+
+  .back-site {
+
+    font-size: 0;
+
+  }
+
+
+  .back-site span {
+
+    font-size: 20px;
+
+  }
+
+
+  .welcome {
+
+    margin-bottom: 45px;
+
+  }
+
+
+  .welcome h1 {
+
+    font-size: 58px;
+
+    letter-spacing: -4px;
+
+  }
+
+
+  .overview {
+
+    grid-template-columns: 1fr 1fr;
+
+  }
+
+
+  .overview-card {
+
+    min-height: 120px;
+
+    padding: 18px;
+
+  }
+
+
+  .card-info strong {
+
+    font-size: 36px;
+
+  }
+
+
+  .modules-grid {
+
+    gap: 1px;
+
+  }
+
+
+  .module-card {
+
+    min-height: 280px;
+
+    padding: 24px;
+
+  }
+
+
+  .module-content h2 {
+
+    font-size: 28px;
+
+  }
+
+
+  .system-status {
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+  }
+
+}
+
+
+
+
+/* =========================================
+   BLOQUEIO ADMINISTRATIVO
+========================================= */
+
+.admin-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+}
+
+.admin-lock-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.88);
+
+  backdrop-filter: blur(6px);
+}
+
+.admin-lock-modal {
+  position: relative;
+  z-index: 1;
+
+  width: min(420px, 100%);
+
+  padding: 42px 36px;
+
+  background: #111;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.6);
+
+  text-align: center;
+}
+
+.lock-number {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  margin-bottom: 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.lock-label {
+  display: block;
+
+  margin-bottom: 10px;
+
+  font-size: 11px;
+  letter-spacing: 3px;
+  opacity: 0.55;
+}
+
+.admin-lock-modal h2 {
+  margin: 0;
+
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+
+.admin-lock-modal h2 strong {
+  display: block;
+}
+
+.admin-lock-modal p {
+  margin: 18px 0 28px;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  opacity: 0.6;
+}
+
+.admin-lock-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-lock-modal input {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 15px 16px;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  color: #fff;
+
+  font-size: 14px;
+  letter-spacing: 3px;
+
+  text-align: center;
+
+  outline: none;
+
+  transition: border-color 0.2s ease;
+}
+
+.admin-lock-modal input:focus {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.admin-lock-modal input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 2px;
+}
+
+.admin-lock-modal button {
+  width: 100%;
+
+  padding: 15px 16px;
+
+  border: 0;
+
+  background: #fff;
+  color: #111;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  cursor: pointer;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.admin-lock-modal button:hover:not(:disabled) {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.admin-lock-modal button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lock-error {
+  margin-top: 16px;
+
+  color: #ff6b6b;
+
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.lock-footer {
+  display: block;
+
+  margin-top: 28px;
+
+  font-size: 9px;
+  letter-spacing: 2px;
+
+  opacity: 0.35;
+}

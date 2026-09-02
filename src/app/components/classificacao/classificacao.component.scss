@@ -1,0 +1,688 @@
+.standings {
+  position: relative;
+
+  padding: 140px 5%;
+
+  background: #080808;
+
+  color: #ffffff;
+
+  overflow: hidden;
+}
+
+
+.standings-container {
+  width: 100%;
+
+  max-width: 1200px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.section-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 80px;
+}
+
+
+.section-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+}
+
+
+.section-number {
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  opacity: 0.35;
+}
+
+
+.section-label {
+  position: relative;
+
+  padding-left: 35px;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 5px;
+
+  opacity: 0.6;
+}
+
+
+.section-label::before {
+  content: '';
+
+  position: absolute;
+
+  left: 0;
+
+  top: 50%;
+
+  width: 22px;
+
+  height: 1px;
+
+  background: #ffffff;
+
+  opacity: 0.5;
+}
+
+
+.section-status {
+  font-size: 8px;
+
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  opacity: 0.3;
+}
+
+
+/* =========================================
+   INTRO
+========================================= */
+
+.standings-intro {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: 60px;
+
+  margin-bottom: 70px;
+}
+
+
+.intro-label {
+  display: block;
+
+  margin-bottom: 20px;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 4px;
+
+  opacity: 0.35;
+}
+
+
+.standings-intro h2 {
+  margin: 0;
+
+  font-size: clamp(45px, 6vw, 80px);
+
+  font-weight: 900;
+
+  line-height: 0.88;
+
+  letter-spacing: -4px;
+}
+
+
+.standings-intro h2 strong {
+  opacity: 0.3;
+}
+
+
+.standings-intro p {
+  max-width: 320px;
+
+  margin: 0;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+
+  color: rgba(255, 255, 255, 0.45);
+}
+
+
+/* =========================================
+   LEGENDA
+========================================= */
+
+.qualification-info {
+  display: flex;
+
+  gap: 35px;
+
+  margin-bottom: 30px;
+}
+
+
+.qualification-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  opacity: 0.55;
+}
+
+
+.qualification-line {
+  width: 18px;
+
+  height: 2px;
+
+  background: #ffffff;
+}
+
+
+.qualification-item.eliminated {
+  opacity: 0.2;
+}
+
+
+.qualification-item.eliminated .qualification-line {
+  opacity: 0.4;
+}
+
+
+/* =========================================
+   CABEÇALHO DA TABELA
+========================================= */
+
+.table-header {
+  display: grid;
+
+  grid-template-columns:
+    70px
+    minmax(200px, 1fr)
+    repeat(5, 55px)
+    70px;
+
+  align-items: center;
+
+  padding: 0 25px 15px;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  opacity: 0.25;
+}
+
+
+.table-header .col-player {
+  text-align: left;
+}
+
+
+.table-header .col-points {
+  text-align: right;
+}
+
+
+/* =========================================
+   LINHAS
+========================================= */
+
+.standings-table {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+.standing-row {
+  min-height: 85px;
+
+  display: grid;
+
+  grid-template-columns:
+    70px
+    minmax(200px, 1fr)
+    repeat(5, 55px)
+    70px;
+
+  align-items: center;
+
+  padding: 0 25px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  transition:
+    background 0.25s ease,
+    padding 0.25s ease;
+}
+
+
+.standing-row:last-child {
+  border-bottom: none;
+}
+
+
+.standing-row:hover {
+  padding-left: 35px;
+
+  padding-right: 35px;
+
+  background: rgba(255, 255, 255, 0.025);
+}
+
+
+/* =========================================
+   POSIÇÃO
+========================================= */
+
+.position {
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  opacity: 0.35;
+}
+
+
+/* =========================================
+   JOGADOR
+========================================= */
+
+.player {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+}
+
+
+.player-name {
+  font-size: 13px;
+
+  font-weight: 900;
+
+  letter-spacing: 0.5px;
+}
+
+
+.player-status {
+  padding: 4px 7px;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  font-size: 6px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  opacity: 0.4;
+}
+
+
+/* =========================================
+   LÍDER
+========================================= */
+
+.standing-row.leader {
+  min-height: 100px;
+
+  background: rgba(255, 255, 255, 0.035);
+}
+
+
+.standing-row.leader .position {
+  opacity: 1;
+}
+
+
+.standing-row.leader .player-name {
+  font-size: 16px;
+}
+
+
+/* =========================================
+   PONTOS
+========================================= */
+
+.points {
+  font-size: 22px;
+
+  font-weight: 900;
+
+  text-align: right;
+
+  letter-spacing: -1px;
+}
+
+
+/* =========================================
+   ÚLTIMO CLASSIFICADO
+========================================= */
+
+.qualified-last {
+  border-bottom: none;
+}
+
+
+.qualified-last .position {
+  opacity: 0.8;
+}
+
+
+/* =========================================
+   DIVISOR
+========================================= */
+
+.qualification-divider {
+  position: relative;
+
+  height: 35px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: #080808;
+
+  border-top: 1px dashed rgba(255, 255, 255, 0.25);
+
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+}
+
+
+.qualification-divider span {
+  padding: 0 20px;
+
+  background: #080808;
+
+  font-size: 7px;
+
+  font-weight: 900;
+
+  letter-spacing: 3px;
+
+  opacity: 0.35;
+}
+
+
+/* =========================================
+   ELIMINADOS
+========================================= */
+
+.eliminated-row {
+  opacity: 0.35;
+}
+
+
+.eliminated-row:hover {
+  opacity: 0.7;
+}
+
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.standings-footer {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 30px;
+
+  padding-top: 30px;
+}
+
+
+.standings-footer > span {
+  font-size: 7px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  opacity: 0.25;
+}
+
+
+.standings-footer button {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #ffffff;
+
+  font-size: 9px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  cursor: pointer;
+
+  transition: opacity 0.25s ease;
+}
+
+
+.standings-footer button span {
+  font-size: 18px;
+
+  transition: transform 0.25s ease;
+}
+
+
+.standings-footer button:hover {
+  opacity: 0.6;
+}
+
+
+.standings-footer button:hover span {
+  transform: translateX(5px);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .standings {
+    padding: 100px 20px;
+  }
+
+
+  .section-header {
+    margin-bottom: 55px;
+  }
+
+
+  .section-status {
+    display: none;
+  }
+
+
+  .standings-intro {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 30px;
+
+    margin-bottom: 50px;
+  }
+
+
+  .standings-intro h2 {
+    font-size: 48px;
+
+    letter-spacing: -3px;
+  }
+
+
+  .standings-intro p {
+    max-width: 100%;
+  }
+
+
+  .qualification-info {
+    flex-direction: column;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+  }
+
+
+  /*
+    No celular escondemos algumas estatísticas
+    para evitar que a tabela fique espremida.
+  */
+
+  .table-header {
+    grid-template-columns:
+      35px
+      minmax(120px, 1fr)
+      45px
+      55px;
+
+    padding: 0 12px 15px;
+  }
+
+
+  .table-header span:nth-child(4),
+  .table-header span:nth-child(5),
+  .table-header span:nth-child(6),
+  .table-header span:nth-child(7) {
+    display: none;
+  }
+
+
+  .standing-row {
+    grid-template-columns:
+      35px
+      minmax(120px, 1fr)
+      45px
+      55px;
+
+    min-height: 70px;
+
+    padding: 0 12px;
+
+    font-size: 10px;
+  }
+
+
+  .standing-row span:nth-child(4),
+  .standing-row span:nth-child(5),
+  .standing-row span:nth-child(6),
+  .standing-row span:nth-child(7) {
+    display: none;
+  }
+
+
+  .standing-row:hover {
+    padding-left: 15px;
+
+    padding-right: 15px;
+  }
+
+
+  .player {
+    gap: 8px;
+  }
+
+
+  .player-name {
+    font-size: 11px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+  }
+
+
+  .player-status {
+    display: none;
+  }
+
+
+  .standing-row.leader .player-name {
+    font-size: 12px;
+  }
+
+
+  .points {
+    font-size: 18px;
+  }
+
+
+  .standings-footer {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 25px;
+  }
+
+
+  .standings-footer > span {
+    line-height: 1.6;
+  }
+
+}
+
+.team-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+}

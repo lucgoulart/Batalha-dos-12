@@ -1,0 +1,134 @@
+<div class="home">
+
+  <header class="header">
+    <div class="logo">
+      <span class="logo-f12">F12</span>
+      <span class="logo-subtitle">FIFA 26 LEAGUE</span>
+    </div>
+
+    <button
+      class="menu-button"
+      type="button"
+      aria-label="Abrir menu"
+      (click)="abrirMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <nav class="menu" [class.menu-aberto]="menuAberto">
+
+  <div class="menu-header">
+
+    <div class="logo">
+      <span class="logo-f12">F12</span>
+      <span class="logo-subtitle">FIFA 26 LEAGUE</span>
+    </div>
+
+    <button
+      class="menu-close"
+      type="button"
+      aria-label="Fechar menu"
+      (click)="fecharMenu()"
+    >
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+
+  <div class="menu-content">
+
+    <a href="#" (click)="fecharMenu()">
+      <span class="menu-number">01</span>
+      <span style="font-size: 25px;">INÍCIO</span>
+    </a>
+
+    <a href="/classificacao-geral" (click)="fecharMenu()">
+      <span class="menu-number">02</span>
+      <span style="font-size: 25px;" >CLASSIFICAÇÃO</span>
+    </a>
+
+    <a href="/partidas" (click)="fecharMenu()">
+      <span class="menu-number">03</span>
+      <span style="font-size: 25px;">PARTIDAS</span>
+    </a>
+
+    <a href="/jogadores" (click)="fecharMenu()">
+      <span class="menu-number">04</span>
+      <span style="font-size: 25px;" >JOGADORES</span>
+    </a>
+
+    <a href="/f12-news-geral" (click)="fecharMenu()">
+      <span class="menu-number">05</span>
+      <span style="font-size: 25px;">F12 NEWS</span>
+    </a>
+
+    <a href="/regulamento" (click)="fecharMenu()">
+      <span class="menu-number">06</span>
+      <span style="font-size: 25px;">REGULAMENTO</span>
+    </a>
+
+    <div>
+      <button>
+        <a href="/admin" style="padding: 0px !important; font-size: 12px !important; color: #000 !important; font-weight: 100 !important; letter-spacing: 0px !important;">Acesso Administrativo</a>
+      </button>
+    </div>
+
+  </div>
+
+</nav>
+
+ <main class="hero">
+
+  <div class="hero-background"></div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-background-number">12</div>
+
+  <div class="hero-content">
+
+    <span class="eyebrow">FIFA 26 LEAGUE</span>
+
+    <h1>
+      BATALHA
+      <strong>DOS 12</strong>
+    </h1>
+
+    <div class="hero-line"></div>
+
+    <p class="description">
+      12 jogadores
+      <span>•</span>
+      1 campeão
+    </p>
+
+    <button class="cta-button" type="button" routerLink="/classificacao-geral">
+      <span>VER CAMPEONATO</span>
+      <span class="arrow">→</span>
+    </button>
+
+  </div>
+
+  <div class="hero-bottom">
+
+    <span>F12</span>
+
+    <span>SEASON 01</span>
+
+    <span>2026</span>
+
+  </div>
+
+</main>
+
+<app-o-campeonato></app-o-campeonato>
+<app-proximas-partidas></app-proximas-partidas>
+<app-ultimos-resultados></app-ultimos-resultados>
+<app-classificacao></app-classificacao>
+<app-f12-news></app-f12-news>
+
+</div>

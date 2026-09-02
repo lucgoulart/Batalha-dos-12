@@ -1,0 +1,315 @@
+<section class="results">
+
+  <div class="results-container">
+
+<!-- ===================================================== -->
+<!-- CABEÇALHO -->
+<!-- ===================================================== -->
+
+<div class="section-header">
+
+  <div class="section-title">
+
+    <span class="section-number">
+      03
+    </span>
+
+    <span class="section-label">
+      ÚLTIMOS RESULTADOS
+    </span>
+
+  </div>
+
+
+  <span class="section-status">
+    PARTIDAS FINALIZADAS
+  </span>
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- RODADA -->
+<!-- ===================================================== -->
+
+<div class="round-header">
+
+  <div>
+
+    <span class="round-label">
+      RESULTADOS RECENTES
+    </span>
+
+    <h2>
+      RODADA
+
+      <strong>
+        {{ rodadaAtual | number:'2.0-0' }}
+      </strong>
+    </h2>
+
+  </div>
+
+
+  <span
+    class="round-date"
+    *ngIf="possuiResultados"
+  >
+    {{ getDataRodada() }}
+  </span>
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- CARREGANDO -->
+<!-- ===================================================== -->
+
+<div
+  class="results-loading"
+  *ngIf="carregando"
+>
+
+  CARREGANDO RESULTADOS...
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- SEM RESULTADOS -->
+<!-- ===================================================== -->
+
+<div
+  class="no-results"
+  *ngIf="
+    !carregando &&
+    !possuiResultados
+  "
+>
+
+  <span class="no-results-label">
+    RODADA
+    {{ rodadaAtual | number:'2.0-0' }}
+  </span>
+
+
+  <strong>
+    AINDA NÃO COMEÇOU
+  </strong>
+
+
+  <p>
+    Preparem-se. Os resultados desta rodada
+    aparecerão aqui assim que as partidas
+    forem realizadas.
+  </p>
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- RESULTADOS -->
+<!-- ===================================================== -->
+
+<div
+  class="results-list"
+  *ngIf="
+    !carregando &&
+    possuiResultados
+  "
+>
+
+
+  <article
+    class="result"
+    *ngFor="
+      let partida of resultadosRodada;
+      let i = index
+    "
+  >
+
+
+    <!-- ================================================= -->
+    <!-- INFORMAÇÕES -->
+    <!-- ================================================= -->
+
+    <div class="result-info">
+
+      <span class="result-number">
+
+        {{ getNumeroResultado(i) }}
+
+      </span>
+
+
+      <span class="result-status">
+
+        FINALIZADO
+
+      </span>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- TIMES / JOGADORES -->
+    <!-- ================================================= -->
+
+    <div class="result-teams">
+
+
+      <!-- ================================================= -->
+      <!-- CASA -->
+      <!-- ================================================= -->
+
+      <div class="team team-home">
+
+        <div class="team-player">
+
+          <!-- ESCUDO DO TIME -->
+
+          <img
+            *ngIf="
+              getJogador(partida.jogadorCasaId)?.team?.logo_url
+            "
+            class="team-logo"
+            [src]="
+              getJogador(partida.jogadorCasaId)?.team?.logo_url
+            "
+            alt=""
+          >
+
+
+          <!-- NOME DO JOGADOR -->
+
+          <span class="team-name">
+
+            {{ getNomeJogador(
+              partida.jogadorCasaId
+            ) }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ================================================= -->
+      <!-- PLACAR -->
+      <!-- ================================================= -->
+
+      <div class="score">
+
+        <strong>
+          {{ partida.golsCasa }}
+        </strong>
+
+        <span>
+          ×
+        </span>
+
+        <strong>
+          {{ partida.golsFora }}
+        </strong>
+
+      </div>
+
+
+
+      <!-- ================================================= -->
+      <!-- FORA -->
+      <!-- ================================================= -->
+
+      <div class="team team-away">
+
+        <div class="team-player">
+
+
+          <!-- NOME DO JOGADOR -->
+
+          <span class="team-name">
+
+            {{ getNomeJogador(
+              partida.jogadorForaId
+            ) }}
+
+          </span>
+
+
+          <!-- ESCUDO DO TIME -->
+
+          <img
+            *ngIf="
+              getJogador(partida.jogadorForaId)?.team?.logo_url
+            "
+            class="team-logo"
+            [src]="
+              getJogador(partida.jogadorForaId)?.team?.logo_url
+            "
+            alt=""
+          >
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- DATA -->
+    <!-- ================================================= -->
+
+    <div class="result-date">
+
+      {{ formatarDataCurta(
+        partida.data
+      ) }}
+
+    </div>
+
+
+  </article>
+
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- RODAPÉ -->
+<!-- ===================================================== -->
+
+<div class="results-footer">
+
+  <span>
+    RESULTADOS DA TEMPORADA
+  </span>
+
+
+  <button
+    type="button"
+    routerLink="/partidas"
+  >
+
+    VER TODOS OS RESULTADOS
+
+    <span>
+      →
+    </span>
+
+  </button>
+
+</div>
+
+  </div>
+
+</section>

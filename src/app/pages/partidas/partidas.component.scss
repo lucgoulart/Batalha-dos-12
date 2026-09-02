@@ -1,0 +1,949 @@
+.partidas-page {
+  min-height: 100vh;
+
+  background: #f4f4f1;
+
+  color: #161616;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.page-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 45px 6vw 35px;
+
+  background: #111111;
+
+  color: #ffffff;
+}
+
+
+.header-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 25px;
+}
+
+
+.header-number {
+  font-size: 12px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  color: #777777;
+}
+
+
+.header-label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 8px;
+
+  font-weight: 900;
+
+  letter-spacing: 3px;
+
+  color: #888888;
+}
+
+
+.page-header h1 {
+  margin: 0;
+
+  font-size: clamp(25px, 3vw, 42px);
+
+  font-weight: 900;
+
+  letter-spacing: -1px;
+}
+
+
+.page-header h1 strong {
+  font-weight: 900;
+}
+
+
+.season {
+  font-size: 8px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  color: #888888;
+}
+
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.content {
+  width: min(1250px, 88%);
+
+  margin: 0 auto;
+
+  padding: 55px 0 90px;
+}
+
+
+/* =========================================
+   LABELS
+========================================= */
+
+.section-label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 7px;
+
+  font-weight: 900;
+
+  letter-spacing: 2.5px;
+
+  color: #999999;
+}
+
+
+/* =========================================
+   INTRO
+========================================= */
+
+.intro {
+  display: grid;
+
+  grid-template-columns: 1.2fr 0.8fr;
+
+  gap: 60px;
+
+  align-items: end;
+
+  padding-bottom: 45px;
+
+  border-bottom: 1px solid #ddddda;
+}
+
+
+.intro h2 {
+  margin: 0;
+
+  font-size: clamp(30px, 4vw, 55px);
+
+  line-height: 0.95;
+
+  font-weight: 900;
+
+  letter-spacing: -2px;
+}
+
+
+.intro h2 strong {
+  display: block;
+}
+
+
+.intro p {
+  max-width: 420px;
+
+  margin: 0;
+
+  font-size: 11px;
+
+  line-height: 1.8;
+
+  color: #777777;
+}
+
+
+/* =========================================
+   ESTATÍSTICAS
+========================================= */
+
+.stats {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  margin-bottom: 65px;
+
+  background: #ffffff;
+
+  border: 1px solid #e1e1dd;
+}
+
+
+.stat {
+  min-height: 120px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  padding: 20px 25px;
+
+  border-right: 1px solid #e1e1dd;
+}
+
+
+.stat:last-child {
+  border-right: none;
+}
+
+
+.stat-number {
+  font-size: 35px;
+
+  font-weight: 900;
+
+  letter-spacing: -2px;
+}
+
+
+.stat-label {
+  margin-top: 5px;
+
+  font-size: 7px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  color: #999999;
+}
+
+
+.stat.current {
+  background: #111111;
+
+  color: #ffffff;
+}
+
+
+.stat.current .stat-label {
+  color: #777777;
+}
+
+
+/* =========================================
+   RODADAS
+========================================= */
+
+.rounds {
+  margin-bottom: 65px;
+}
+
+
+.rounds-header,
+.matches-header {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+}
+
+
+.rounds-header h2,
+.matches-header h2 {
+  margin: 0;
+
+  font-size: 22px;
+
+  font-weight: 900;
+
+  letter-spacing: -0.5px;
+}
+
+
+.round-info,
+.matches-count {
+  font-size: 7px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.5px;
+
+  color: #999999;
+}
+
+
+/* =========================================
+   SELETOR DE RODADAS
+========================================= */
+
+.round-selector {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+
+.round-selector > button {
+  width: 40px;
+
+  height: 40px;
+
+  flex-shrink: 0;
+
+  border: 1px solid #ddddda;
+
+  background: #ffffff;
+
+  cursor: pointer;
+
+  font-size: 16px;
+
+  transition: all 0.2s ease;
+}
+
+
+.round-selector > button:hover {
+  background: #111111;
+
+  color: #ffffff;
+}
+
+
+.round-list {
+  display: flex;
+
+  gap: 6px;
+
+  overflow-x: auto;
+
+  scrollbar-width: none;
+}
+
+
+.round-list::-webkit-scrollbar {
+  display: none;
+}
+
+
+.round-list button {
+  height: 40px;
+
+  flex-shrink: 0;
+
+  padding: 0 20px;
+
+  border: 1px solid #ddddda;
+
+  background: #ffffff;
+
+  cursor: pointer;
+
+  font-size: 7px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.5px;
+
+  color: #777777;
+
+  transition: all 0.2s ease;
+}
+
+
+.round-list button:hover,
+.round-list button.active {
+  background: #111111;
+
+  border-color: #111111;
+
+  color: #ffffff;
+}
+
+
+/* =========================================
+   PARTIDAS
+========================================= */
+
+.matches {
+  margin-bottom: 70px;
+}
+
+
+.matches-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 15px;
+}
+
+
+/* =========================================
+   CARD DA PARTIDA
+========================================= */
+
+.match-card {
+  background: #ffffff;
+
+  border: 1px solid #e1e1dd;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.match-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================================
+   TOPO DO CARD
+========================================= */
+
+.match-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 15px 18px;
+
+  background: #f7f7f4;
+
+  border-bottom: 1px solid #e8e8e4;
+
+  font-size: 7px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.5px;
+
+  color: #999999;
+}
+
+
+.match-card.finished .match-top strong {
+  color: #fff;
+}
+
+
+.match-card.pending .match-top strong {
+  color: #c58b28;
+}
+
+
+/* =========================================
+   TIMES
+========================================= */
+
+.teams {
+  display: grid;
+
+  grid-template-columns: 1fr auto 1fr;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 28px 20px;
+
+  background-color: #d5d5d5;
+}
+
+
+.team {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  text-align: center;
+}
+
+
+.team-logo {
+  width: 52px;
+
+  height: 52px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #ffffff;
+
+  font-size: 9px;
+
+  font-weight: 900;
+}
+
+
+.team strong {
+  font-size: 8px;
+
+  font-weight: 900;
+
+  letter-spacing: 0.8px;
+}
+
+
+/* =========================================
+   WHATSAPP
+========================================= */
+
+.whatsapp {
+  margin-top: 9px;
+
+  padding: 5px 8px;
+
+  border: 1px solid #ddddda;
+
+  text-decoration: none;
+
+  font-size: 5px;
+
+  font-weight: 900;
+
+  letter-spacing: 1px;
+
+  color: #777777;
+
+  transition: all 0.2s ease;
+}
+
+
+.whatsapp:hover {
+  background: #16834a;
+
+  border-color: #16834a;
+
+  color: #ffffff;
+}
+
+
+/* =========================================
+   PLACAR
+========================================= */
+
+.score {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+}
+
+
+.score strong {
+  font-size: 27px;
+
+  font-weight: 900;
+}
+
+
+.score span {
+  font-size: 13px;
+
+  font-weight: 900;
+
+  color: #999999;
+}
+
+
+.pending-score span {
+  font-size: 20px;
+
+  color: #000;
+}
+
+
+/* =========================================
+   RODAPÉ DA PARTIDA
+========================================= */
+
+.match-footer {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 12px 18px;
+
+  background: #f7f7f4;
+
+  border-top: 1px solid #e8e8e4;
+
+  font-size: 6px;
+
+  font-weight: 900;
+
+  letter-spacing: 1px;
+
+  color: #999999;
+}
+
+
+.match-card.finished .match-footer span:last-child {
+  color: #29945c;
+}
+
+
+.match-card.pending .match-footer span:last-child {
+  color: #c58b28;
+}
+
+
+/* =========================================
+   PROGRESSO
+========================================= */
+
+.progress-section {
+  padding: 40px;
+
+  background: #111111;
+
+  color: #ffffff;
+}
+
+
+.progress-header {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  margin-bottom: 25px;
+}
+
+
+.progress-header .section-label {
+  color: #777777;
+}
+
+
+.progress-header h2 {
+  margin: 0;
+
+  font-size: 22px;
+
+  font-weight: 900;
+}
+
+
+.progress-header > strong {
+  font-size: 32px;
+
+  font-weight: 900;
+}
+
+
+/* =========================================
+   BARRA
+========================================= */
+
+.progress-bar {
+  height: 7px;
+
+  background: #292929;
+
+  overflow: hidden;
+}
+
+
+.progress-value {
+  width: 27%;
+
+  height: 100%;
+
+  background: #ffffff;
+}
+
+
+/* =========================================
+   RODAPÉ PROGRESSO
+========================================= */
+
+.progress-footer {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-top: 13px;
+
+  font-size: 6px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.5px;
+
+  color: #777777;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 950px) {
+
+  .intro {
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+  }
+
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+
+  .stat:nth-child(2) {
+    border-right: none;
+  }
+
+
+  .stat:nth-child(-n + 2) {
+    border-bottom: 1px solid #e1e1dd;
+  }
+
+
+  .matches-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .page-header {
+    padding: 30px 20px;
+
+    align-items: flex-start;
+  }
+
+
+  .header-title {
+    gap: 12px;
+  }
+
+
+  .header-number {
+    font-size: 9px;
+  }
+
+
+  .header-label {
+    font-size: 6px;
+
+    letter-spacing: 2px;
+  }
+
+
+  .page-header h1 {
+    font-size: 25px;
+  }
+
+
+  .season {
+    display: none;
+  }
+
+
+  .content {
+    width: calc(100% - 30px);
+
+    padding: 35px 0 60px;
+  }
+
+
+  /* INTRO */
+
+  .intro {
+    padding-bottom: 30px;
+  }
+
+
+  .intro h2 {
+    font-size: 34px;
+
+    letter-spacing: -1.5px;
+  }
+
+
+  .intro p {
+    font-size: 9px;
+  }
+
+
+  /* STATS */
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+
+    margin-bottom: 45px;
+  }
+
+
+  .stat {
+    min-height: 95px;
+
+    padding: 15px;
+  }
+
+
+  .stat-number {
+    font-size: 28px;
+  }
+
+
+  /* RODADAS */
+
+  .rounds {
+    margin-bottom: 45px;
+  }
+
+
+  .round-selector {
+    gap: 5px;
+  }
+
+
+  .round-selector > button {
+    width: 34px;
+
+    height: 34px;
+  }
+
+
+  .round-list button {
+    height: 34px;
+
+    padding: 0 15px;
+  }
+
+
+  /* PARTIDAS */
+
+  .matches-grid {
+    gap: 10px;
+  }
+
+
+  .teams {
+    padding: 25px 10px;
+
+    gap: 7px;
+  }
+
+
+  .team-logo {
+    width: 45px;
+
+    height: 45px;
+  }
+
+
+  .team strong {
+    font-size: 7px;
+  }
+
+
+  .whatsapp {
+    font-size: 5px;
+
+    padding: 5px 6px;
+  }
+
+
+  .score strong {
+    font-size: 23px;
+  }
+
+
+  /* PROGRESSO */
+
+  .progress-section {
+    padding: 25px 20px;
+  }
+
+
+  .progress-header h2 {
+    font-size: 16px;
+  }
+
+
+  .progress-header > strong {
+    font-size: 25px;
+  }
+
+
+  .progress-footer {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 7px;
+
+    line-height: 1.5;
+  }
+
+}
+
+.match-top {
+
+  // visual normal
+  transition: background-color 0.2s ease,
+              border-color 0.2s ease;
+
+  &.finalizada {
+
+    background: #16803c;
+    border-color: #16803c;
+
+    color: #ffffff;
+
+    strong {
+      color: #ffffff;
+    }
+
+  }
+
+}

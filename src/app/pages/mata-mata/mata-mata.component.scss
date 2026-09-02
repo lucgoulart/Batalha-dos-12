@@ -1,0 +1,1504 @@
+/* =========================================================
+   MATA-MATA
+========================================================= */
+
+.mata-mata-page {
+  width: 100%;
+  min-height: 100%;
+  padding-bottom: 60px;
+}
+
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.knockout-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 34px 40px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header-main {
+  min-width: 0;
+}
+
+.section-label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+
+  opacity: 0.42;
+}
+
+.knockout-header h1 {
+  margin: 0;
+
+  font-size: 36px;
+  line-height: 1;
+  font-weight: 300;
+
+  letter-spacing: 0.05em;
+}
+
+.knockout-header h1 strong {
+  font-weight: 900;
+}
+
+.knockout-header p {
+  margin: 12px 0 0;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+
+  opacity: 0.45;
+}
+
+.phase-badge {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 9px 13px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+
+  white-space: nowrap;
+
+  opacity: 0.8;
+}
+
+.phase-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+
+  box-shadow: 0 0 10px currentColor;
+}
+
+
+/* =========================================================
+   SEÇÃO DO BRACKET
+========================================================= */
+
+.bracket-section {
+  padding: 42px 40px 0;
+}
+
+.bracket-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  margin-bottom: 34px;
+}
+
+.bracket-heading h2 {
+  margin: 0;
+
+  font-size: 25px;
+  line-height: 1;
+
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.bracket-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+
+  opacity: 0.4;
+}
+
+
+/* =========================================================
+   BRACKET PRINCIPAL
+========================================================= */
+
+.bracket {
+  display: grid;
+
+  grid-template-columns:
+    minmax(280px, 1.1fr)
+    minmax(250px, 0.95fr)
+    minmax(250px, 0.95fr);
+
+  gap: 70px;
+
+  width: 100%;
+  max-width: 1500px;
+
+  margin: 0 auto;
+
+  align-items: stretch;
+}
+
+
+/* =========================================================
+   RODADAS
+========================================================= */
+
+.round {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+.round-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 44px;
+
+  margin-bottom: 18px;
+
+  padding-bottom: 13px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.round-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+
+  opacity: 0.65;
+}
+
+.round-header strong {
+  display: block;
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.round-header small {
+  display: block;
+
+  margin-top: 4px;
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+
+  opacity: 0.35;
+}
+
+
+/* =========================================================
+   QUARTAS
+========================================================= */
+
+.quarterfinals {
+  gap: 0;
+}
+
+.quarterfinals .match-card {
+  margin-bottom: 22px;
+}
+
+
+/* =========================================================
+   SEMIFINAIS
+========================================================= */
+
+.semifinals {
+  justify-content: center;
+}
+
+.semifinals .match-card + .match-card {
+  margin-top: 125px;
+}
+
+
+/* =========================================================
+   FINAL
+========================================================= */
+
+.final-round {
+  justify-content: center;
+}
+
+.final-card {
+  position: relative;
+
+  margin-top: 0;
+}
+
+.champion-box {
+  margin-top: 26px;
+}
+
+
+/* =========================================================
+   CARD DA PARTIDA
+========================================================= */
+
+.match-card {
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.015)
+    );
+
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.match-card:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(255, 255, 255, 0.22);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.065),
+      rgba(255, 255, 255, 0.02)
+    );
+}
+
+
+/* =========================================================
+   IDENTIFICAÇÃO DA PARTIDA
+========================================================= */
+
+.match-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 11px 14px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.match-header > span:first-child {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+
+  opacity: 0.6;
+}
+
+.match-status {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+
+  opacity: 0.35;
+}
+
+
+/* =========================================================
+   JOGADOR
+========================================================= */
+
+.player-row {
+  display: grid;
+
+  grid-template-columns:
+    28px
+    minmax(0, 1fr)
+    38px;
+
+  align-items: center;
+
+  min-height: 67px;
+
+  padding: 9px 14px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+
+  transition: background 0.2s ease;
+}
+
+.player-row:last-child {
+  border-bottom: 0;
+}
+
+.player-row:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+
+/* =========================================================
+   SEED
+========================================================= */
+
+.seed {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+
+  opacity: 0.32;
+}
+
+
+/* =========================================================
+   TIME + JOGADOR
+========================================================= */
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-width: 0;
+}
+
+.team-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex: 0 0 36px;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  background: rgba(255, 255, 255, 0.025);
+
+  overflow: hidden;
+}
+
+.team-logo img {
+  display: block;
+
+  width: 30px;
+  height: 30px;
+
+  object-fit: contain;
+}
+
+.team-placeholder {
+  font-size: 12px;
+  opacity: 0.25;
+}
+
+.player-name {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+.player-name strong {
+  display: block;
+
+  overflow: hidden;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  line-height: 1.2;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-name small {
+  display: block;
+
+  margin-top: 4px;
+
+  overflow: hidden;
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: 0.09em;
+
+  opacity: 0.35;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   PLACAR
+========================================================= */
+
+.score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  font-size: 14px;
+  font-weight: 900;
+
+  background: rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   DESTAQUE DO VENCEDOR
+   Preparado para quando o TS definir o vencedor.
+========================================================= */
+
+.player-row.winner {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.player-row.winner .player-name strong {
+  font-weight: 900;
+}
+
+.player-row.winner .score {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.player-row.eliminated {
+  opacity: 0.35;
+}
+
+
+/* =========================================================
+   SEMIFINAL / VENCEDOR
+========================================================= */
+
+.next-player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 64px;
+
+  padding: 0 16px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.next-player:last-child {
+  border-bottom: 0;
+}
+
+.next-player span {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+
+  opacity: 0.3;
+}
+
+.next-player strong {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+
+  opacity: 0.65;
+}
+
+
+/* =========================================================
+   FINAL
+========================================================= */
+
+.final-card {
+  padding-bottom: 0;
+}
+
+.final-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 66px;
+
+  font-size: 28px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.final-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 28px;
+
+  font-size: 10px;
+  font-weight: 900;
+
+  opacity: 0.18;
+}
+
+
+/* =========================================================
+   CAMPEÃO
+========================================================= */
+
+.champion-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 19px 16px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.015)
+    );
+
+  text-align: center;
+}
+
+.champion-box span {
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+
+  opacity: 0.35;
+}
+
+.champion-box strong {
+  margin-top: 7px;
+
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+
+/* =========================================================
+   LINHAS VISUAIS DO CHAVEAMENTO
+========================================================= */
+
+/*
+ * Quartas → Semifinais
+ */
+
+.quarterfinals .match-card {
+  position: relative;
+}
+
+.quarterfinals .match-card::after {
+  content: '';
+
+  position: absolute;
+
+  top: 50%;
+  right: -71px;
+
+  width: 70px;
+  height: 1px;
+
+  background: rgba(255, 255, 255, 0.1);
+}
+
+
+/*
+ * Semifinais → Final
+ */
+
+.semifinals .match-card {
+  position: relative;
+}
+
+.semifinals .match-card::after {
+  content: '';
+
+  position: absolute;
+
+  top: 50%;
+  right: -71px;
+
+  width: 70px;
+  height: 1px;
+
+  background: rgba(255, 255, 255, 0.1);
+}
+
+
+/* =========================================================
+   RESPONSIVO — TABLET
+========================================================= */
+
+@media (max-width: 1200px) {
+
+  .bracket {
+    grid-template-columns:
+      minmax(240px, 1fr)
+      minmax(220px, 1fr)
+      minmax(220px, 1fr);
+
+    gap: 45px;
+  }
+
+  .quarterfinals .match-card::after,
+  .semifinals .match-card::after {
+    right: -46px;
+    width: 45px;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVO — MOBILE
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .knockout-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+
+    padding: 28px 24px;
+  }
+
+  .bracket-section {
+    padding: 32px 24px 0;
+  }
+
+  .bracket-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .bracket {
+    grid-template-columns: 1fr;
+
+    gap: 38px;
+  }
+
+  .semifinals,
+  .final-round {
+    justify-content: flex-start;
+  }
+
+  .semifinals .match-card + .match-card {
+    margin-top: 22px;
+  }
+
+  .quarterfinals .match-card::after,
+  .semifinals .match-card::after {
+    display: none;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE PEQUENO
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .knockout-header {
+    padding: 24px 18px;
+  }
+
+  .knockout-header h1 {
+    font-size: 29px;
+  }
+
+  .knockout-header p {
+    font-size: 9px;
+  }
+
+  .phase-badge {
+    font-size: 8px;
+  }
+
+  .bracket-section {
+    padding: 28px 18px 0;
+  }
+
+  .bracket-heading h2 {
+    font-size: 21px;
+  }
+
+  .bracket-info {
+    gap: 12px;
+
+    font-size: 8px;
+  }
+
+  .player-row {
+    grid-template-columns:
+      24px
+      minmax(0, 1fr)
+      34px;
+
+    min-height: 62px;
+
+    padding: 8px 11px;
+  }
+
+  .team-logo {
+    width: 32px;
+    height: 32px;
+
+    flex-basis: 32px;
+  }
+
+  .team-logo img {
+    width: 27px;
+    height: 27px;
+  }
+
+  .player-name strong {
+    font-size: 11px;
+  }
+
+  .player-name small {
+    font-size: 7px;
+  }
+
+  .score {
+    width: 29px;
+    height: 29px;
+
+    font-size: 12px;
+  }
+
+}
+
+/* =========================================
+   POPUP CAMPEÃO
+========================================= */
+
+.champion-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(255, 255, 255, 0.08),
+      transparent 35%
+    ),
+    rgba(4, 5, 8, 0.97);
+
+  backdrop-filter: blur(14px);
+
+  animation: championOverlayIn 0.5s ease forwards;
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+.champion-modal {
+  position: relative;
+
+  width: min(1000px, 100%);
+  max-height: 95vh;
+
+  overflow-y: auto;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  background:
+    radial-gradient(
+      circle at 50% 15%,
+      rgba(255, 255, 255, 0.07),
+      transparent 32%
+    ),
+    linear-gradient(
+      145deg,
+      #111318 0%,
+      #08090c 55%,
+      #050507 100%
+    );
+
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.75),
+    0 0 80px rgba(255, 255, 255, 0.05);
+
+  animation: championModalIn 0.65s cubic-bezier(.16, 1, .3, 1);
+
+  isolation: isolate;
+}
+
+
+/* =========================================
+   BOTÃO FECHAR
+========================================= */
+
+.champion-close {
+  position: absolute;
+
+  top: 20px;
+  right: 22px;
+
+  z-index: 20;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 28px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.champion-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+
+  transform: rotate(90deg);
+}
+
+
+/* =========================================
+   EFEITOS DE FUNDO
+========================================= */
+
+.champion-glow {
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  left: 50%;
+  top: 15%;
+
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.09) 0%,
+    transparent 70%
+  );
+
+  filter: blur(30px);
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+
+.champion-lines {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0.04;
+
+  background-image:
+    linear-gradient(
+      135deg,
+      transparent 49%,
+      #fff 50%,
+      transparent 51%
+    );
+
+  background-size: 35px 35px;
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.champion-content {
+  position: relative;
+
+  padding: 55px 70px 35px;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   TOPO
+========================================= */
+
+.champion-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 8px;
+}
+
+
+.champion-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.25em;
+
+  color: rgba(255, 255, 255, 0.45);
+}
+
+
+.champion-season {
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+
+  color: rgba(255, 255, 255, 0.35);
+}
+
+
+.champion-trophy {
+  font-size: 48px;
+
+  margin: 5px 0;
+
+  filter:
+    drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
+
+  animation: trophyFloat 3s ease-in-out infinite;
+}
+
+
+/* =========================================
+   TÍTULO
+========================================= */
+
+.champion-title {
+  margin-top: 15px;
+}
+
+
+.champion-title span {
+  display: block;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 0.3em;
+
+  color: rgba(255, 255, 255, 0.4);
+}
+
+
+.champion-title h2 {
+  margin: 5px 0 0;
+
+  font-size: clamp(42px, 7vw, 82px);
+
+  line-height: 0.9;
+
+  font-weight: 900;
+
+  letter-spacing: -0.04em;
+
+  color: #fff;
+}
+
+
+/* =========================================
+   FOTO + ESCUDO
+========================================= */
+
+.champion-visual {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+
+  margin: 35px auto 20px;
+
+  width: min(520px, 90%);
+}
+
+
+.champion-photo-wrapper {
+  position: relative;
+
+  width: 270px;
+  height: 320px;
+}
+
+
+.champion-photo-frame {
+  width: 100%;
+  height: 100%;
+
+  padding: 5px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0.08)
+  );
+
+  clip-path: polygon(
+    8% 0,
+    92% 0,
+    100% 8%,
+    100% 92%,
+    92% 100%,
+    8% 100%,
+    0 92%,
+    0 8%
+  );
+}
+
+
+.champion-photo {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+
+  background: #15171b;
+
+  clip-path: polygon(
+    8% 0,
+    92% 0,
+    100% 8%,
+    100% 92%,
+    92% 100%,
+    8% 100%,
+    0 92%,
+    0 8%
+  );
+}
+
+
+/* =========================================
+   ESCUDO
+========================================= */
+
+.champion-badge {
+  position: absolute;
+
+  right: 25px;
+  bottom: -15px;
+
+  width: 110px;
+  height: 110px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #08090c;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(255, 255, 255, 0.08);
+}
+
+
+.champion-badge-circle {
+  width: 82px;
+  height: 82px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+.champion-badge img {
+  width: 65px;
+  height: 65px;
+
+  object-fit: contain;
+}
+
+
+.badge-placeholder {
+  font-size: 35px;
+}
+
+
+/* =========================================
+   INFORMAÇÕES
+========================================= */
+
+.champion-info {
+  margin-top: 25px;
+}
+
+
+.champion-label {
+  display: block;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.2em;
+
+  color: rgba(255, 255, 255, 0.35);
+}
+
+
+.champion-info h3 {
+  margin: 8px 0 4px;
+
+  font-size: clamp(30px, 5vw, 52px);
+
+  line-height: 1;
+
+  font-weight: 900;
+
+  color: #fff;
+}
+
+
+.champion-team-name {
+  display: block;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.55);
+}
+
+
+/* =========================================
+   PREMIAÇÃO
+========================================= */
+
+.prize-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+
+  margin-top: 28px;
+
+  padding: 15px 28px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  background: rgba(255, 255, 255, 0.04);
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+
+.prize-icon {
+  font-size: 27px;
+}
+
+
+.prize-text {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  text-align: left;
+}
+
+
+.prize-text span {
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.2em;
+
+  color: rgba(255, 255, 255, 0.35);
+}
+
+
+.prize-text strong {
+  margin-top: 2px;
+
+  font-size: 27px;
+  font-weight: 900;
+
+  color: #fff;
+}
+
+
+/* =========================================
+   CONTATO
+========================================= */
+
+.champion-contact {
+  max-width: 500px;
+
+  margin: 30px auto 0;
+}
+
+
+.champion-contact p {
+  margin: 0 0 5px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  color: #fff;
+}
+
+
+.champion-contact span {
+  display: block;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  color: rgba(255, 255, 255, 0.45);
+}
+
+
+/* =========================================
+   WHATSAPP
+========================================= */
+
+.whatsapp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 18px;
+
+  padding: 15px 25px;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  background: rgba(255, 255, 255, 0.08);
+
+  color: #fff;
+
+  text-decoration: none;
+
+  font-size: 11px;
+  font-weight: 900;
+
+  letter-spacing: 0.12em;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+
+.whatsapp-button:hover {
+  transform: translateY(-3px);
+
+  background: rgba(255, 255, 255, 0.14);
+
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+
+.whatsapp-icon {
+  display: flex !important;
+
+  font-size: 18px;
+}
+
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.champion-footer {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-top: 40px;
+  padding-top: 18px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+
+  color: rgba(255, 255, 255, 0.25);
+}
+
+
+/* =========================================
+   ANIMAÇÕES
+========================================= */
+
+@keyframes championOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+@keyframes championModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+
+@keyframes trophyFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+
+/* =========================================
+   RESPONSIVO
+========================================= */
+
+@media (max-width: 700px) {
+
+  .champion-overlay {
+    padding: 10px;
+  }
+
+  .champion-modal {
+    max-height: 98vh;
+  }
+
+  .champion-content {
+    padding: 40px 20px 25px;
+  }
+
+  .champion-photo-wrapper {
+    width: 210px;
+    height: 255px;
+  }
+
+  .champion-badge {
+    width: 85px;
+    height: 85px;
+
+    right: 0;
+  }
+
+  .champion-badge-circle {
+    width: 65px;
+    height: 65px;
+  }
+
+  .champion-badge img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .prize-card {
+    padding: 13px 20px;
+  }
+
+  .champion-footer {
+    flex-direction: column;
+    align-items: center;
+  }
+
+}

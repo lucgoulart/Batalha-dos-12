@@ -1,0 +1,975 @@
+.players-admin {
+
+  min-height: 100vh;
+
+  background: #f4f4f2;
+
+  color: #111;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.page-header {
+
+  min-height: 100px;
+
+  padding: 0 6vw;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  background: #111;
+
+  color: #fff;
+
+}
+
+
+.header-left {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+}
+
+
+.page-number {
+
+  font-size: 12px;
+
+  color: #777;
+
+}
+
+
+.eyebrow {
+
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #777;
+
+  font-size: 9px;
+
+  letter-spacing: 3px;
+
+}
+
+
+.page-header h1 {
+
+  margin: 0;
+
+  font-size: 25px;
+
+  line-height: 1;
+
+  letter-spacing: -1px;
+
+}
+
+
+.page-header h1 strong {
+
+  color: #777;
+
+}
+
+
+.back-button {
+
+  color: #fff;
+
+  text-decoration: none;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.content {
+
+  width: min(1400px, 88%);
+
+  margin: 0 auto;
+
+  padding: 60px 0;
+
+}
+
+
+/* =========================================
+   OVERVIEW
+========================================= */
+
+.overview {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: end;
+
+  padding-bottom: 45px;
+
+  border-bottom: 1px solid #d5d5d2;
+
+}
+
+
+.overview-title > span {
+
+  color: #999;
+
+  font-size: 9px;
+
+  letter-spacing: 3px;
+
+}
+
+
+.overview-title h2 {
+
+  margin: 12px 0 0;
+
+  font-size: clamp(40px, 5vw, 65px);
+
+  line-height: .9;
+
+  letter-spacing: -3px;
+
+}
+
+
+.overview-title h2 strong {
+
+  color: #999;
+
+}
+
+
+.stats {
+
+  display: flex;
+
+}
+
+
+.stat {
+
+  min-width: 130px;
+
+  padding: 0 30px;
+
+  border-left: 1px solid #d5d5d2;
+
+}
+
+
+.stat strong {
+
+  display: block;
+
+  font-size: 35px;
+
+  line-height: 1;
+
+}
+
+
+.stat span {
+
+  display: block;
+
+  margin-top: 8px;
+
+  color: #999;
+
+  font-size: 8px;
+
+  letter-spacing: 2px;
+
+}
+
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.actions {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 35px 0;
+
+}
+
+
+.section-label {
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+}
+
+
+.actions p {
+
+  margin: 8px 0 0;
+
+  color: #888;
+
+  font-size: 12px;
+
+}
+
+
+.add-button {
+
+  border: none;
+
+  padding: 16px 22px;
+
+  background: #111;
+
+  color: #fff;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+}
+
+
+.add-button span {
+
+  margin-right: 12px;
+
+  font-size: 18px;
+
+}
+
+
+.add-button:disabled {
+
+  opacity: .3;
+
+  cursor: not-allowed;
+
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.form-section {
+
+  margin-bottom: 40px;
+
+  padding: 35px;
+
+  background: #fff;
+
+  border: 1px solid #ddd;
+
+}
+
+
+.form-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-bottom: 35px;
+
+}
+
+
+.form-header span {
+
+  color: #999;
+
+  font-size: 9px;
+
+  letter-spacing: 3px;
+
+}
+
+
+.form-header h2 {
+
+  margin: 8px 0 0;
+
+  font-size: 25px;
+
+}
+
+
+.form-header h2 strong {
+
+  color: #999;
+
+}
+
+
+.close-button {
+
+  width: 35px;
+
+  height: 35px;
+
+  border: 1px solid #ddd;
+
+  background: transparent;
+
+  font-size: 20px;
+
+  cursor: pointer;
+
+}
+
+
+.form-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 25px;
+
+}
+
+
+.field {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+
+}
+
+
+.field label {
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+}
+
+
+.field input {
+
+  height: 48px;
+
+  padding: 0 14px;
+
+  border: 1px solid #d8d8d8;
+
+  background: #fafafa;
+
+  outline: none;
+
+  font-size: 13px;
+
+}
+
+
+.field input:focus {
+
+  border-color: #111;
+
+}
+
+
+.field-large {
+
+  grid-column: span 2;
+
+}
+
+
+/* CHECKBOX */
+
+.check-field {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  cursor: pointer;
+
+}
+
+
+.check-field input {
+
+  display: none;
+
+}
+
+
+.check-field > span {
+
+  width: 20px;
+
+  height: 20px;
+
+  border: 1px solid #bbb;
+
+  display: block;
+
+  flex-shrink: 0;
+
+}
+
+
+.check-field input:checked + span {
+
+  background: #111;
+
+}
+
+
+.check-field strong {
+
+  display: block;
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+
+}
+
+
+.check-field small {
+
+  display: block;
+
+  margin-top: 4px;
+
+  color: #999;
+
+  font-size: 10px;
+
+}
+
+
+.form-footer {
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 35px;
+
+}
+
+
+.cancel-button,
+.save-button {
+
+  height: 45px;
+
+  padding: 0 22px;
+
+  border: none;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+}
+
+
+.cancel-button {
+
+  background: #eee;
+
+}
+
+
+.save-button {
+
+  background: #111;
+
+  color: #fff;
+
+}
+
+
+.save-button span {
+
+  margin-left: 15px;
+
+  font-size: 16px;
+
+}
+
+
+/* =========================================
+   LIST
+========================================= */
+
+.players-list {
+
+  border-top: 2px solid #111;
+
+}
+
+
+.list-header {
+
+  min-height: 45px;
+
+  display: grid;
+
+  grid-template-columns: 2fr 1.2fr 1.3fr 1fr 1.2fr;
+
+  align-items: center;
+
+  padding: 0 20px;
+
+  color: #888;
+
+  font-size: 8px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+}
+
+
+.player-row {
+
+  min-height: 95px;
+
+  display: grid;
+
+  grid-template-columns: 2fr 1.2fr 1.3fr 1fr 1.2fr;
+
+  align-items: center;
+
+  padding: 0 20px;
+
+  background: #fff;
+
+  border-top: 1px solid #e3e3e0;
+
+  transition: .2s ease;
+
+}
+
+
+.player-row:hover {
+
+  background: #fafafa;
+
+}
+
+
+/* PLAYER */
+
+.player-info {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+}
+
+
+.player-number {
+
+  color: #aaa;
+
+  font-size: 11px;
+
+}
+
+
+.player-info strong {
+
+  display: block;
+
+  font-size: 13px;
+
+}
+
+
+.player-info small {
+
+  display: block;
+
+  margin-top: 5px;
+
+  color: #999;
+
+  font-size: 9px;
+
+}
+
+
+/* TIME */
+
+.team span,
+.fifa-id span {
+
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #aaa;
+
+  font-size: 8px;
+
+  letter-spacing: 1px;
+
+}
+
+
+.team strong,
+.fifa-id strong {
+
+  font-size: 11px;
+
+}
+
+
+/* PAGAMENTO */
+
+.payment {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  width: fit-content;
+
+  padding: 7px 10px;
+
+  border: 1px solid #ddd;
+
+  background: transparent;
+
+  font-size: 8px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+}
+
+
+.status-dot {
+
+  width: 6px;
+
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #aaa;
+
+}
+
+
+.payment.confirmed {
+
+  border-color: #111;
+
+}
+
+
+.payment.confirmed .status-dot {
+
+  background: #111;
+
+}
+
+
+/* AÇÕES */
+
+.row-actions {
+
+  display: flex;
+
+  gap: 5px;
+
+}
+
+
+.row-actions button {
+
+  padding: 8px;
+
+  border: 1px solid #ddd;
+
+  background: transparent;
+
+  font-size: 7px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+}
+
+
+.row-actions button:hover,
+.row-actions button.active {
+
+  background: #111;
+
+  color: #fff;
+
+}
+
+
+/* =========================================
+   EMPTY
+========================================= */
+
+.empty {
+
+  padding: 80px 20px;
+
+  text-align: center;
+
+  background: #fff;
+
+}
+
+
+.empty span {
+
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: #aaa;
+
+  font-size: 12px;
+
+}
+
+
+.empty strong {
+
+  font-size: 14px;
+
+}
+
+
+.empty p {
+
+  color: #999;
+
+  font-size: 11px;
+
+}
+
+
+/* =========================================
+   RESPONSIVO
+========================================= */
+
+@media (max-width: 1000px) {
+
+  .overview {
+
+    align-items: start;
+
+    flex-direction: column;
+
+    gap: 40px;
+
+  }
+
+
+  .stats {
+
+    width: 100%;
+
+  }
+
+
+  .stat {
+
+    flex: 1;
+
+  }
+
+
+  .list-header {
+
+    display: none;
+
+  }
+
+
+  .player-row {
+
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+
+    padding: 25px;
+
+  }
+
+
+  .row-actions {
+
+    justify-content: flex-start;
+
+  }
+
+}
+
+
+@media (max-width: 650px) {
+
+  .page-header {
+
+    padding: 0 5%;
+
+  }
+
+
+  .content {
+
+    width: 90%;
+
+    padding: 40px 0;
+
+  }
+
+
+  .overview-title h2 {
+
+    font-size: 45px;
+
+  }
+
+
+  .stats {
+
+    flex-direction: column;
+
+  }
+
+
+  .stat {
+
+    padding: 15px 0;
+
+    border-left: none;
+
+    border-top: 1px solid #ddd;
+
+  }
+
+
+  .actions {
+
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+  }
+
+
+  .form-section {
+
+    padding: 20px;
+
+  }
+
+
+  .form-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+
+  .field-large {
+
+    grid-column: auto;
+
+  }
+
+
+  .form-footer {
+
+    flex-direction: column-reverse;
+
+  }
+
+
+  .cancel-button,
+  .save-button {
+
+    width: 100%;
+
+  }
+
+}

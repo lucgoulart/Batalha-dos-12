@@ -1,0 +1,268 @@
+<div class="players-page">
+
+  <!-- =========================================
+       CABEÇALHO
+  ========================================== -->
+
+  <header class="page-header">
+
+    <div class="header-title">
+
+      <span class="header-number">
+        04
+      </span>
+
+      <div>
+
+        <span class="header-label">
+          F12 • FIFA 26 LEAGUE
+        </span>
+
+        <h1>
+          OS
+          <strong>JOGADORES</strong>
+        </h1>
+
+      </div>
+
+    </div>
+
+    <span class="season">
+      SEASON 01 • 2026
+    </span>
+
+  </header>
+
+
+  <!-- =========================================
+       CONTEÚDO
+  ========================================== -->
+
+  <main class="content">
+
+
+    <!-- INTRO -->
+
+    <section class="intro">
+
+      <div>
+
+        <span class="section-label">
+          PARTICIPANTES OFICIAIS
+        </span>
+
+        <h2>
+          12 JOGADORES.
+          <br>
+          <strong>12 TIMES.</strong>
+        </h2>
+
+      </div>
+
+      <p>
+        Os 12 participantes da Batalha dos 12.
+        Cada jogador representa um time definido
+        através do sorteio oficial do campeonato.
+      </p>
+
+    </section>
+
+
+    <!-- =========================================
+         RESUMO
+    ========================================== -->
+
+    <section class="players-stats">
+
+      <div class="stat">
+
+        <span class="stat-number">
+          12
+        </span>
+
+        <span class="stat-label">
+          PARTICIPANTES
+        </span>
+
+      </div>
+
+
+      <div class="stat">
+
+        <span class="stat-number">
+          12
+        </span>
+
+        <span class="stat-label">
+          TIMES
+        </span>
+
+      </div>
+
+
+      <div class="stat highlight">
+
+        <span class="stat-number">
+          01
+        </span>
+
+        <span class="stat-label">
+          CAMPEÃO
+        </span>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         JOGADORES
+    ========================================== -->
+
+    <section class="players-section">
+
+      <div class="section-heading">
+
+        <div>
+
+          <span class="section-label">
+            ELENCO OFICIAL
+          </span>
+
+          <h2>
+            PARTICIPANTES
+          </h2>
+
+        </div>
+
+        <span class="section-count">
+          12 JOGADORES
+        </span>
+
+      </div>
+
+
+      <div class="players-grid">
+
+        <article
+          class="player-card"
+          *ngFor="let jogador of jogadores"
+        >
+
+          <!-- TOPO -->
+
+          <div class="player-top">
+
+            <span class="player-number">
+              {{ jogador.numero | number:'2.0' }}
+            </span>
+
+            <span class="player-status">
+              PARTICIPANTE
+            </span>
+
+          </div>
+
+
+          <!-- IDENTIDADE -->
+
+          <div class="player-identity">
+
+            <div class="player-avatar">
+
+             <img
+              *ngIf="jogador.team?.logo_url"
+              class="team-logo"
+              [src]="jogador.team.logo_url"
+              [alt]="jogador.team.name || 'Time'"
+            >
+
+            </div>
+
+              <div class="player-name">
+                <span>
+                  JOGADOR {{ jogador.numero | number:'2.0' }}
+                </span>
+
+                <h3>
+                  {{ jogador.nome }}
+                </h3>
+
+                <div class="fifa-user">
+
+                  <span class="fifa-user-label">
+                    ID FIFA 26
+                  </span>
+
+                  <strong>
+                    {{ jogador.user_fifa }}
+                  </strong>
+
+                </div>
+
+              </div>
+
+          </div>
+
+
+          <!-- TIME -->
+
+          <div class="team">
+
+            <span class="team-label">
+              TIME SORTEADO
+            </span>
+
+            <strong>
+              {{ jogador.time }}
+            </strong>
+
+          </div>
+
+
+          <!-- RODAPÉ -->
+
+          <div class="player-footer">
+
+            <span>
+              F12 • SEASON 01
+            </span>
+
+            <a
+              class="whatsapp"
+              [href]="'https://wa.me/' + jogador.whatsapp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WHATSAPP
+              <span>→</span>
+            </a>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         RODAPÉ
+    ========================================== -->
+
+    <section class="players-footer">
+
+      <span>
+        12 PARTICIPANTES • 01 CAMPEÃO
+      </span>
+
+      <strong>
+        QUE COMECE A BATALHA.
+      </strong>
+
+    </section>
+
+  </main>
+
+</div>

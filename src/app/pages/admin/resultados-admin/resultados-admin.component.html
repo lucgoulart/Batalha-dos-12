@@ -1,0 +1,736 @@
+<div class="resultados-admin">
+
+  <!-- ========================================================= -->
+  <!-- CABEÇALHO -->
+  <!-- ========================================================= -->
+
+  <header class="admin-header">
+
+    <div>
+
+      <span class="admin-label">
+        PAINEL ADMINISTRATIVO
+      </span>
+
+      <h1>
+        RESULTADOS
+      </h1>
+
+      <p>
+        Gerencie os resultados oficiais das partidas
+        do campeonato.
+      </p>
+
+    </div>
+
+
+    <div class="header-info">
+
+      <span>
+        PONTOS CORRIDOS
+      </span>
+
+      <strong>
+        {{ partidas.length }} PARTIDAS
+      </strong>
+
+    </div>
+
+  </header>
+
+
+
+  <!-- ========================================================= -->
+  <!-- CONTEÚDO -->
+  <!-- ========================================================= -->
+
+  <main class="admin-content">
+
+
+    <!-- ========================================================= -->
+    <!-- LISTA DE RODADAS -->
+    <!-- ========================================================= -->
+
+    <section class="matches-section">
+
+
+      <!-- CABEÇALHO DA SEÇÃO -->
+
+      <div class="section-heading">
+
+        <div>
+
+          <span>
+            CALENDÁRIO OFICIAL
+          </span>
+
+          <h2>
+            PARTIDAS
+          </h2>
+
+        </div>
+
+
+        <strong>
+          11 RODADAS
+        </strong>
+
+      </div>
+
+
+
+      <!-- ===================================================== -->
+      <!-- RODADAS -->
+      <!-- ===================================================== -->
+
+      <div class="rounds-list">
+
+
+        <!-- =================================================== -->
+        <!-- RODADA -->
+        <!-- =================================================== -->
+
+        <section
+          class="round-block"
+          *ngFor="let rodada of rodadas"
+        >
+
+
+          <!-- CABEÇALHO DA RODADA -->
+
+          <button
+            type="button"
+            class="round-header"
+            (click)="toggleRodada(rodada.numero)"
+          >
+
+
+            <div class="round-title">
+
+              <span>
+                RODADA
+              </span>
+
+              <strong>
+                {{ rodada.numero | number:'2.0' }}
+              </strong>
+
+            </div>
+
+
+            <div class="round-info">
+
+              <span>
+                {{ rodada.partidas.length }} PARTIDAS
+              </span>
+
+
+              <span class="round-progress">
+
+                {{
+                  getPartidasFinalizadas(
+                    rodada.partidas
+                  )
+                }}
+
+                /
+                {{ rodada.partidas.length }}
+
+                FINALIZADAS
+
+              </span>
+
+            </div>
+
+
+            <span
+              class="round-arrow"
+              [class.open]="rodada.aberta"
+            >
+              ↓
+            </span>
+
+
+          </button>
+
+
+
+          <!-- ================================================= -->
+          <!-- PARTIDAS DA RODADA -->
+          <!-- ================================================= -->
+
+          <div
+            class="round-matches"
+            *ngIf="rodada.aberta"
+          >
+
+
+            <!-- ================================================= -->
+            <!-- PARTIDA -->
+            <!-- ================================================= -->
+
+            <article
+              class="match-card"
+
+              *ngFor="
+                let partida of rodada.partidas
+              "
+
+              [class.selected]="
+                partidaSelecionada?.id === partida.id
+              "
+
+              [class.finished]="
+                partida.status === 'FINALIZADA'
+              "
+            >
+
+
+              <!-- ============================================= -->
+              <!-- TOPO DA PARTIDA -->
+              <!-- ============================================= -->
+
+              <div class="match-top">
+
+
+                <span class="match-number">
+
+                  PARTIDA
+
+                  {{
+                    getNumeroPartida(
+                      partida.id
+                    )
+                  }}
+
+                </span>
+
+
+                <span
+                  class="match-status"
+
+                  [class.finalized]="
+                    partida.status === 'FINALIZADA'
+                  "
+                >
+
+                  {{
+                    partida.status === 'FINALIZADA'
+                      ? 'FINALIZADA'
+                      : 'AGUARDANDO RESULTADO'
+                  }}
+
+                </span>
+
+              </div>
+
+
+
+              <!-- ============================================= -->
+              <!-- CONFRONTO -->
+              <!-- ============================================= -->
+
+              <div class="match-body">
+
+
+                <!-- JOGADOR CASA -->
+
+                <div class="team">
+
+
+                 <div class="team-logo">
+                  <img
+                    *ngIf="getJogador(partida.jogadorCasaId)?.team?.logo_url"
+                    [src]="getJogador(partida.jogadorCasaId)?.team?.logo_url"
+                    [alt]="getTimeJogador(partida.jogadorCasaId)"
+                  >
+                </div>
+
+
+                  <div>
+
+                   <strong style="color: #fff; font-weight: 100;">
+
+                      {{
+                        getNomeJogador(
+                          partida.jogadorCasaId
+                        )
+                      }}
+
+                    </strong>
+
+
+                    <span>
+
+                      {{
+                        getTimeJogador(
+                          partida.jogadorCasaId
+                        )
+                      }}
+
+                    </span>
+
+                  </div>
+
+                </div>
+
+
+
+                <!-- =========================================== -->
+                <!-- PLACAR -->
+                <!-- =========================================== -->
+
+                <div class="score">
+
+
+                  <ng-container
+                    *ngIf="
+                      partida.status === 'FINALIZADA';
+                      else aguardando
+                    "
+                  >
+
+                    <strong>
+                      {{ partida.golsCasa }}
+                    </strong>
+
+
+                    <span>
+                      X
+                    </span>
+
+
+                    <strong>
+                      {{ partida.golsFora }}
+                    </strong>
+
+                  </ng-container>
+
+
+
+                  <ng-template #aguardando>
+
+                    <span class="vs">
+                      VS
+                    </span>
+
+                  </ng-template>
+
+                </div>
+
+
+
+                <!-- =========================================== -->
+                <!-- JOGADOR FORA -->
+                <!-- =========================================== -->
+
+                <div class="team away">
+
+
+                  <div>
+
+                  <strong style="color: #fff; font-weight: 100;">
+
+                      {{
+                        getNomeJogador(
+                          partida.jogadorForaId
+                        )
+                      }}
+
+                    </strong>
+
+
+                    <span>
+
+                      {{
+                        getTimeJogador(
+                          partida.jogadorForaId
+                        )
+                      }}
+
+                    </span>
+
+                  </div>
+
+
+                <div class="team-logo">
+                <img
+                  *ngIf="getJogador(partida.jogadorForaId)?.team?.logo_url"
+                  [src]="getJogador(partida.jogadorForaId)?.team?.logo_url"
+                  [alt]="getTimeJogador(partida.jogadorForaId)"
+                >
+              </div>
+
+                </div>
+
+              </div>
+
+
+
+              <!-- ============================================= -->
+              <!-- RODAPÉ -->
+              <!-- ============================================= -->
+
+              <div class="match-footer">
+
+
+                <span>
+
+                  {{ partida.fase }}
+
+                </span>
+
+
+
+                <button
+                  type="button"
+
+                  (click)="
+                    selecionarPartida(partida)
+                  "
+                >
+
+                  {{
+                    partida.status === 'FINALIZADA'
+                      ? 'EDITAR RESULTADO'
+                      : 'LANÇAR RESULTADO'
+                  }}
+
+
+                  <span>
+                    →
+                  </span>
+
+                </button>
+
+              </div>
+
+            </article>
+
+
+          </div>
+
+        </section>
+
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ========================================================= -->
+    <!-- PAINEL DE LANÇAMENTO -->
+    <!-- ========================================================= -->
+
+    <aside
+      class="result-panel"
+
+      *ngIf="partidaSelecionada"
+    >
+
+
+      <!-- CABEÇALHO DO PAINEL -->
+
+      <div class="panel-header">
+
+
+        <span>
+          LANÇAMENTO
+        </span>
+
+
+        <button
+          type="button"
+
+          (click)="
+            partidaSelecionada = null
+          "
+        >
+
+          ×
+
+        </button>
+
+      </div>
+
+
+
+      <!-- ===================================================== -->
+      <!-- TÍTULO -->
+      <!-- ===================================================== -->
+
+      <div class="panel-title">
+
+
+        <span>
+
+          RODADA
+
+          {{
+            partidaSelecionada.rodada
+            | number:'2.0'
+          }}
+
+        </span>
+
+
+        <h2>
+
+          REGISTRAR
+
+          <strong>
+            RESULTADO
+          </strong>
+
+        </h2>
+
+      </div>
+
+
+
+      <!-- ===================================================== -->
+      <!-- CONFRONTO SELECIONADO -->
+      <!-- ===================================================== -->
+
+      <div class="selected-match">
+
+
+        <!-- CASA -->
+
+        <div>
+
+          <span>
+
+            {{
+              getNomeJogador(
+                partidaSelecionada.jogadorCasaId
+              )
+            }}
+
+          </span>
+
+
+          <strong>
+
+            {{
+              getTimeJogador(
+                partidaSelecionada.jogadorCasaId
+              )
+            }}
+
+          </strong>
+
+        </div>
+
+
+
+        <span class="selected-vs">
+          X
+        </span>
+
+
+
+        <!-- FORA -->
+
+        <div class="right">
+
+          <span>
+
+            {{
+              getNomeJogador(
+                partidaSelecionada.jogadorForaId
+              )
+            }}
+
+          </span>
+
+
+          <strong>
+
+            {{
+              getTimeJogador(
+                partidaSelecionada.jogadorForaId
+              )
+            }}
+
+          </strong>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ===================================================== -->
+      <!-- PLACAR -->
+      <!-- ===================================================== -->
+
+      <div class="score-form">
+
+
+        <div class="score-input">
+
+
+          <label>
+            GOLS CASA
+          </label>
+
+
+          <input
+            type="number"
+
+            min="0"
+
+            [(ngModel)]="golsCasa"
+          >
+
+        </div>
+
+
+
+        <span>
+          X
+        </span>
+
+
+
+        <div class="score-input">
+
+
+          <label>
+            GOLS FORA
+          </label>
+
+
+          <input
+            type="number"
+
+            min="0"
+
+            [(ngModel)]="golsFora"
+          >
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ===================================================== -->
+      <!-- TIPO DE RESULTADO -->
+      <!-- ===================================================== -->
+
+      <div class="result-type">
+
+
+        <label>
+          TIPO DE RESULTADO
+        </label>
+
+
+        <div class="type-options">
+
+
+          <button
+            type="button"
+
+            [class.active]="
+              tipoResultado === 'NORMAL'
+            "
+
+            (click)="
+              tipoResultado = 'NORMAL'
+            "
+          >
+
+            RESULTADO NORMAL
+
+          </button>
+
+
+
+          <button
+            type="button"
+
+            [class.active]="
+              tipoResultado === 'WO'
+            "
+
+            (click)="
+              tipoResultado = 'WO'
+            "
+          >
+
+            W.O.
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ===================================================== -->
+      <!-- AVISO -->
+      <!-- ===================================================== -->
+
+      <div class="panel-warning">
+
+
+        <strong>
+          ATENÇÃO
+        </strong>
+
+
+        <p>
+
+          Ao salvar, o resultado será considerado
+          oficial e será utilizado para atualizar
+          automaticamente a classificação.
+
+        </p>
+
+
+        <p>
+
+          Confira o confronto e o placar antes
+          de confirmar o lançamento.
+
+        </p>
+
+      </div>
+
+
+
+      <!-- ===================================================== -->
+      <!-- SALVAR -->
+      <!-- ===================================================== -->
+
+      <button
+        type="button"
+
+        class="save-result"
+
+        (click)="
+          salvarResultado()
+        "
+      >
+
+        SALVAR RESULTADO
+
+
+        <span>
+          →
+        </span>
+
+      </button>
+
+
+    </aside>
+
+
+  </main>
+
+</div>

@@ -1,0 +1,196 @@
+<section class="news">
+
+  <div class="news-container">
+
+
+<!-- CABEÇALHO -->
+
+<div class="section-header">
+
+  <div class="section-title">
+
+    <span class="section-number">
+      05
+    </span>
+
+    <span class="section-label">
+      F12 NEWS
+    </span>
+
+  </div>
+
+  <span class="section-status">
+    NOTÍCIAS • DESTAQUES • CURIOSIDADES
+  </span>
+
+</div>
+
+
+<!-- INTRO -->
+
+<div class="news-intro">
+
+  <div>
+
+    <span class="intro-label">
+      POR DENTRO DA BATALHA
+    </span>
+
+    <h2>
+      O QUE ESTÁ
+      <br>
+      <strong>ACONTECENDO?</strong>
+    </h2>
+
+  </div>
+
+  <p>
+    Informações, destaques e curiosidades
+    que movimentam a Batalha dos 12.
+  </p>
+
+</div>
+
+
+<!-- NOTÍCIAS -->
+
+<div class="news-grid">
+
+  <!-- NOTÍCIA -->
+
+  <article
+    class="news-card"
+    *ngFor="let noticia of noticias; let i = index"
+    [class.featured]="noticia.destaque"
+  >
+
+    <!-- TOPO -->
+
+    <div class="news-card-top">
+
+      <span class="news-category">
+        {{ noticia.categoria || 'NOTÍCIA' }}
+      </span>
+
+      <span class="news-number">
+        {{
+          noticia.numero
+            ? (noticia.numero | number:'2.0')
+            : ((i + 1) | number:'2.0')
+        }}
+      </span>
+
+    </div>
+
+
+    <!-- IMAGEM -->
+
+    <div class="news-image">
+
+   <ng-container *ngIf="noticia.imagemUrl; else imagemPadrao">
+  <img
+    [src]="noticia.imagemUrl"
+    [alt]="noticia.titulo"
+  >
+</ng-container>
+
+
+      <ng-template #imagemPadrao>
+
+        <div class="news-image-placeholder">
+
+          <span>
+            F12 NEWS
+          </span>
+
+        </div>
+
+      </ng-template>
+
+    </div>
+
+
+    <!-- CONTEÚDO -->
+
+    <div class="news-card-content">
+
+      <span class="news-tag">
+        {{ noticia.tag || 'F12 NEWS' }}
+      </span>
+
+
+      <h3>
+        {{ noticia.titulo }}
+      </h3>
+
+
+      <p>
+        {{ noticia.resumo }}
+      </p>
+
+    </div>
+
+
+    <!-- RODAPÉ -->
+
+    <div class="news-card-footer">
+
+      <span>
+        F12 NEWS
+      </span>
+
+      <span class="news-arrow">
+        →
+      </span>
+
+    </div>
+
+  </article>
+
+
+  <!-- NENHUMA NOTÍCIA -->
+
+  <div
+    class="news-empty"
+    *ngIf="!carregando && noticias.length === 0"
+  >
+
+    <strong>
+      NENHUMA NOTÍCIA PUBLICADA
+    </strong>
+
+    <span>
+      Em breve teremos novidades da Batalha dos 12.
+    </span>
+
+  </div>
+
+</div>
+
+
+<!-- RODAPÉ -->
+
+<div class="news-footer">
+
+  <span>
+    ATUALIZADO PELO ADMINISTRADOR
+  </span>
+
+  <button
+    type="button"
+    routerLink="/f12-news-geral"
+  >
+
+    VER TODAS AS NOTÍCIAS
+
+    <span>
+      →
+    </span>
+
+  </button>
+
+</div>
+
+  </div>
+
+</section>

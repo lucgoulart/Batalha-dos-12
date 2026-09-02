@@ -1,0 +1,586 @@
+<div class="partidas-page">
+
+  <!-- =========================================
+       CABEÇALHO
+  ========================================== -->
+
+  <header class="page-header">
+
+    <div class="header-title">
+
+      <span class="header-number">
+        03
+      </span>
+
+      <div>
+
+        <span class="header-label">
+          F12 • FIFA 26 LEAGUE
+        </span>
+
+        <h1>
+          TODAS AS
+          <strong>PARTIDAS</strong>
+        </h1>
+
+      </div>
+
+    </div>
+
+    <span class="season">
+      SEASON 01 • 2026
+    </span>
+
+  </header>
+
+
+  <!-- =========================================
+       CONTEÚDO
+  ========================================== -->
+
+  <main class="content">
+
+
+    <!-- =========================================
+         INTRO
+    ========================================== -->
+
+    <section class="intro">
+
+      <div>
+
+        <span class="section-label">
+          FASE DE PONTOS CORRIDOS
+        </span>
+
+        <h2>
+          TODOS CONTRA
+          <strong>TODOS.</strong>
+        </h2>
+
+      </div>
+
+      <p>
+        Cada jogador enfrenta todos os outros
+        uma vez. Ao final das 11 rodadas,
+        os oito melhores avançam para o mata-mata.
+      </p>
+
+    </section>
+
+
+    <!-- =========================================
+         RESUMO
+    ========================================== -->
+
+    <section class="stats">
+
+      <div class="stat">
+
+        <span class="stat-number">
+          {{ totalPartidas }}
+        </span>
+
+        <span class="stat-label">
+          PARTIDAS
+        </span>
+
+      </div>
+
+
+      <div class="stat">
+
+        <span class="stat-number">
+          {{ partidasRealizadas }}
+        </span>
+
+        <span class="stat-label">
+          REALIZADAS
+        </span>
+
+      </div>
+
+
+      <div class="stat">
+
+        <span class="stat-number">
+          {{ partidasPendentes }}
+        </span>
+
+        <span class="stat-label">
+          PENDENTES
+        </span>
+
+      </div>
+
+
+      <div class="stat current">
+
+        <span class="stat-number">
+          {{ rodadaAtual.toString().padStart(2, '0') }}
+        </span>
+
+        <span class="stat-label">
+          RODADA ATUAL
+        </span>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         RODADAS
+    ========================================== -->
+
+    <section class="rounds">
+
+      <div class="rounds-header">
+
+        <div>
+
+          <span class="section-label">
+            CALENDÁRIO
+          </span>
+
+          <h2>
+            RODADAS
+          </h2>
+
+        </div>
+
+        <span class="round-info">
+          {{ rodadas.length }} RODADAS
+        </span>
+
+      </div>
+
+
+      <div class="round-selector">
+
+        <!-- ANTERIOR -->
+
+        <button
+          type="button"
+          (click)="rodadaAnterior()"
+        >
+          ←
+        </button>
+
+
+        <!-- LISTA DE RODADAS -->
+
+        <div class="round-list">
+
+          <button
+            type="button"
+            *ngFor="let rodada of rodadas"
+            [class.active]="
+              rodada === rodadaSelecionada
+            "
+            (click)="selecionarRodada(rodada)"
+          >
+
+            RODADA
+            {{ rodada.toString().padStart(2, '0') }}
+
+          </button>
+
+        </div>
+
+
+        <!-- PRÓXIMA -->
+
+        <button
+          type="button"
+          (click)="proximaRodada()"
+        >
+          →
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         PARTIDAS DA RODADA
+    ========================================== -->
+
+    <section class="matches">
+
+      <div class="matches-header">
+
+        <div>
+
+          <span class="section-label">
+
+            MATCHDAY
+            {{ rodadaSelecionada.toString().padStart(2, '0') }}
+
+          </span>
+
+          <h2>
+
+            RODADA
+            {{ rodadaSelecionada.toString().padStart(2, '0') }}
+
+          </h2>
+
+        </div>
+
+        <span class="matches-count">
+
+          {{ partidasRodada.length.toString().padStart(2, '0') }}
+          PARTIDAS
+
+        </span>
+
+      </div>
+
+
+      <!-- =========================================
+           GRID DE PARTIDAS
+      ========================================== -->
+
+      <div class="matches-grid">
+
+        <article
+          class="match-card"
+          *ngFor="let partida of partidasRodada"
+          [ngClass]="getClassePartida(partida)"
+        >
+
+
+          <!-- =====================================
+               TOPO
+          ====================================== -->
+
+          <div
+            class="match-top"
+            [class.finalizada]="partida.status === 'FINALIZADA'"
+          >
+
+            <span>
+
+              JOGO
+              {{ getNumeroJogo(partida) }}
+
+            </span>
+
+            <strong>
+
+              {{ getStatusPartida(partida) }}
+
+            </strong>
+
+          </div>
+
+
+          <!-- =====================================
+               TIMES
+          ====================================== -->
+
+         <!-- =====================================
+     TIMES
+====================================== -->
+
+    <div class="teams">
+
+      <!-- CASA -->
+
+      <div class="team">
+
+    <div class="team-player">
+
+      <!-- ESCUDO DO TIME -->
+
+      <img
+        *ngIf="getJogador(partida.jogadorCasaId)?.team?.logo_url"
+        class="team-logo"
+        [src]="getJogador(partida.jogadorCasaId)?.team?.logo_url"
+        [alt]="getJogador(partida.jogadorCasaId)?.team?.name || 'Time'"
+      >
+
+    </div>
+
+    <strong style="font-size: 12px;">
+      {{ getNomeJogador(partida.jogadorCasaId) }}
+    </strong>
+
+
+    <!-- WHATSAPP CASA -->
+
+    <a
+      *ngIf="temWhatsapp(partida.jogadorCasaId)"
+      [href]="getLinkWhatsapp(partida.jogadorCasaId)"
+      target="_blank"
+      rel="noopener"
+      class="whatsapp"
+    >
+      WHATSAPP
+    </a>
+
+      </div>
+
+      <!-- =================================
+          PLACAR
+      ================================== -->
+
+      <div
+        class="score"
+        [class.pending-score]="
+          partida.status !== 'FINALIZADA'
+        "
+      >
+
+    <!-- FINALIZADA -->
+
+    <ng-container
+      *ngIf="
+        partida.status === 'FINALIZADA';
+        else partidaPendente
+      "
+    >
+
+      <strong>
+        {{ partida.golsCasa }}
+      </strong>
+
+      <span>
+        ×
+      </span>
+
+      <strong>
+        {{ partida.golsFora }}
+      </strong>
+
+    </ng-container>
+
+
+    <!-- NÃO FINALIZADA -->
+
+    <ng-template #partidaPendente>
+
+      <span>
+        ×
+      </span>
+
+    </ng-template>
+
+      </div>
+
+      <!-- =================================
+          FORA
+      ================================== -->
+
+      <div class="team">
+
+    <div class="team-player">
+
+
+      <!-- ESCUDO DO TIME -->
+
+      <img
+        *ngIf="getJogador(partida.jogadorForaId)?.team?.logo_url"
+        class="team-logo"
+        [src]="getJogador(partida.jogadorForaId)?.team?.logo_url"
+        [alt]="getJogador(partida.jogadorForaId)?.team?.name || 'Time'"
+      >
+
+    </div>
+
+
+    <strong style="font-size: 12px;">
+      {{ getNomeJogador(partida.jogadorForaId) }}
+    </strong>
+
+
+    <!-- WHATSAPP FORA -->
+
+    <a
+      *ngIf="temWhatsapp(partida.jogadorForaId)"
+      [href]="getLinkWhatsapp(partida.jogadorForaId)"
+      target="_blank"
+      rel="noopener"
+      class="whatsapp"
+    >
+      WHATSAPP
+    </a>
+
+      </div>
+
+    </div>
+
+
+
+          <!-- =====================================
+               RODAPÉ DO CARD
+          ====================================== -->
+
+          <div class="match-footer">
+
+
+            <!-- FINALIZADA -->
+
+            <span
+              *ngIf="
+                partida.status === 'FINALIZADA'
+              "
+            >
+
+              RESULTADO CONFIRMADO
+
+            </span>
+
+
+            <!-- NÃO AGENDADA -->
+
+            <span
+              *ngIf="
+                partida.status === 'AGUARDANDO_DATA'
+              "
+            >
+
+              A DEFINIR
+
+            </span>
+
+
+            <!-- AGENDADA -->
+
+            <span
+              *ngIf="
+                partida.status === 'AGENDADA'
+              "
+            >
+
+              {{ formatarData(partida.data) }}
+
+              <ng-container
+                *ngIf="partida.horario"
+              >
+
+                •
+                {{ formatarHorario(partida.horario) }}
+
+              </ng-container>
+
+            </span>
+
+
+            <!-- OUTROS STATUS -->
+
+            <span
+              *ngIf="
+                partida.status !== 'FINALIZADA' &&
+                partida.status !== 'AGUARDANDO_DATA' &&
+                partida.status !== 'AGENDADA'
+              "
+            >
+
+              A DEFINIR
+
+            </span>
+
+
+            <!-- ÍCONE -->
+
+            <span>
+
+              {{
+                partida.status === 'FINALIZADA'
+                  ? '✓'
+                  : '→'
+              }}
+
+            </span>
+
+          </div>
+
+        </article>
+
+
+        <!-- =========================================
+             CASO NÃO EXISTAM PARTIDAS
+        ========================================== -->
+
+        <div
+          *ngIf="
+            !carregando &&
+            partidasRodada.length === 0
+          "
+        >
+
+          Nenhuma partida encontrada
+          para esta rodada.
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         PROGRESSO
+    ========================================== -->
+
+    <section class="progress-section">
+
+      <div class="progress-header">
+
+        <div>
+
+          <span class="section-label">
+            PROGRESSO DO CAMPEONATO
+          </span>
+
+          <h2>
+            CAMINHO ATÉ A GLÓRIA
+          </h2>
+
+        </div>
+
+        <strong>
+          {{ percentualProgresso }}%
+        </strong>
+
+      </div>
+
+
+      <div class="progress-bar">
+
+        <div
+          class="progress-value"
+          [style.width.%]="percentualProgresso"
+        ></div>
+
+      </div>
+
+
+      <div class="progress-footer">
+
+        <span>
+
+          {{ partidasRealizadas }}
+          DE
+          {{ totalPartidas }}
+          PARTIDAS REALIZADAS
+
+        </span>
+
+        <span>
+
+          FALTAM
+          {{ partidasPendentes }}
+
+        </span>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

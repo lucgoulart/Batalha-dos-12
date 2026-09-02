@@ -1,0 +1,563 @@
+<div class="noticias-admin">
+
+  <!-- =========================================
+       CABEÇALHO
+  ========================================== -->
+
+  <header class="admin-header">
+
+    <div>
+
+      <span class="admin-label">
+        PAINEL ADMINISTRATIVO
+      </span>
+
+      <h1>
+        NOTÍCIAS
+      </h1>
+
+      <p>
+        Gerencie as notícias e comunicados oficiais
+        do campeonato.
+      </p>
+
+    </div>
+
+
+    <div class="header-info">
+
+      <div class="info-item">
+
+        <span>
+          TOTAL
+        </span>
+
+        <strong>
+          {{ noticias.length }}
+        </strong>
+
+      </div>
+
+
+      <div class="info-item">
+
+        <span>
+          PUBLICADAS
+        </span>
+
+        <strong>
+          {{ quantidadePublicadas }}
+        </strong>
+
+      </div>
+
+
+      <div class="info-item">
+
+        <span>
+          RASCUNHOS
+        </span>
+
+        <strong>
+          {{ quantidadeRascunhos }}
+        </strong>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================================
+       CONTEÚDO
+  ========================================== -->
+
+  <main class="admin-content">
+
+
+    <!-- =========================================
+         LISTAGEM
+    ========================================== -->
+
+    <section class="news-section">
+
+
+      <!-- CABEÇALHO DA SEÇÃO -->
+
+      <div class="section-heading">
+
+        <div>
+
+          <span>
+            COMUNICAÇÃO OFICIAL
+          </span>
+
+          <h2>
+            NOTÍCIAS
+          </h2>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="new-news-button"
+          (click)="novaNoticia()"
+        >
+
+          <span>
+            +
+          </span>
+
+          NOVA NOTÍCIA
+
+        </button>
+
+      </div>
+
+
+      <!-- =========================================
+           LISTA DE NOTÍCIAS
+      ========================================== -->
+
+      <div class="news-list">
+
+
+        <!-- =======================================
+             NOTÍCIA
+        ======================================== -->
+
+        <article
+          class="news-card"
+          *ngFor="let noticia of noticias"
+        >
+
+
+          <!-- IMAGEM DA NOTÍCIA -->
+
+          <div class="news-image">
+
+            <ng-container
+              *ngIf="
+                noticia.imagemUrl;
+                else imagemPlaceholder
+              "
+            >
+
+              <img
+                [src]="noticia.imagemUrl"
+                [alt]="noticia.titulo"
+              >
+
+            </ng-container>
+
+
+            <ng-template #imagemPlaceholder>
+
+              <div class="image-placeholder">
+
+                <span>
+                  F12 NEWS
+                </span>
+
+              </div>
+
+            </ng-template>
+
+          </div>
+
+
+          <!-- =====================================
+               CONTEÚDO
+          ====================================== -->
+
+          <div class="news-content">
+
+
+            <!-- STATUS / DATA -->
+
+            <div class="news-top">
+
+              <span
+                class="news-status"
+                [class.published]="noticia.publicada"
+                [class.draft]="!noticia.publicada"
+              >
+
+                {{
+                  noticia.publicada
+                    ? 'PUBLICADA'
+                    : 'RASCUNHO'
+                }}
+
+              </span>
+
+
+              <span class="news-date">
+
+                {{
+                  noticia.publicada && noticia.publicadaEm
+                    ? (noticia.publicadaEm | date:'dd/MM/yyyy')
+                    : (noticia.criadaEm | date:'dd/MM/yyyy')
+                }}
+
+              </span>
+
+            </div>
+
+
+            <!-- TÍTULO -->
+
+            <h3>
+              {{ noticia.titulo }}
+            </h3>
+
+
+            <!-- RESUMO -->
+
+            <p class="news-summary">
+              {{ noticia.resumo }}
+            </p>
+
+
+            <!-- =================================
+                 AÇÕES
+            ================================== -->
+
+            <div class="news-actions">
+
+
+              <!-- EDITAR -->
+
+              <button
+                type="button"
+                class="action-button edit"
+                (click)="editarNoticia(noticia)"
+              >
+
+                EDITAR
+
+              </button>
+
+
+              <!-- PUBLICAR / DESPUBLICAR -->
+
+              <button
+                type="button"
+                class="action-button publish"
+                (click)="alternarPublicacao(noticia)"
+              >
+
+                {{
+                  noticia.publicada
+                    ? 'RETIRAR PUBLICAÇÃO'
+                    : 'PUBLICAR'
+                }}
+
+              </button>
+
+
+              <!-- EXCLUIR -->
+
+              <button
+                type="button"
+                class="action-button delete"
+                (click)="excluirNoticia(noticia)"
+              >
+
+                EXCLUIR
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- =======================================
+             NENHUMA NOTÍCIA
+        ======================================== -->
+
+        <div
+          class="empty-state"
+          *ngIf="noticias.length === 0"
+        >
+
+          <span>
+            +
+          </span>
+
+          <strong>
+            NENHUMA NOTÍCIA CADASTRADA
+          </strong>
+
+          <p>
+            Crie a primeira notícia do campeonato.
+          </p>
+
+          <button
+            type="button"
+            (click)="novaNoticia()"
+          >
+
+            CRIAR NOTÍCIA
+
+          </button>
+
+        </div>
+
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         PAINEL LATERAL DO FORMULÁRIO
+    ========================================== -->
+
+    <aside
+      class="news-form-panel"
+      *ngIf="formularioAberto"
+    >
+
+
+      <!-- =======================================
+           CABEÇALHO DO FORMULÁRIO
+      ======================================== -->
+
+      <div class="panel-header">
+
+        <div>
+
+          <span>
+            COMUNICAÇÃO
+          </span>
+
+          <strong>
+
+            {{
+              modoFormulario === 'CRIAR'
+                ? 'NOVA NOTÍCIA'
+                : 'EDITAR NOTÍCIA'
+            }}
+
+          </strong>
+
+        </div>
+
+
+        <!-- FECHAR -->
+
+        <button
+          type="button"
+          class="close-button"
+          (click)="fecharFormulario()"
+        >
+
+          ×
+
+        </button>
+
+      </div>
+
+
+      <!-- =======================================
+           TÍTULO
+      ======================================== -->
+
+      <div class="form-field">
+
+        <label>
+          TÍTULO
+        </label>
+
+        <input
+          type="text"
+          [(ngModel)]="titulo"
+          placeholder="Digite o título da notícia"
+          maxlength="150"
+        >
+
+      </div>
+
+
+      <!-- =======================================
+           RESUMO
+      ======================================== -->
+
+      <div class="form-field">
+
+        <label>
+          RESUMO
+        </label>
+
+        <textarea
+          [(ngModel)]="resumo"
+          placeholder="Escreva um breve resumo da notícia"
+          rows="3"
+          maxlength="300"
+        ></textarea>
+
+      </div>
+
+
+      <!-- =======================================
+           CONTEÚDO
+      ======================================== -->
+
+      <div class="form-field">
+
+        <label>
+          CONTEÚDO
+        </label>
+
+        <textarea
+          [(ngModel)]="conteudo"
+          placeholder="Escreva o conteúdo completo da notícia"
+          rows="8"
+        ></textarea>
+
+      </div>
+
+
+      <!-- =======================================
+           IMAGEM
+      ======================================== -->
+
+      <div class="form-field">
+
+        <label>
+          IMAGEM
+        </label>
+
+
+        <!-- SELECIONAR ARQUIVO -->
+
+        <input
+          type="file"
+          accept="image/*"
+          (change)="selecionarImagem($event)"
+        >
+
+
+        <small>
+          Selecione uma imagem do seu computador.
+        </small>
+
+      </div>
+
+
+      <!-- =======================================
+           PREVIEW DA IMAGEM
+      ======================================== -->
+
+      <div
+        class="image-preview"
+        *ngIf="imagemUrl"
+      >
+
+        <img
+          [src]="imagemUrl"
+          alt="Prévia da notícia"
+        >
+
+      </div>
+
+
+      <!-- =======================================
+           PUBLICAÇÃO
+      ======================================== -->
+
+      <div class="publication-field">
+
+        <div>
+
+          <label>
+            STATUS DA NOTÍCIA
+          </label>
+
+          <span>
+
+            {{
+              publicada
+                ? 'A notícia ficará visível para os usuários.'
+                : 'A notícia ficará salva como rascunho.'
+            }}
+
+          </span>
+
+        </div>
+
+
+        <!-- TOGGLE -->
+
+        <button
+          type="button"
+          class="toggle"
+          [class.active]="publicada"
+          (click)="publicada = !publicada"
+        >
+
+          <span></span>
+
+        </button>
+
+      </div>
+
+
+      <!-- =======================================
+           AVISO
+      ======================================== -->
+
+      <div class="panel-warning">
+
+        <strong>
+          ATENÇÃO
+        </strong>
+
+        <p>
+
+          {{
+            publicada
+              ? 'Ao salvar, esta notícia ficará disponível publicamente no campeonato.'
+              : 'A notícia será salva como rascunho e não ficará disponível para os usuários.'
+          }}
+
+        </p>
+
+      </div>
+
+
+      <!-- =======================================
+           SALVAR
+      ======================================== -->
+
+      <button
+        type="button"
+        class="save-news"
+        (click)="salvarNoticia()"
+      >
+
+        {{
+          modoFormulario === 'CRIAR'
+            ? 'CRIAR NOTÍCIA'
+            : 'SALVAR ALTERAÇÕES'
+        }}
+
+        <span>
+          →
+        </span>
+
+      </button>
+
+
+    </aside>
+
+
+  </main>
+
+</div>

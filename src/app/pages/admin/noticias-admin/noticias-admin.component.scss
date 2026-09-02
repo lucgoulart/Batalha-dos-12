@@ -1,0 +1,741 @@
+.noticias-admin {
+  min-height: 100vh;
+  background: #f5f6f8;
+  padding: 40px;
+  color: #151515;
+}
+
+
+/* =========================================================
+   CABEÇALHO
+   ========================================================= */
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+
+.admin-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  opacity: .55;
+}
+
+
+.admin-header h1 {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+
+.admin-header p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: #777;
+}
+
+
+/* =========================================================
+   INFORMAÇÕES DO CABEÇALHO
+   ========================================================= */
+
+.header-info {
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+  width: 100%;
+}
+
+
+.info-item {
+  min-width: 100px;
+  padding: 15px 18px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  text-align: center;
+}
+
+
+.info-item span {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  color: #888;
+  margin-bottom: 5px;
+}
+
+
+.info-item strong {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   CONTEÚDO
+   ========================================================= */
+
+.admin-content {
+  position: relative;
+}
+
+
+.news-section {
+  width: 100%;
+}
+
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+
+.section-heading span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: #999;
+  margin-bottom: 5px;
+}
+
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   BOTÃO NOVA NOTÍCIA
+   ========================================================= */
+
+.new-news-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  background: #151515;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+
+.new-news-button span {
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+}
+
+
+.new-news-button:hover {
+  transform: translateY(-1px);
+  opacity: .9;
+}
+
+
+/* =========================================================
+   LISTA
+   ========================================================= */
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+/* =========================================================
+   CARD DA NOTÍCIA
+   ========================================================= */
+
+.news-card {
+  display: flex;
+  min-height: 190px;
+  background: #fff;
+  border: 1px solid #e7e7e7;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: .2s ease;
+}
+
+
+.news-card:hover {
+  border-color: #d5d5d5;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .04);
+}
+
+
+/* =========================================================
+   IMAGEM
+   ========================================================= */
+
+.news-image {
+  width: 240px;
+  min-width: 240px;
+  background: #eceef1;
+  overflow: hidden;
+}
+
+
+.news-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9eaec;
+}
+
+
+.image-placeholder span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #aaa;
+}
+
+
+/* =========================================================
+   CONTEÚDO DA NOTÍCIA
+   ========================================================= */
+
+.news-content {
+  flex: 1;
+  padding: 22px 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.news-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+
+.news-status {
+  display: inline-flex;
+  padding: 5px 9px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+
+.news-status.published {
+  background: #e8f5ed;
+  color: #267343;
+}
+
+
+.news-status.draft {
+  background: #f1f1f1;
+  color: #777;
+}
+
+
+.news-date {
+  font-size: 11px;
+  color: #999;
+}
+
+
+.news-content h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+
+.news-summary {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 800px;
+}
+
+
+/* =========================================================
+   AÇÕES
+   ========================================================= */
+
+.news-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+
+.action-button {
+  border: 1px solid #ddd;
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+
+.action-button:hover {
+  background: #f5f5f5;
+}
+
+
+.action-button.publish {
+  border-color: #d8e9dd;
+}
+
+
+.action-button.delete {
+  color: #b33131;
+  border-color: #efd2d2;
+}
+
+
+.action-button.delete:hover {
+  background: #fff4f4;
+}
+
+
+/* =========================================================
+   ESTADO VAZIO
+   ========================================================= */
+
+.empty-state {
+  padding: 70px 20px;
+  background: #fff;
+  border: 1px dashed #ddd;
+  border-radius: 10px;
+  text-align: center;
+}
+
+
+.empty-state > span {
+  display: block;
+  font-size: 28px;
+  color: #aaa;
+  margin-bottom: 12px;
+}
+
+
+.empty-state strong {
+  display: block;
+  font-size: 13px;
+  letter-spacing: .5px;
+}
+
+
+.empty-state p {
+  margin: 8px 0 20px;
+  font-size: 12px;
+  color: #999;
+}
+
+
+.empty-state button {
+  border: 0;
+  background: #151515;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   PAINEL LATERAL
+   ========================================================= */
+
+.news-form-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 440px;
+  max-width: 90vw;
+  height: 100vh;
+  background: #fff;
+  border-left: 1px solid #e5e5e5;
+  box-shadow: -12px 0 35px rgba(0, 0, 0, .08);
+  padding: 28px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+
+/* =========================================================
+   CABEÇALHO DO PAINEL
+   ========================================================= */
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+}
+
+
+.panel-header span {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #999;
+  margin-bottom: 5px;
+}
+
+
+.panel-header strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+
+.close-button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 50%;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+  color: #555;
+}
+
+
+.close-button:hover {
+  background: #f5f5f5;
+}
+
+
+/* =========================================================
+   FORMULÁRIO
+   ========================================================= */
+
+.form-field {
+  margin-bottom: 22px;
+}
+
+
+.form-field label,
+.publication-field label {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 12px 13px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  resize: vertical;
+  transition: .2s ease;
+}
+
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: #222;
+}
+
+
+.form-field textarea {
+  line-height: 1.5;
+}
+
+
+.form-field small {
+  display: block;
+  margin-top: 6px;
+  color: #999;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   PREVIEW DA IMAGEM
+   ========================================================= */
+
+.image-preview {
+  margin-top: -8px;
+  margin-bottom: 22px;
+  height: 150px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #eee;
+}
+
+
+.image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* =========================================================
+   PUBLICAÇÃO
+   ========================================================= */
+
+.publication-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px;
+  background: #f7f7f7;
+  border-radius: 7px;
+  margin-bottom: 18px;
+}
+
+
+.publication-field label {
+  margin-bottom: 4px;
+}
+
+
+.publication-field span {
+  display: block;
+  font-size: 10px;
+  color: #999;
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   TOGGLE
+   ========================================================= */
+
+.toggle {
+  width: 46px;
+  height: 25px;
+  padding: 3px;
+  border: 0;
+  border-radius: 20px;
+  background: #d5d5d5;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: .2s ease;
+}
+
+
+.toggle span {
+  display: block;
+  width: 19px;
+  height: 19px;
+  background: #fff;
+  border-radius: 50%;
+  transition: .2s ease;
+}
+
+
+.toggle.active {
+  background: #222;
+}
+
+
+.toggle.active span {
+  transform: translateX(21px);
+}
+
+
+/* =========================================================
+   AVISO
+   ========================================================= */
+
+.panel-warning {
+  padding: 14px;
+  background: #faf8f0;
+  border: 1px solid #eee7d1;
+  border-radius: 7px;
+  margin-bottom: 20px;
+}
+
+
+.panel-warning strong {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+
+.panel-warning p {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #777;
+}
+
+
+/* =========================================================
+   SALVAR
+   ========================================================= */
+
+.save-news {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 0;
+  background: #151515;
+  color: #fff;
+  padding: 15px 17px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .7px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+
+.save-news:hover {
+  opacity: .9;
+}
+
+
+.save-news span {
+  font-size: 17px;
+}
+
+
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .noticias-admin {
+    padding: 25px 18px;
+  }
+
+
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+
+  .header-info {
+    width: 100%;
+  }
+
+
+  .info-item {
+    flex: 1;
+  }
+
+
+  .news-image {
+    width: 180px;
+    min-width: 180px;
+  }
+
+}
+
+
+@media (max-width: 650px) {
+
+  .admin-header h1 {
+    font-size: 30px;
+  }
+
+
+  .section-heading {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+
+
+  .new-news-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+
+  .news-card {
+    flex-direction: column;
+  }
+
+
+  .news-image {
+    width: 100%;
+    min-width: 100%;
+    height: 180px;
+  }
+
+
+  .news-actions {
+    flex-wrap: wrap;
+  }
+
+
+  .action-button {
+    flex: 1;
+  }
+
+
+  .news-form-panel {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 22px 18px;
+  }
+
+}

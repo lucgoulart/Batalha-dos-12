@@ -1,0 +1,869 @@
+<div class="classificacao-page">
+
+  <!-- =========================================
+       CABEÇALHO
+  ========================================== -->
+
+  <header class="page-header">
+
+
+<div class="header-title">
+
+  <span class="header-number">
+    02
+  </span>
+
+  <div>
+
+    <span class="header-label">
+      F12 • FIFA 26 LEAGUE
+    </span>
+
+    <h1>
+      CLASSIFICAÇÃO
+      <strong>GERAL</strong>
+    </h1>
+
+  </div>
+
+</div>
+
+<span class="season">
+  SEASON 01 • 2026
+</span>
+
+
+  </header>
+
+  <!-- =========================================
+       CONTEÚDO
+  ========================================== -->
+
+  <main class="content">
+
+
+<!-- =========================================
+     CARREGANDO
+========================================== -->
+
+<div
+  class="classification-loading"
+  *ngIf="carregando"
+>
+
+  <span>
+    CARREGANDO CLASSIFICAÇÃO...
+  </span>
+
+</div>
+
+
+<!-- =========================================
+     ERRO
+========================================== -->
+
+<div
+  class="classification-error"
+  *ngIf="!carregando && erro"
+>
+
+  <span>
+    {{ erro }}
+  </span>
+
+  <button
+    type="button"
+    (click)="atualizar()"
+  >
+    TENTAR NOVAMENTE
+  </button>
+
+</div>
+
+
+<!-- =========================================
+     CONTEÚDO PRINCIPAL
+========================================== -->
+
+<ng-container
+  *ngIf="!carregando && !erro"
+>
+
+
+  <!-- =========================================
+       PONTOS CORRIDOS
+  ========================================== -->
+
+  <ng-container
+    *ngIf="!mataMataAtivo"
+  >
+
+
+    <!-- =======================================
+         CLASSIFICAÇÃO
+    ======================================== -->
+
+    <section class="standings-section">
+
+      <div class="section-heading">
+
+        <div>
+
+          <span class="section-label">
+            TABELA
+          </span>
+
+          <h2>
+            CLASSIFICAÇÃO
+          </h2>
+
+        </div>
+
+        <span class="section-info">
+          {{ totalJogadores }} JOGADORES
+        </span>
+
+      </div>
+
+
+      <!-- =======================================
+           TABELA
+      ======================================== -->
+
+      <div class="standings-table">
+
+
+        <!-- CABEÇALHO -->
+
+        <div class="table-header">
+
+          <span class="position-title">
+            #
+          </span>
+
+          <span class="player-title">
+            JOGADOR
+          </span>
+
+          <span
+            class="stat-title"
+            title="Pontos"
+          >
+            PTS
+          </span>
+
+          <span
+            class="stat-title"
+            title="Partidas jogadas"
+          >
+            PJ
+          </span>
+
+          <span
+            class="stat-title"
+            title="Vitórias"
+          >
+            VIT
+          </span>
+
+          <span
+            class="stat-title"
+            title="Empates"
+          >
+            E
+          </span>
+
+          <span
+            class="stat-title"
+            title="Derrotas"
+          >
+            DER
+          </span>
+
+          <span
+            class="stat-title"
+            title="Gols marcados"
+          >
+            GM
+          </span>
+
+          <span
+            class="stat-title"
+            title="Gols contra"
+          >
+            GC
+          </span>
+
+          <span
+            class="stat-title"
+            title="Saldo de gols"
+          >
+            SG
+          </span>
+
+          <span
+            class="last-five-title"
+            title="Últimos 5 resultados"
+          >
+            ÚLTIMOS 5
+          </span>
+
+        </div>
+
+
+        <!-- =======================================
+             JOGADORES
+        ======================================== -->
+
+        <ng-container
+          *ngFor="let jogador of classificacao"
+        >
+
+          <div
+            class="table-row"
+
+            [class.first-place]="
+              jogador.posicao === 1
+            "
+
+            [class.eliminated]="
+              jogador.posicao >= 9
+            "
+
+            [class.match-1]="
+              jogador.posicao === 1 ||
+              jogador.posicao === 8
+            "
+
+            [class.match-2]="
+              jogador.posicao === 2 ||
+              jogador.posicao === 7
+            "
+
+            [class.match-3]="
+              jogador.posicao === 3 ||
+              jogador.posicao === 6
+            "
+
+            [class.match-4]="
+              jogador.posicao === 4 ||
+              jogador.posicao === 5
+            "
+          >
+
+
+            <!-- POSIÇÃO -->
+
+            <span class="position">
+              {{ jogador.posicao }}
+            </span>
+
+
+            <!-- JOGADOR -->
+
+            <div class="player">
+
+              <div class="player-logo">
+
+                <img
+                  *ngIf="jogador.jogador.team"
+                  [src]="jogador.jogador.team.logo_url"
+                  [alt]="jogador.jogador.team.name"
+                  class="team-logo"
+                >
+
+              </div>
+
+              <div class="player-info">
+
+                <strong>
+                  {{ jogador.jogador.nome }}
+                </strong>
+
+              </div>
+
+            </div>
+
+
+            <!-- PONTOS -->
+
+            <strong class="points">
+              {{ jogador.pontos }}
+            </strong>
+
+
+            <!-- PARTIDAS -->
+
+            <span class="stat">
+              {{ jogador.jogos }}
+            </span>
+
+
+            <!-- VITÓRIAS -->
+
+            <span class="stat wins-stat">
+              {{ jogador.vitorias }}
+            </span>
+
+
+            <!-- EMPATES -->
+
+            <span class="stat">
+              {{ jogador.empates }}
+            </span>
+
+
+            <!-- DERROTAS -->
+
+            <span class="stat losses-stat">
+              {{ jogador.derrotas }}
+            </span>
+
+
+            <!-- GOLS MARCADOS -->
+
+            <span class="stat">
+              {{ jogador.golsMarcados }}
+            </span>
+
+
+            <!-- GOLS CONTRA -->
+
+            <span class="stat">
+              {{ jogador.golsContra }}
+            </span>
+
+
+            <!-- SALDO -->
+
+            <span
+              class="goal-difference"
+
+              [class.negative]="
+                jogador.saldoGols < 0
+              "
+            >
+
+              {{
+                jogador.saldoGols > 0
+                  ? '+' + jogador.saldoGols
+                  : jogador.saldoGols
+              }}
+
+            </span>
+
+
+            <!-- ÚLTIMOS 5 -->
+
+            <div class="last-five">
+
+              <ng-container
+                *ngIf="
+                  jogador.ultimos5.length > 0
+                "
+              >
+
+                <span
+                  *ngFor="
+                    let resultado of jogador.ultimos5
+                  "
+
+                  class="last-result"
+
+                  [class.win]="
+                    resultado.tipo === 'VITORIA'
+                  "
+
+                  [class.draw]="
+                    resultado.tipo === 'EMPATE'
+                  "
+
+                  [class.loss]="
+                    resultado.tipo === 'DERROTA'
+                  "
+
+                  [title]="
+                    nomeResultado(resultado)
+                  "
+                >
+
+                  {{ simboloResultado(resultado) }}
+
+                </span>
+
+              </ng-container>
+
+
+              <span
+                *ngIf="
+                  jogador.ultimos5.length === 0
+                "
+                class="no-results"
+              >
+                —
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- CORTE G8 -->
+
+          <div
+            *ngIf="jogador.posicao === 8"
+            class="cut-line"
+          >
+
+            <span>
+              CORTE DO MATA-MATA
+            </span>
+
+            <strong>
+              G8
+            </strong>
+
+          </div>
+
+        </ng-container>
+
+      </div>
+
+
+      <!-- =======================================
+           LEGENDA
+      ======================================== -->
+
+      <div class="table-index">
+
+        <div class="index-item">
+
+          <span
+            class="index-dot qualified"
+          ></span>
+
+          <span>
+            1º — 8º CLASSIFICADOS
+          </span>
+
+        </div>
+
+
+        <div class="index-item">
+
+          <span
+            class="index-dot eliminated"
+          ></span>
+
+          <span>
+            9º — 12º ELIMINADOS
+          </span>
+
+        </div>
+
+
+        <div class="index-item">
+
+          <span
+            class="index-dot knockout"
+          ></span>
+
+          <span>
+            COR — POSSÍVEL CONFRONTO
+          </span>
+
+        </div>
+
+
+        <div class="index-item">
+
+          <span class="last-result win">
+            ✓
+          </span>
+
+          <span>
+            VITÓRIA
+          </span>
+
+        </div>
+
+
+        <div class="index-item">
+
+          <span class="last-result draw">
+            —
+          </span>
+
+          <span>
+            EMPATE
+          </span>
+
+        </div>
+
+
+        <div class="index-item">
+
+          <span class="last-result loss">
+            X
+          </span>
+
+          <span>
+            DERROTA
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         ÍNDICES DO CAMPEONATO
+    ========================================== -->
+
+    <section class="competition-index">
+
+      <div class="section-heading">
+
+        <div>
+
+          <span class="section-label">
+            ENTENDA A TABELA
+          </span>
+
+          <h2>
+            ÍNDICES DO CAMPEONATO
+          </h2>
+
+        </div>
+
+      </div>
+
+
+      <div class="index-grid">
+
+
+        <!-- CLASSIFICADOS -->
+
+        <div class="index-card qualified-card">
+
+          <span class="index-number">
+            01
+          </span>
+
+          <div>
+
+            <strong>
+              CLASSIFICADOS
+            </strong>
+
+            <p>
+              Os 8 primeiros colocados
+              avançam para o mata-mata.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- ELIMINADOS -->
+
+        <div class="index-card eliminated-card">
+
+          <span class="index-number">
+            02
+          </span>
+
+          <div>
+
+            <strong>
+              ELIMINADOS
+            </strong>
+
+            <p>
+              Do 9º ao 12º colocado,
+              o campeonato termina.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- CONFRONTOS -->
+
+        <div class="index-card match-index-card">
+
+          <span class="index-number">
+            03
+          </span>
+
+          <div>
+
+            <strong>
+              POSSÍVEIS CONFRONTOS
+            </strong>
+
+            <div class="match-list">
+
+              <div
+                class="match-index match-1-index"
+              >
+
+                <span></span>
+
+                <strong>
+                  1º × 8º
+                </strong>
+
+              </div>
+
+
+              <div
+                class="match-index match-2-index"
+              >
+
+                <span></span>
+
+                <strong>
+                  2º × 7º
+                </strong>
+
+              </div>
+
+
+              <div
+                class="match-index match-3-index"
+              >
+
+                <span></span>
+
+                <strong>
+                  3º × 6º
+                </strong>
+
+              </div>
+
+
+              <div
+                class="match-index match-4-index"
+              >
+
+                <span></span>
+
+                <strong>
+                  4º × 5º
+                </strong>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- MATA-MATA -->
+
+        <div class="index-card knockout-card">
+
+          <span class="index-number">
+            04
+          </span>
+
+          <div>
+
+            <strong>
+              MATA-MATA
+            </strong>
+
+            <p>
+              Quartas, semifinais
+              e a grande final.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         MATA-MATA ATUAL
+    ========================================== -->
+
+    <section class="current-bracket">
+
+      <div class="section-heading">
+
+        <div>
+
+          <span class="section-label">
+            PROJEÇÃO EM TEMPO REAL
+          </span>
+
+          <h2>
+            MATA-MATA ATUAL
+          </h2>
+
+        </div>
+
+        <span class="bracket-status">
+          BASEADO NA CLASSIFICAÇÃO ATUAL
+        </span>
+
+      </div>
+
+
+      <div class="bracket-grid">
+
+
+        <!-- QF 01 -->
+
+        <div class="bracket-match match-1">
+
+          <span class="match-number">
+            QF 01
+          </span>
+
+          <div>
+
+            <strong>
+              1º
+              {{ jogadorPrimeiro?.jogador?.nome || '—' }}
+            </strong>
+
+            <span>
+              ×
+            </span>
+
+            <strong>
+              8º
+              {{ jogadorOitavo?.jogador?.nome || '—' }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- QF 02 -->
+
+        <div class="bracket-match match-4">
+
+          <span class="match-number">
+            QF 02
+          </span>
+
+          <div>
+
+            <strong>
+              4º
+              {{ jogadorQuarto?.jogador?.nome || '—' }}
+            </strong>
+
+            <span>
+              ×
+            </span>
+
+            <strong>
+              5º
+              {{ jogadorQuinto?.jogador?.nome || '—' }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- QF 03 -->
+
+        <div class="bracket-match match-2">
+
+          <span class="match-number">
+            QF 03
+          </span>
+
+          <div>
+
+            <strong>
+              2º
+              {{ jogadorSegundo?.jogador?.nome || '—' }}
+            </strong>
+
+            <span>
+              ×
+            </span>
+
+            <strong>
+              7º
+              {{ jogadorSetimo?.jogador?.nome || '—' }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- QF 04 -->
+
+        <div class="bracket-match match-3">
+
+          <span class="match-number">
+            QF 04
+          </span>
+
+          <div>
+
+            <strong>
+              3º
+              {{ jogadorTerceiro?.jogador?.nome || '—' }}
+            </strong>
+
+            <span>
+              ×
+            </span>
+
+            <strong>
+              6º
+              {{ jogadorSexto?.jogador?.nome || '—' }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </ng-container>
+
+
+  <!-- =========================================
+       FASE MATA-MATA
+  ========================================== -->
+
+  <ng-container
+    *ngIf="mataMataAtivo"
+  >
+
+    <app-mata-mata
+  *ngIf="mataMataAtivo"
+  [classificacao]="classificacao"
+></app-mata-mata>
+
+  </ng-container>
+
+
+</ng-container>
+
+  </main>
+
+</div>

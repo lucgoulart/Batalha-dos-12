@@ -1,0 +1,517 @@
+
+.results {
+  position: relative;
+
+  padding: 140px 5%;
+
+  background: #050505;
+
+  color: #ffffff;
+
+  overflow: hidden;
+}
+
+
+.results-container {
+  width: 100%;
+
+  max-width: 1200px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.section-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 80px;
+}
+
+
+.section-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+}
+
+
+.section-number {
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  opacity: 0.35;
+}
+
+
+.section-label {
+  position: relative;
+
+  padding-left: 35px;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 5px;
+
+  opacity: 0.6;
+}
+
+
+.section-label::before {
+  content: '';
+
+  position: absolute;
+
+  left: 0;
+
+  top: 50%;
+
+  width: 22px;
+
+  height: 1px;
+
+  background: #ffffff;
+
+  opacity: 0.5;
+}
+
+
+.section-status {
+  font-size: 8px;
+
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  opacity: 0.3;
+}
+
+
+/* =========================================
+   RODADA
+========================================= */
+
+.round-header {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  margin-bottom: 35px;
+
+  padding-bottom: 25px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+.round-label {
+  display: block;
+
+  margin-bottom: 10px;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 4px;
+
+  opacity: 0.35;
+}
+
+
+.round-header h2 {
+  margin: 0;
+
+  font-size: clamp(35px, 5vw, 65px);
+
+  font-weight: 900;
+
+  line-height: 0.9;
+
+  letter-spacing: -3px;
+}
+
+
+.round-header h2 strong {
+  opacity: 0.35;
+}
+
+
+.round-date {
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 3px;
+
+  opacity: 0.4;
+}
+
+
+/* =========================================
+   LISTA
+========================================= */
+
+.results-list {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+/* =========================================
+   RESULTADO
+========================================= */
+
+.result {
+  min-height: 145px;
+
+  display: grid;
+
+  grid-template-columns: 120px 1fr 80px;
+
+  align-items: center;
+
+  gap: 30px;
+
+  padding: 20px 0;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  transition:
+    padding 0.25s ease,
+    background 0.25s ease;
+}
+
+
+.result:last-child {
+  border-bottom: none;
+}
+
+
+.result:hover {
+  padding-left: 20px;
+
+  padding-right: 20px;
+
+  background: rgba(255, 255, 255, 0.025);
+}
+
+
+/* =========================================
+   INFORMAÇÕES
+========================================= */
+
+.result-info {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+
+.result-number {
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  opacity: 0.3;
+}
+
+
+.result-status {
+  font-size: 7px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  opacity: 0.25;
+}
+
+
+/* =========================================
+   TIMES
+========================================= */
+
+.result-teams {
+  display: grid;
+
+  grid-template-columns: 1fr 120px 1fr;
+
+  align-items: center;
+
+  gap: 25px;
+}
+
+
+.team-home {
+  text-align: right;
+}
+
+
+.team-away {
+  text-align: left;
+}
+
+
+.team-name {
+  font-size: clamp(19px, 2.5vw, 30px);
+
+  font-weight: 900;
+
+  letter-spacing: -1px;
+}
+
+
+/* =========================================
+   PLACAR
+========================================= */
+
+.score {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 12px;
+}
+
+
+.score strong {
+  min-width: 38px;
+
+  font-size: clamp(35px, 4vw, 50px);
+
+  font-weight: 900;
+
+  line-height: 1;
+
+  text-align: center;
+}
+
+
+.score span {
+  font-size: 11px;
+
+  font-weight: 800;
+
+  opacity: 0.25;
+}
+
+
+/* =========================================
+   DATA
+========================================= */
+
+.result-date {
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  text-align: right;
+
+  opacity: 0.3;
+}
+
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.results-footer {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding-top: 30px;
+}
+
+
+.results-footer > span {
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 3px;
+
+  opacity: 0.3;
+}
+
+
+.results-footer button {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #ffffff;
+
+  font-size: 9px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  cursor: pointer;
+
+  transition: opacity 0.25s ease;
+}
+
+
+.results-footer button span {
+  font-size: 18px;
+
+  transition: transform 0.25s ease;
+}
+
+
+.results-footer button:hover {
+  opacity: 0.6;
+}
+
+
+.results-footer button:hover span {
+  transform: translateX(5px);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .results {
+    padding: 100px 25px;
+  }
+
+
+  .section-header {
+    margin-bottom: 55px;
+  }
+
+
+  .section-status {
+    display: none;
+  }
+
+
+  .round-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 20px;
+  }
+
+
+  .round-header h2 {
+    font-size: 48px;
+  }
+
+
+  .round-date {
+    font-size: 8px;
+  }
+
+
+  .result {
+    min-height: 130px;
+
+    grid-template-columns: 55px 1fr 45px;
+
+    gap: 10px;
+
+    padding: 20px 0;
+  }
+
+
+  .result:hover {
+    padding-left: 5px;
+
+    padding-right: 5px;
+  }
+
+
+  .result-teams {
+    grid-template-columns: 1fr 70px 1fr;
+
+    gap: 8px;
+  }
+
+
+  .team-name {
+    font-size: 15px;
+
+    letter-spacing: -0.5px;
+  }
+
+
+  .score {
+    gap: 5px;
+  }
+
+
+  .score strong {
+    min-width: 22px;
+
+    font-size: 30px;
+  }
+
+
+  .score span {
+    font-size: 8px;
+  }
+
+
+  .result-date {
+    font-size: 7px;
+  }
+
+
+  .results-footer {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 25px;
+  }
+
+}
+
+.team-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+}

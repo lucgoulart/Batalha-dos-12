@@ -1,0 +1,202 @@
+<section class="matches">
+
+  <div class="matches-container">
+
+<!-- CABEÇALHO -->
+
+<div class="section-header">
+
+  <div class="section-title">
+
+    <span class="section-number">
+      02
+    </span>
+
+    <span class="section-label">
+      PRÓXIMAS PARTIDAS
+    </span>
+
+  </div>
+
+  <span class="section-status">
+    SEASON 01 • 2026
+  </span>
+
+</div>
+
+
+<!-- RODADA -->
+
+<div class="round-header">
+
+  <div>
+
+    <span class="round-label">
+      PRÓXIMA RODADA
+    </span>
+
+    <h2>
+      RODADA <strong>{{ rodadaAtual | number:'2.0-0' }}</strong>
+    </h2>
+
+  </div>
+
+</div>
+
+
+<!-- PARTIDAS -->
+
+<div class="matches-list">
+
+  <article
+    class="match"
+    *ngFor="let partida of partidasProximas; let i = index"
+  >
+
+    <!-- INFORMAÇÕES DA PARTIDA -->
+
+    <div class="match-info">
+
+      <span class="match-number">
+        {{ getNumeroPartida(i) }}
+      </span>
+
+      <span class="match-time">
+
+        <ng-container *ngIf="partida.data; else dataIndefinida">
+
+          {{ formatarData(partida.data) }}
+
+          <ng-container *ngIf="partida.horario">
+            • {{ partida.horario }}
+          </ng-container>
+
+        </ng-container>
+
+        <ng-template #dataIndefinida>
+          A DEFINIR
+        </ng-template>
+
+      </span>
+
+    </div>
+
+
+    <!-- JOGADORES -->
+
+    <div class="match-teams">
+
+
+      <!-- CASA -->
+
+      <div class="team team-home">
+
+        <div class="team-player">
+
+          <!-- NOME -->
+
+          <span class="team-name">
+            {{ getNomeJogador(partida.jogadorCasaId) }}
+          </span>
+
+          <!-- ESCUDO DO TIME -->
+
+          <img
+            *ngIf="getJogador(partida.jogadorCasaId)?.team?.logo_url"
+            class="team-logo"
+            [src]="getJogador(partida.jogadorCasaId)?.team?.logo_url"
+            alt=""
+          >
+
+        </div>
+
+        <span class="team-label">
+          CASA
+        </span>
+
+      </div>
+
+
+      <!-- VS -->
+
+      <div class="versus">
+
+        <span>
+          VS
+        </span>
+
+      </div>
+
+
+      <!-- FORA -->
+
+      <div class="team team-away">
+
+        <div class="team-player">
+
+          <!-- ESCUDO DO TIME -->
+
+          <img
+            *ngIf="getJogador(partida.jogadorForaId)?.team?.logo_url"
+            class="team-logo"
+            [src]="getJogador(partida.jogadorForaId)?.team?.logo_url"
+            alt=""
+          >
+
+          <!-- NOME -->
+
+          <span class="team-name">
+            {{ getNomeJogador(partida.jogadorForaId) }}
+          </span>
+
+        </div>
+
+        <span class="team-label">
+          FORA
+        </span>
+
+      </div>
+
+
+    </div>
+
+
+    <!-- SETA -->
+
+    <div class="match-arrow">
+      →
+    </div>
+
+
+  </article>
+
+</div>
+
+
+<!-- RODAPÉ -->
+
+<div class="matches-footer">
+
+  <span>
+    11 RODADAS • PONTOS CORRIDOS
+  </span>
+
+  <button
+    type="button"
+    routerLink="/partidas"
+  >
+
+    VER TODAS AS PARTIDAS
+
+    <span>
+      →
+    </span>
+
+  </button>
+
+</div>
+
+
+  </div>
+
+</section>

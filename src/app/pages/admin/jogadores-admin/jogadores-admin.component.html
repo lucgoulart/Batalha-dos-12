@@ -1,0 +1,511 @@
+<div class="players-admin">
+
+  <!-- HEADER -->
+
+  <header class="page-header">
+
+    <div class="header-left">
+
+      <span class="page-number">
+        01
+      </span>
+
+      <div>
+
+        <span class="eyebrow">
+          F12 • PAINEL ADMINISTRATIVO
+        </span>
+
+        <h1>
+          GERENCIAR
+          <strong>JOGADORES</strong>
+        </h1>
+
+      </div>
+
+    </div>
+
+
+    <a
+      routerLink="/admin"
+      class="back-button"
+    >
+      ← PAINEL
+    </a>
+
+  </header>
+
+
+  <main class="content">
+
+
+    <!-- RESUMO -->
+
+    <section class="overview">
+
+      <div class="overview-title">
+
+        <span>
+          CONTROLE DE PARTICIPANTES
+        </span>
+
+        <h2>
+          ELENCO
+          <strong>OFICIAL</strong>
+        </h2>
+
+      </div>
+
+
+      <div class="stats">
+
+        <div class="stat">
+
+          <strong>
+            {{ jogadores.length | number:'2.0' }}
+          </strong>
+
+          <span>
+            CADASTRADOS
+          </span>
+
+        </div>
+
+
+        <div class="stat">
+
+          <strong>
+            12
+          </strong>
+
+          <span>
+            VAGAS
+          </span>
+
+        </div>
+
+
+        <div class="stat">
+
+          <strong>
+            {{ jogadores.length === 12 ? 'OK' : '—' }}
+          </strong>
+
+          <span>
+            STATUS
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- AÇÕES -->
+
+    <section class="actions">
+
+      <div>
+
+        <span class="section-label">
+          PARTICIPANTES
+        </span>
+
+        <p>
+          Cadastre os jogadores conforme os pagamentos
+          forem confirmados.
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="add-button"
+        (click)="abrirCadastro()"
+        [disabled]="jogadores.length >= 12"
+      >
+        <span>+</span>
+        NOVO JOGADOR
+      </button>
+
+    </section>
+
+
+    <!-- FORMULÁRIO -->
+
+    <section
+      class="form-section"
+      *ngIf="mostrarFormulario"
+    >
+
+      <div class="form-header">
+
+        <div>
+
+          <span>
+            {{ jogadorEditando ? 'EDITAR PARTICIPANTE' : 'NOVO PARTICIPANTE' }}
+          </span>
+
+          <h2>
+            DADOS DO
+            <strong>JOGADOR</strong>
+          </h2>
+
+        </div>
+
+        <button
+          type="button"
+          class="close-button"
+          (click)="cancelar()"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <form
+        (ngSubmit)="salvarJogador()"
+      >
+
+        <div class="form-grid">
+
+
+          <!-- NOME -->
+
+          <div class="field field-large">
+
+            <label>
+              NOME COMPLETO
+            </label>
+
+            <input
+              type="text"
+              name="nome"
+              [(ngModel)]="novoJogador.nome"
+              placeholder="Ex.: Leonardo Ribeiro"
+            >
+
+          </div>
+
+
+          <!-- WHATSAPP -->
+
+          <div class="field">
+
+            <label>
+              WHATSAPP
+            </label>
+
+            <input
+              type="text"
+              name="whatsapp"
+              [(ngModel)]="novoJogador.whatsapp"
+              placeholder="5511999999999"
+            >
+
+          </div>
+
+
+          <!-- USER FIFA -->
+
+          <div class="field">
+
+            <label>
+              USER FIFA
+            </label>
+
+            <input
+              type="text"
+              name="userFifa"
+              [(ngModel)]="novoJogador.userFifa"
+              placeholder="ID utilizado no FIFA"
+            >
+
+          </div>
+
+
+          <!-- TIME -->
+
+          <!-- TIME -->
+
+       <!-- TIME -->
+
+      <div class="field">
+
+        <label>
+          TIME SORTEADO
+        </label>
+
+        <select
+          name="team_id"
+          [(ngModel)]="novoJogador.teamId"
+        >
+
+          <option value="">
+            SELECIONE O TIME
+          </option>
+
+          <option
+            *ngFor="let time of times"
+            [value]="time.id"
+          >
+            {{ time.name }}
+          </option>
+
+        </select>
+
+      </div>
+
+
+          <!-- PAGAMENTO -->
+
+          <label class="check-field">
+
+            <input
+              type="checkbox"
+              name="pagamento"
+              [(ngModel)]="novoJogador.pagamentoConfirmado"
+            >
+
+            <span></span>
+
+            <div>
+
+              <strong>
+                PAGAMENTO CONFIRMADO
+              </strong>
+
+              <small>
+                Inscrição de R$ 50,00 reconhecida
+              </small>
+
+            </div>
+
+          </label>
+
+
+          <!-- ATIVO -->
+
+          <label class="check-field">
+
+            <input
+              type="checkbox"
+              name="ativo"
+              [(ngModel)]="novoJogador.ativo"
+            >
+
+            <span></span>
+
+            <div>
+
+              <strong>
+                PARTICIPANTE ATIVO
+              </strong>
+
+              <small>
+                Jogador participa atualmente do campeonato
+              </small>
+
+            </div>
+
+          </label>
+
+
+        </div>
+
+
+        <div class="form-footer">
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="cancelar()"
+          >
+            CANCELAR
+          </button>
+
+          <button
+            type="submit"
+            class="save-button"
+          >
+            SALVAR JOGADOR
+            <span>→</span>
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+
+    <!-- LISTA -->
+
+    <section class="players-list">
+
+      <div class="list-header">
+
+        <span>
+          # / JOGADOR
+        </span>
+
+        <span>
+          TIME
+        </span>
+
+        <span>
+          FIFA ID
+        </span>
+
+        <span>
+          PAGAMENTO
+        </span>
+
+        <span>
+          AÇÕES
+        </span>
+
+      </div>
+
+
+      <article
+        class="player-row"
+        *ngFor="let jogador of jogadores"
+      >
+
+
+        <!-- JOGADOR -->
+
+        <div class="player-info">
+
+          <span class="player-number">
+            {{ jogador.numero | number:'2.0' }}
+          </span>
+
+          <div>
+
+            <strong>
+              {{ jogador.nome }}
+            </strong>
+
+            <small>
+              WhatsApp: {{ jogador.whatsapp }}
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <!-- TIME -->
+
+        <div class="team">
+
+          <span>
+            TIME
+          </span>
+
+          <strong>
+            {{ jogador.time || 'NÃO DEFINIDO' }}
+          </strong>
+
+        </div>
+
+
+        <!-- FIFA -->
+
+        <div class="fifa-id">
+
+          <span>
+            USER FIFA
+          </span>
+
+          <strong>
+            {{ jogador.userFifa }}
+          </strong>
+
+        </div>
+
+
+        <!-- PAGAMENTO -->
+
+        <button
+          type="button"
+          class="payment"
+          [class.confirmed]="jogador.pagamentoConfirmado"
+          (click)="alternarPagamento(jogador)"
+        >
+
+          <span class="status-dot"></span>
+
+          {{ jogador.pagamentoConfirmado
+            ? 'CONFIRMADO'
+            : 'PENDENTE'
+          }}
+
+        </button>
+
+
+        <!-- AÇÕES -->
+
+        <div class="row-actions">
+
+          <button
+            type="button"
+            (click)="editarJogador(jogador)"
+          >
+            EDITAR
+          </button>
+
+          <button
+            type="button"
+            (click)="alternarAtivo(jogador)"
+            [class.active]="jogador.ativo"
+          >
+            {{ jogador.ativo ? 'ATIVO' : 'INATIVO' }}
+          </button>
+
+           <button
+            type="button"
+            class="delete-button"
+            (click)="removerJogador(jogador)"
+          >
+            REMOVER
+          </button>
+
+        </div>
+
+
+      </article>
+
+
+      <!-- VAZIO -->
+
+      <div
+        class="empty"
+        *ngIf="jogadores.length === 0"
+      >
+
+        <span>
+          00
+        </span>
+
+        <strong>
+          NENHUM JOGADOR CADASTRADO
+        </strong>
+
+        <p>
+          Comece cadastrando o primeiro participante.
+        </p>
+
+      </div>
+
+    </section>
+
+
+  </main>
+
+</div>

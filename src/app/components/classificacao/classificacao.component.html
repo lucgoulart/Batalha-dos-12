@@ -1,0 +1,383 @@
+<section class="standings">
+
+  <div class="standings-container">
+
+    <!-- =========================================
+         CABEÇALHO
+    ========================================== -->
+
+    <div class="section-header">
+
+      <div class="section-title">
+
+        <span class="section-number">
+          04
+        </span>
+
+        <span class="section-label">
+          CLASSIFICAÇÃO
+        </span>
+
+      </div>
+
+      <span class="section-status">
+        PONTOS CORRIDOS • RODADA 01
+      </span>
+
+    </div>
+
+
+    <!-- =========================================
+         TÍTULO
+    ========================================== -->
+
+    <div class="standings-intro">
+
+      <div>
+
+        <span class="intro-label">
+          CORRIDA PELO TÍTULO
+        </span>
+
+        <h2>
+          QUEM VAI
+          <br>
+          <strong>CHEGAR AO TOPO?</strong>
+        </h2>
+
+      </div>
+
+      <p>
+        Os oito melhores avançam para o mata-mata.
+        Os quatro últimos ficam pelo caminho.
+      </p>
+
+    </div>
+
+
+    <!-- =========================================
+         LEGENDA
+    ========================================== -->
+
+    <div class="qualification-info">
+
+      <div class="qualification-item">
+
+        <span class="qualification-line"></span>
+
+        <span>
+          CLASSIFICADOS • 01 — 08
+        </span>
+
+      </div>
+
+      <div class="qualification-item eliminated">
+
+        <span class="qualification-line"></span>
+
+        <span>
+          ELIMINADOS • 09 — 12
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================================
+         CARREGANDO
+    ========================================== -->
+
+    <div
+      class="classification-loading"
+      *ngIf="carregando"
+    >
+
+      CARREGANDO CLASSIFICAÇÃO...
+
+    </div>
+
+
+    <!-- =========================================
+         ERRO
+    ========================================== -->
+
+    <div
+      class="classification-error"
+      *ngIf="!carregando && erro"
+    >
+
+      <span>
+        {{ erro }}
+      </span>
+
+      <button
+        type="button"
+        (click)="atualizar()"
+      >
+        TENTAR NOVAMENTE
+      </button>
+
+    </div>
+
+
+    <!-- =========================================
+         TABELA
+    ========================================== -->
+
+    <ng-container
+      *ngIf="!carregando && !erro"
+    >
+
+      <!-- CABEÇALHO -->
+
+      <div class="table-header">
+
+        <span class="col-position">
+          #
+        </span>
+
+        <span class="col-player">
+          JOGADOR
+        </span>
+
+        <span>
+          J
+        </span>
+
+        <span>
+          V
+        </span>
+
+        <span>
+          E
+        </span>
+
+        <span>
+          D
+        </span>
+
+        <span>
+          SG
+        </span>
+
+        <span class="col-points">
+          PTS
+        </span>
+
+      </div>
+
+
+      <!-- =======================================
+           LINHAS
+      ======================================== -->
+
+      <div class="standings-table">
+
+        <ng-container
+          *ngFor="
+            let jogador of classificacao;
+            let i = index
+          "
+        >
+
+          <!-- ===================================
+               DIVISOR APÓS O 8º
+          ==================================== -->
+
+          <div
+            *ngIf="jogador.posicao === 9"
+            class="qualification-divider"
+          >
+
+            <span>
+              CORTE DO MATA-MATA
+            </span>
+
+          </div>
+
+
+          <!-- ===================================
+               JOGADOR
+          ==================================== -->
+
+          <div
+            class="standing-row"
+
+            [class.leader]="
+              jogador.posicao === 1
+            "
+
+            [class.qualified-last]="
+              jogador.posicao === 8
+            "
+
+            [class.eliminated-row]="
+              jogador.posicao >= 9
+            "
+          >
+
+            <!-- ESCUDO DO TIME -->
+
+            <div class="position team-position-logo">
+
+              <img
+                *ngIf="jogador.jogador.team && jogador.jogador.team.logo_url"
+                [src]="jogador.jogador.team.logo_url"
+                class="team-logo"
+                alt=""
+              >
+
+            </div>
+
+
+            <!-- JOGADOR -->
+
+            <div class="player">
+
+              <span class="player-name">
+
+                {{ jogador.jogador.nome }}
+
+              </span>
+
+
+              <!-- LÍDER -->
+
+              <span
+                *ngIf="
+                  jogador.posicao === 1
+                "
+                class="player-status"
+              >
+
+                LÍDER
+
+              </span>
+
+
+              <!-- ÚLTIMA VAGA -->
+
+              <span
+                *ngIf="
+                  jogador.posicao === 8
+                "
+                class="player-status"
+              >
+
+                ÚLTIMA VAGA
+
+              </span>
+
+            </div>
+
+
+            <!-- JOGOS -->
+
+            <span>
+              {{ jogador.jogos }}
+            </span>
+
+
+            <!-- VITÓRIAS -->
+
+            <span>
+              {{ jogador.vitorias }}
+            </span>
+
+
+            <!-- EMPATES -->
+
+            <span>
+              {{ jogador.empates }}
+            </span>
+
+
+            <!-- DERROTAS -->
+
+            <span>
+              {{ jogador.derrotas }}
+            </span>
+
+
+            <!-- SALDO -->
+
+            <span>
+
+              {{
+                jogador.saldoGols > 0
+                  ? '+' + jogador.saldoGols
+                  : jogador.saldoGols
+              }}
+
+            </span>
+
+
+            <!-- PONTOS -->
+
+            <strong class="points">
+
+              {{ jogador.pontos }}
+
+            </strong>
+
+          </div>
+
+        </ng-container>
+
+
+        <!-- =====================================
+             CASO NÃO EXISTAM JOGADORES
+        ====================================== -->
+
+        <div
+          *ngIf="classificacao.length === 0"
+          class="standing-row empty-row"
+        >
+
+          <span></span>
+
+          <div class="player">
+
+            <span class="player-name">
+              NENHUM JOGADOR DISPONÍVEL
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =========================================
+           RODAPÉ
+      ========================================== -->
+
+      <div class="standings-footer">
+
+        <span>
+          J = JOGOS • V = VITÓRIAS • E = EMPATES •
+          D = DERROTAS • SG = SALDO DE GOLS
+        </span>
+
+        <button
+          type="button"
+          routerLink="/classificacao-geral"
+        >
+
+          VER CLASSIFICAÇÃO COMPLETA
+
+          <span>
+            →
+          </span>
+
+        </button>
+
+      </div>
+
+    </ng-container>
+
+  </div>
+
+</section>

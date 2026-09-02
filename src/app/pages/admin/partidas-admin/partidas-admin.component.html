@@ -1,0 +1,550 @@
+<div class="partidas-admin">
+
+  <button
+  type="button"
+  class="btn-resetar-competicao"
+  (click)="resetarCompeticao()"
+>
+  🗑️ Zerar competição
+</button>
+
+  <!-- CABEÇALHO -->
+
+  <header class="admin-header">
+
+    <div>
+
+      <span class="admin-label">
+        PAINEL ADMINISTRATIVO
+      </span>
+
+      <h1>
+        PARTIDAS
+      </h1>
+
+      <p>
+        Gerencie as datas e horários das partidas
+        do campeonato.
+      </p>
+
+    </div>
+
+    <div class="header-info">
+
+      <span>
+        CALENDÁRIO OFICIAL
+      </span>
+
+      <strong>
+        {{ partidas.length }} PARTIDAS
+      </strong>
+
+    </div>
+
+  </header>
+
+
+  <!-- CONTEÚDO -->
+
+  <main class="admin-content">
+
+    <!-- CALENDÁRIO -->
+
+    <section class="calendar-section">
+
+      <div class="section-heading">
+
+        <div>
+
+          <span>
+            PONTOS CORRIDOS
+          </span>
+
+          <h2>
+            CALENDÁRIO
+          </h2>
+
+        </div>
+
+        <strong>
+          {{ rodadas.length }} RODADAS
+        </strong>
+
+      </div>
+
+
+      <!-- RODADAS -->
+
+      <div class="rounds-list">
+
+        <article
+          class="round-block"
+          *ngFor="let rodada of rodadas"
+        >
+
+          <!-- CABEÇALHO DA RODADA -->
+
+          <button
+            type="button"
+            class="round-header"
+            (click)="alternarRodada(rodada)"
+          >
+
+            <div class="round-title">
+
+              <span>
+                RODADA
+              </span>
+
+              <strong>
+                {{ rodada | number:'2.0' }}
+              </strong>
+
+            </div>
+
+
+            <div class="round-summary">
+
+              <span>
+                {{ partidasPorRodada[rodada]?.length || 0 }}
+                PARTIDAS
+              </span>
+
+              <span
+                class="round-arrow"
+                [class.open]="rodadaAberta === rodada"
+              >
+                ↓
+              </span>
+
+            </div>
+
+          </button>
+
+
+          <!-- PARTIDAS DA RODADA -->
+
+          <div
+            class="round-matches"
+            *ngIf="rodadaAberta === rodada"
+          >
+
+            <article
+              class="match-card"
+              *ngFor="
+                let partida of partidasPorRodada[rodada]
+              "
+              [class.scheduled]="
+                partida.status === 'AGENDADA'
+              "
+              [class.finished]="
+                partida.status === 'FINALIZADA'
+              "
+            >
+
+              <!-- STATUS -->
+
+              <div class="match-top">
+
+                <span class="match-number">
+                  PARTIDA
+                  {{ partida.id }}
+                </span>
+
+
+                <span
+                  class="match-status"
+                  [class.scheduled]="
+                    partida.status === 'AGENDADA'
+                  "
+                  [class.finished]="
+                    partida.status === 'FINALIZADA'
+                  "
+                >
+
+                  {{
+                    partida.status === 'AGENDADA'
+                      ? 'AGENDADA'
+                      : partida.status === 'FINALIZADA'
+                        ? 'FINALIZADA'
+                        : 'AGUARDANDO AGENDAMENTO'
+                  }}
+
+                </span>
+
+              </div>
+
+
+              <!-- CONFRONTO -->
+
+              <div class="match-body">
+
+             <!-- CASA -->
+            <div class="team">
+
+              <!-- SÍMBOLO DO TIME -->
+
+              <div class="team-logo">
+
+                <img
+                  *ngIf="getJogador(partida.jogadorCasaId)?.team?.logo_url"
+                  [src]="getJogador(partida.jogadorCasaId)?.team?.logo_url"
+                  [alt]="getTimeJogador(partida.jogadorCasaId)"
+                >
+
+              </div>
+
+
+              <!-- INFORMAÇÕES DO JOGADOR -->
+
+              <div>
+
+                <strong style="color: #fff; font-weight: 100;">
+                  {{
+                    getNomeJogador(
+                      partida.jogadorCasaId
+                    )
+                  }}
+                </strong>
+
+                <span>
+                  {{
+                    getTimeJogador(
+                      partida.jogadorCasaId
+                    )
+                  }}
+                </span>
+
+              </div>
+
+            </div>
+
+
+                <!-- CENTRO -->
+
+                <div class="match-center">
+
+                  <span class="vs">
+                    VS
+                  </span>
+
+                </div>
+
+
+                <!-- FORA -->
+
+              <!-- FORA -->
+
+          <div class="team away">
+
+            <!-- INFORMAÇÕES DO JOGADOR -->
+
+            <div>
+
+               <strong style="color: #fff; font-weight: 100;">
+                {{
+                  getNomeJogador(
+                    partida.jogadorForaId
+                  )
+                }}
+              </strong>
+
+              <span>
+                {{
+                  getTimeJogador(
+                    partida.jogadorForaId
+                  )
+                }}
+              </span>
+
+            </div>
+
+
+            <!-- SÍMBOLO DO TIME -->
+
+            <div class="team-logo">
+
+              <img
+                *ngIf="getJogador(partida.jogadorForaId)?.team?.logo_url"
+                [src]="getJogador(partida.jogadorForaId)?.team?.logo_url"
+                [alt]="getTimeJogador(partida.jogadorForaId)"
+              >
+
+            </div>
+
+          </div>
+
+              </div>
+
+
+              <!-- AGENDAMENTO -->
+
+              <div class="match-schedule">
+
+                <div class="schedule-info">
+
+                  <span>
+                    DATA
+                  </span>
+
+                  <strong
+                    *ngIf="partida.data; else semData"
+                  >
+                    {{ partida.data }}
+                  </strong>
+
+                  <ng-template #semData>
+
+                    <strong class="not-scheduled">
+                      A DEFINIR
+                    </strong>
+
+                  </ng-template>
+
+                </div>
+
+
+                <div class="schedule-info">
+
+                  <span>
+                    HORÁRIO
+                  </span>
+
+                  <strong
+                    *ngIf="partida.horario; else semHorario"
+                  >
+                    {{ partida.horario }}
+                  </strong>
+
+                  <ng-template #semHorario>
+
+                    <strong class="not-scheduled">
+                      A DEFINIR
+                    </strong>
+
+                  </ng-template>
+
+                </div>
+
+
+            <!-- BOTÃO DE AGENDAMENTO -->
+
+              <button
+                *ngIf="partida.status !== 'FINALIZADA'"
+                type="button"
+                class="schedule-button"
+                (click)="selecionarPartida(partida)"
+              >
+
+                {{
+                  partida.data && partida.horario
+                    ? 'EDITAR AGENDAMENTO'
+                    : 'AGENDAR PARTIDA'
+                }}
+
+                <span>
+                  →
+                </span>
+
+              </button>
+
+              </div>
+
+            </article>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- PAINEL DE AGENDAMENTO -->
+
+    <aside
+      class="schedule-panel"
+      *ngIf="partidaSelecionada"
+    >
+
+      <!-- CABEÇALHO -->
+
+      <div class="panel-header">
+
+        <span>
+          AGENDAMENTO
+        </span>
+
+        <button
+          type="button"
+          (click)="fecharPainel()"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <!-- TÍTULO -->
+
+      <div class="panel-title">
+
+        <span>
+          RODADA
+          {{
+            partidaSelecionada.rodada
+            | number:'2.0'
+          }}
+        </span>
+
+        <h2>
+          AGENDAR
+          <strong>PARTIDA</strong>
+        </h2>
+
+      </div>
+
+
+      <!-- CONFRONTO -->
+
+      <div class="selected-match">
+
+        <div>
+
+          <span>
+            {{
+              getNomeJogador(
+                partidaSelecionada.jogadorCasaId
+              )
+            }}
+          </span>
+
+          <strong>
+            {{
+              getTimeJogador(
+                partidaSelecionada.jogadorCasaId
+              )
+            }}
+          </strong>
+
+        </div>
+
+
+        <span class="selected-vs">
+          X
+        </span>
+
+
+        <div class="right">
+
+          <span>
+            {{
+              getNomeJogador(
+                partidaSelecionada.jogadorForaId
+              )
+            }}
+          </span>
+
+          <strong>
+            {{
+              getTimeJogador(
+                partidaSelecionada.jogadorForaId
+              )
+            }}
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <!-- FORMULÁRIO -->
+
+      <div class="schedule-form">
+
+        <!-- DATA -->
+
+        <div class="form-field">
+
+          <label>
+            DATA DA PARTIDA
+          </label>
+
+          <input
+            type="date"
+            [(ngModel)]="dataPartida"
+          >
+
+        </div>
+
+
+        <!-- HORÁRIO -->
+
+        <div class="form-field">
+
+          <label>
+            HORÁRIO
+          </label>
+
+          <input
+            type="time"
+            [(ngModel)]="horarioPartida"
+          >
+
+        </div>
+
+      </div>
+
+
+      <!-- INFORMAÇÃO -->
+
+      <div class="panel-info">
+
+        <strong>
+          ATENÇÃO
+        </strong>
+
+        <p>
+          A data e o horário definidos aqui serão
+          utilizados para exibir esta partida como
+          uma das próximas partidas do campeonato.
+        </p>
+
+      </div>
+
+
+      <!-- AÇÕES -->
+
+      <div class="panel-actions">
+
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="fecharPainel()"
+        >
+          CANCELAR
+        </button>
+
+
+        <button
+          type="button"
+          class="save-schedule"
+          (click)="salvarAgendamento()"
+        >
+
+          SALVAR AGENDAMENTO
+
+          <span>
+            →
+          </span>
+
+        </button>
+
+      </div>
+
+    </aside>
+
+  </main>
+
+</div>

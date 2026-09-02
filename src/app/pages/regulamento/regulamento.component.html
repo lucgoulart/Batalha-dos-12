@@ -1,0 +1,373 @@
+<div class="regulamento-page">
+
+  <!-- =========================================
+       CABEÇALHO
+  ========================================== -->
+
+  <header class="page-header">
+
+    <div class="header-title">
+
+      <span class="header-number">
+        06
+      </span>
+
+      <div>
+
+        <span class="header-label">
+          F12 • FIFA 26 LEAGUE
+        </span>
+
+        <h1>
+          O
+          <strong>REGULAMENTO</strong>
+        </h1>
+
+      </div>
+
+    </div>
+
+    <span class="season">
+      SEASON 01 • 2026
+    </span>
+
+  </header>
+
+
+  <!-- =========================================
+       CONTEÚDO
+  ========================================== -->
+
+  <main class="content">
+
+
+    <!-- =========================================
+         INTRO
+    ========================================== -->
+
+    <section class="intro">
+
+      <div>
+
+        <span class="section-label">
+          REGRAS OFICIAIS
+        </span>
+
+        <h2>
+          UMA BATALHA.
+          <br>
+          <strong>REGRAS CLARAS.</strong>
+        </h2>
+
+      </div>
+
+      <p>
+        Todas as informações necessárias para participar,
+        disputar e acompanhar a Batalha dos 12.
+      </p>
+
+    </section>
+
+
+    <!-- =========================================
+         PREMIAÇÃO
+    ========================================== -->
+
+    <section class="prize">
+
+      <div class="prize-content">
+
+        <span class="prize-label">
+          PREMIAÇÃO OFICIAL
+        </span>
+
+        <span class="prize-value">
+          R$ 600
+        </span>
+
+        <strong>
+          PARA O CAMPEÃO
+        </strong>
+
+      </div>
+
+      <div class="prize-number">
+        01
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         REGRAS
+    ========================================== -->
+
+    <section class="rules-section">
+
+      <div class="section-heading">
+
+        <div>
+
+          <span class="section-label">
+            LEIA ANTES DE JOGAR
+          </span>
+
+          <h2>
+            REGRAS DA COMPETIÇÃO
+          </h2>
+
+        </div>
+
+        <span class="rules-count">
+          {{ regras.length }} REGRAS
+        </span>
+
+      </div>
+
+
+      <div class="rules-grid">
+
+        <article
+          class="rule-card"
+          *ngFor="let regra of regras"
+          [class.highlight]="regra.destaque"
+        >
+
+          <div class="rule-top">
+
+            <span class="rule-number">
+              {{ regra.numero }}
+            </span>
+
+            <span class="rule-line"></span>
+
+          </div>
+
+
+          <div class="rule-content">
+
+            <h3>
+              {{ regra.titulo }}
+            </h3>
+
+            <p>
+              {{ regra.texto }}
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         TIMES
+    ========================================== -->
+
+   <!-- =========================================
+     TIMES
+========================================= -->
+
+<section class="teams-section">
+
+  <div class="section-heading">
+
+    <div>
+
+      <span class="section-label">
+        SORTEIO OFICIAL
+      </span>
+
+      <h2>
+        OS 12 TIMES
+      </h2>
+
+    </div>
+
+    <span class="rules-count">
+      12 EQUIPES
+    </span>
+
+  </div>
+
+
+  <!-- CARREGANDO -->
+
+  <div
+    class="teams-loading"
+    *ngIf="carregandoTimes"
+  >
+
+    CARREGANDO TIMES...
+
+  </div>
+
+
+  <!-- ERRO -->
+
+  <div
+    class="teams-error"
+    *ngIf="!carregandoTimes && erroTimes"
+  >
+
+    {{ erroTimes }}
+
+  </div>
+
+
+  <!-- TIMES -->
+
+  <div
+    class="teams-grid"
+    *ngIf="!carregandoTimes && !erroTimes"
+  >
+
+    <div
+      class="team-card"
+      *ngFor="let time of times; let i = index"
+    >
+
+      <span class="team-number">
+        {{ (i + 1).toString().padStart(2, '0') }}
+      </span>
+
+
+      <div class="team-logo-container">
+
+        <img
+          *ngIf="time.logo_url"
+          [src]="time.logo_url"
+          [alt]="time.name"
+          class="team-logo"
+        >
+
+        <div
+          *ngIf="!time.logo_url"
+          class="team-logo-placeholder"
+        >
+          —
+        </div>
+
+      </div>
+
+
+      <div class="team-info">
+
+        <strong style="font-size: 1.2rem;">
+          {{ time.name }}
+        </strong>
+
+        <span *ngIf="time.short_name">
+          {{ time.short_name }}
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+    <!-- =========================================
+         AVISO FINAL
+    ========================================== -->
+
+    <section class="final-notice">
+
+      <span class="notice-number">
+        F12
+      </span>
+
+      <div>
+
+        <span class="section-label">
+          IMPORTANTE
+        </span>
+
+        <h2>
+          FAIR PLAY.
+          <br>
+          <strong>BOA BATALHA.</strong>
+        </h2>
+
+        <p>
+          Ao participar da competição, o jogador declara estar
+          ciente das regras e compromete-se a respeitar os demais
+          participantes e as decisões administrativas do campeonato.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         RODAPÉ
+    ========================================== -->
+
+    <section class="page-footer">
+
+      <span>
+        F12 • FIFA 26 LEAGUE • SEASON 01
+      </span>
+
+      <strong>
+        QUE COMECE A BATALHA.
+      </strong>
+
+    </section>
+
+  </main>
+
+</div>
+
+
+<!-- =========================================
+     SUPORTE
+========================================= -->
+
+<section class="support">
+
+  <div class="support-icon">
+    ?
+  </div>
+
+  <div class="support-content">
+
+    <span class="section-label">
+      PRECISA DE AJUDA?
+    </span>
+
+    <h2>
+      FALE COM A
+      <strong>ADMINISTRAÇÃO.</strong>
+    </h2>
+
+    <p>
+      Em caso de dúvidas, problemas com partidas,
+      resultados ou qualquer questão relacionada
+      ao campeonato, entre em contato com a administração.
+    </p>
+
+    <a
+      class="support-whatsapp"
+      href="https://wa.me/5511993818546"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      CHAMAR NO WHATSAPP
+      <span>→</span>
+    </a>
+
+  </div>
+
+  <span class="support-number">
+    F12
+  </span>
+
+</section>

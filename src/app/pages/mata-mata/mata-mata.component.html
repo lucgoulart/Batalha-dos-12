@@ -1,0 +1,1670 @@
+<div class="mata-mata-page">
+
+  <!-- =========================================
+       CABEÇALHO
+  ========================================== -->
+
+  <header class="knockout-header">
+
+    <div class="header-main">
+
+      <span class="section-label">
+        F12 • FIFA 26 LEAGUE
+      </span>
+
+      <h1>
+        MATA <strong>MATA</strong>
+      </h1>
+
+      <p>
+        Fase eliminatória • Season 01 • 2026
+      </p>
+
+    </div>
+
+    <div class="phase-badge">
+
+      <span class="phase-dot"></span>
+
+      FASE ELIMINATÓRIA
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================================
+       CHAVEAMENTO
+  ========================================== -->
+
+  <section class="bracket-section">
+
+    <!-- TÍTULO -->
+
+    <div class="bracket-heading">
+
+      <div>
+
+        <span class="section-label">
+          FASE FINAL
+        </span>
+
+        <h2>
+          CHAVEAMENTO
+        </h2>
+
+      </div>
+
+      <div class="bracket-info">
+
+        <span>
+          08 CLASSIFICADOS
+        </span>
+
+        <span>
+          07 PARTIDAS
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================================
+         BRACKET
+    ========================================== -->
+
+    <div class="bracket">
+
+
+      <!-- =======================================
+           QUARTAS DE FINAL
+      ======================================== -->
+
+      <div class="round quarterfinals">
+
+        <div class="round-header">
+
+          <span class="round-number">
+            01
+          </span>
+
+          <div>
+
+            <strong>
+              QUARTAS DE FINAL
+            </strong>
+
+            <small>
+              8 classificados
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <!-- =====================================
+             QF 01 — 1º × 8º
+        ====================================== -->
+
+        <article class="match-card match-1">
+
+          <div class="match-header">
+
+            <span>
+              QF 01
+            </span>
+
+            <span
+              class="match-status"
+              [class.finished]="
+                partidaDefinida(
+                  placarQf1.jogador1,
+                  placarQf1.jogador2
+                )
+              "
+            >
+
+              {{
+                partidaDefinida(
+                  placarQf1.jogador1,
+                  placarQf1.jogador2
+                )
+                  ? 'FINALIZADA'
+                  : 'AGUARDANDO'
+              }}
+
+            </span>
+
+          </div>
+
+
+          <!-- JOGADOR 01 -->
+
+          <div
+            class="player-row"
+            [class.winner]="
+              partidaDefinida(
+                placarQf1.jogador1,
+                placarQf1.jogador2
+              ) &&
+              placarQf1.jogador1! >
+              placarQf1.jogador2!
+            "
+          >
+
+            <span class="seed">
+              01
+            </span>
+
+            <div class="team">
+
+              <div class="team-logo">
+
+                <img
+                  *ngIf="logoTime(jogadorPrimeiro)"
+                  [src]="logoTime(jogadorPrimeiro)!"
+                  [alt]="nomeTime(jogadorPrimeiro)"
+                >
+
+                <span
+                  *ngIf="!logoTime(jogadorPrimeiro)"
+                  class="team-placeholder"
+                >
+                  —
+                </span>
+
+              </div>
+
+              <div class="player-name">
+
+                <strong>
+                  {{ nomeJogador(jogadorPrimeiro) }}
+                </strong>
+
+                <small>
+                  {{ nomeTime(jogadorPrimeiro) }}
+                </small>
+
+              </div>
+
+            </div>
+
+
+            <!-- PLACAR — SOMENTE ADMIN -->
+
+            <input
+              *ngIf="ehAdmin"
+              type="number"
+              min="0"
+              class="score-input"
+              [(ngModel)]="placarQf1.jogador1"
+              placeholder="—"
+            >
+
+          </div>
+
+
+          <!-- JOGADOR 08 -->
+
+          <div
+            class="player-row"
+            [class.winner]="
+              partidaDefinida(
+                placarQf1.jogador1,
+                placarQf1.jogador2
+              ) &&
+              placarQf1.jogador2! >
+              placarQf1.jogador1!
+            "
+          >
+
+            <span class="seed">
+              08
+            </span>
+
+            <div class="team">
+
+              <div class="team-logo">
+
+                <img
+                  *ngIf="logoTime(qf1Adversario)"
+                  [src]="logoTime(qf1Adversario)!"
+                  [alt]="nomeTime(qf1Adversario)"
+                >
+
+                <span
+                  *ngIf="!logoTime(qf1Adversario)"
+                  class="team-placeholder"
+                >
+                  —
+                </span>
+
+              </div>
+
+              <div class="player-name">
+
+                <strong>
+                  {{ nomeJogador(qf1Adversario) }}
+                </strong>
+
+                <small>
+                  {{ nomeTime(qf1Adversario) }}
+                </small>
+
+              </div>
+
+            </div>
+
+            <!-- PLACAR — SOMENTE ADMIN -->
+
+            <input
+              *ngIf="ehAdmin"
+              type="number"
+              min="0"
+              class="score-input"
+              [(ngModel)]="placarQf1.jogador2"
+              placeholder="—"
+            >
+
+          </div>
+
+
+          <!-- CONFIRMAR — SOMENTE ADMIN -->
+
+          <button
+            *ngIf="ehAdmin"
+            type="button"
+            class="confirm-button"
+            (click)="confirmarQf1()"
+            [disabled]="
+              placarQf1.jogador1 === null ||
+              placarQf1.jogador2 === null ||
+              placarQf1.jogador1 === placarQf1.jogador2
+            "
+          >
+            CONFIRMAR RESULTADO
+          </button>
+
+        </article>
+
+
+        <!-- =====================================
+             QF 02 — 4º × 5º
+        ====================================== -->
+
+        <article class="match-card match-2">
+
+          <div class="match-header">
+
+            <span>
+              QF 02
+            </span>
+
+            <span
+              class="match-status"
+              [class.finished]="
+                partidaDefinida(
+                  placarQf2.jogador1,
+                  placarQf2.jogador2
+                )
+              "
+            >
+
+              {{
+                partidaDefinida(
+                  placarQf2.jogador1,
+                  placarQf2.jogador2
+                )
+                  ? 'FINALIZADA'
+                  : 'AGUARDANDO'
+              }}
+
+            </span>
+
+          </div>
+
+
+          <!-- JOGADOR 04 -->
+
+          <div
+            class="player-row"
+            [class.winner]="
+              partidaDefinida(
+                placarQf2.jogador1,
+                placarQf2.jogador2
+              ) &&
+              placarQf2.jogador1! >
+              placarQf2.jogador2!
+            "
+          >
+
+            <span class="seed">
+              04
+            </span>
+
+            <div class="team">
+
+              <div class="team-logo">
+
+                <img
+                  *ngIf="logoTime(jogadorQuarto)"
+                  [src]="logoTime(jogadorQuarto)!"
+                  [alt]="nomeTime(jogadorQuarto)"
+                >
+
+                <span
+                  *ngIf="!logoTime(jogadorQuarto)"
+                  class="team-placeholder"
+                >
+                  —
+                </span>
+
+              </div>
+
+              <div class="player-name">
+
+                <strong>
+                  {{ nomeJogador(jogadorQuarto) }}
+                </strong>
+
+                <small>
+                  {{ nomeTime(jogadorQuarto) }}
+                </small>
+
+              </div>
+
+            </div>
+
+            <!-- PLACAR — SOMENTE ADMIN -->
+
+            <input
+              *ngIf="ehAdmin"
+              type="number"
+              min="0"
+              class="score-input"
+              [(ngModel)]="placarQf2.jogador1"
+              placeholder="—"
+            >
+
+          </div>
+
+
+          <!-- JOGADOR 05 -->
+
+          <div
+            class="player-row"
+            [class.winner]="
+              partidaDefinida(
+                placarQf2.jogador1,
+                placarQf2.jogador2
+              ) &&
+              placarQf2.jogador2! >
+              placarQf2.jogador1!
+            "
+          >
+
+            <span class="seed">
+              05
+            </span>
+
+            <div class="team">
+
+              <div class="team-logo">
+
+                <img
+                  *ngIf="logoTime(qf2Adversario)"
+                  [src]="logoTime(qf2Adversario)!"
+                  [alt]="nomeTime(qf2Adversario)"
+                >
+
+                <span
+                  *ngIf="!logoTime(qf2Adversario)"
+                  class="team-placeholder"
+                >
+                  —
+                </span>
+
+              </div>
+
+              <div class="player-name">
+
+                <strong>
+                  {{ nomeJogador(qf2Adversario) }}
+                </strong>
+
+                <small>
+                  {{ nomeTime(qf2Adversario) }}
+                </small>
+
+              </div>
+
+            </div>
+
+            <!-- PLACAR — SOMENTE ADMIN -->
+
+            <input
+              *ngIf="ehAdmin"
+              type="number"
+              min="0"
+              class="score-input"
+              [(ngModel)]="placarQf2.jogador2"
+              placeholder="—"
+            >
+
+          </div>
+
+
+          <!-- CONFIRMAR — SOMENTE ADMIN -->
+
+          <button
+            *ngIf="ehAdmin"
+            type="button"
+            class="confirm-button"
+            (click)="confirmarQf2()"
+            [disabled]="
+              placarQf2.jogador1 === null ||
+              placarQf2.jogador2 === null ||
+              placarQf2.jogador1 === placarQf2.jogador2
+            "
+          >
+            CONFIRMAR RESULTADO
+          </button>
+
+        </article>
+
+
+        <!-- =====================================
+             QF 03 — 2º × 7º
+        ====================================== -->
+
+        <article class="match-card match-3">
+
+          <div class="match-header">
+
+            <span>
+              QF 03
+            </span>
+
+            <span
+              class="match-status"
+              [class.finished]="
+                partidaDefinida(
+                  placarQf3.jogador1,
+                  placarQf3.jogador2
+                )
+              "
+            >
+
+              {{
+                partidaDefinida(
+                  placarQf3.jogador1,
+                  placarQf3.jogador2
+                )
+                  ? 'FINALIZADA'
+                  : 'AGUARDANDO'
+              }}
+
+            </span>
+
+          </div>
+
+
+          <!-- JOGADOR 02 -->
+
+          <div
+            class="player-row"
+            [class.winner]="
+              partidaDefinida(
+                placarQf3.jogador1,
+                placarQf3.jogador2
+              ) &&
+              placarQf3.jogador1! >
+              placarQf3.jogador2!
+            "
+          >
+
+            <span class="seed">
+              02
+            </span>
+
+            <div class="team">
+
+              <div class="team-logo">
+
+                <img
+                  *ngIf="logoTime(jogadorSegundo)"
+                  [src]="logoTime(jogadorSegundo)!"
+                  [alt]="nomeTime(jogadorSegundo)"
+                >
+
+                <span
+                  *ngIf="!logoTime(jogadorSegundo)"
+                  class="team-placeholder"
+                >
+                  —
+                </span>
+
+              </div>
+
+              <div class="player-name">
+
+                <strong>
+                  {{ nomeJogador(jogadorSegundo) }}
+                </strong>
+
+                <small>
+                  {{ nomeTime(jogadorSegundo) }}
+                </small>
+
+              </div>
+
+            </div>
+
+            <!-- PLACAR — SOMENTE ADMIN -->
+
+            <input
+              *ngIf="ehAdmin"
+              type="number"
+              min="0"
+              class="score-input"
+              [(ngModel)]="placarQf3.jogador1"
+              placeholder="—"
+            >
+
+          </div>
+
+
+          <!-- JOGADOR 07 -->
+
+          <div
+            class="player-row"
+            [class.winner]="
+              partidaDefinida(
+                placarQf3.jogador1,
+                placarQf3.jogador2
+              ) &&
+              placarQf3.jogador2! >
+              placarQf3.jogador1!
+            "
+          >
+
+            <span class="seed">
+              07
+            </span>
+
+            <div class="team">
+
+              <div class="team-logo">
+
+                <img
+                  *ngIf="logoTime(qf3Adversario)"
+                  [src]="logoTime(qf3Adversario)!"
+                  [alt]="nomeTime(qf3Adversario)"
+                >
+
+                <span
+                  *ngIf="!logoTime(qf3Adversario)"
+                  class="team-placeholder"
+                >
+                  —
+                </span>
+
+              </div>
+
+              <div class="player-name">
+
+                <strong>
+                  {{ nomeJogador(qf3Adversario) }}
+                </strong>
+
+                <small>
+                  {{ nomeTime(qf3Adversario) }}
+                </small>
+
+              </div>
+
+            </div>
+
+            <!-- PLACAR — SOMENTE ADMIN -->
+
+            <input
+              *ngIf="ehAdmin"
+              type="number"
+              min="0"
+              class="score-input"
+              [(ngModel)]="placarQf3.jogador2"
+              placeholder="—"
+            >
+
+          </div>
+
+
+          <!-- CONFIRMAR — SOMENTE ADMIN -->
+
+          <button
+            *ngIf="ehAdmin"
+            type="button"
+            class="confirm-button"
+            (click)="confirmarQf3()"
+            [disabled]="
+              placarQf3.jogador1 === null ||
+              placarQf3.jogador2 === null ||
+              placarQf3.jogador1 === placarQf3.jogador2
+            "
+          >
+            CONFIRMAR RESULTADO
+          </button>
+
+        </article>
+
+
+        <!-- =====================================
+             QF 04 — 3º × 6º
+        ====================================== -->
+
+        <article class="match-card match-4">
+
+          <div class="match-header">
+
+            <span>
+              QF 04
+            </span>
+
+            <span
+              class="match-status"
+              [class.finished]="
+                partidaDefinida(
+                  placarQf4.jogador1,
+                  placarQf4.jogador2
+                )
+              "
+            >
+
+              {{
+                partidaDefinida(
+                  placarQf4.jogador1,
+                  placarQf4.jogador2
+                )
+                  ? 'FINALIZADA'
+                  : 'AGUARDANDO'
+              }}
+
+            </span>
+
+          </div>
+
+
+          <!-- JOGADOR 03 -->
+
+          <div
+            class="player-row"
+            [class.winner]="
+              partidaDefinida(
+                placarQf4.jogador1,
+                placarQf4.jogador2
+              ) &&
+              placarQf4.jogador1! >
+              placarQf4.jogador2!
+            "
+          >
+
+            <span class="seed">
+              03
+            </span>
+
+            <div class="team">
+
+              <div class="team-logo">
+
+                <img
+                  *ngIf="logoTime(jogadorTerceiro)"
+                  [src]="logoTime(jogadorTerceiro)!"
+                  [alt]="nomeTime(jogadorTerceiro)"
+                >
+
+                <span
+                  *ngIf="!logoTime(jogadorTerceiro)"
+                  class="team-placeholder"
+                >
+                  —
+                </span>
+
+              </div>
+
+              <div class="player-name">
+
+                <strong>
+                  {{ nomeJogador(jogadorTerceiro) }}
+                </strong>
+
+                <small>
+                  {{ nomeTime(jogadorTerceiro) }}
+                </small>
+
+              </div>
+
+            </div>
+
+            <!-- PLACAR — SOMENTE ADMIN -->
+
+            <input
+              *ngIf="ehAdmin"
+              type="number"
+              min="0"
+              class="score-input"
+              [(ngModel)]="placarQf4.jogador1"
+              placeholder="—"
+            >
+
+          </div>
+
+
+          <!-- JOGADOR 06 -->
+
+          <div
+            class="player-row"
+            [class.winner]="
+              partidaDefinida(
+                placarQf4.jogador1,
+                placarQf4.jogador2
+              ) &&
+              placarQf4.jogador2! >
+              placarQf4.jogador1!
+            "
+          >
+
+            <span class="seed">
+              06
+            </span>
+
+            <div class="team">
+
+              <div class="team-logo">
+
+                <img
+                  *ngIf="logoTime(jogadorSexto)"
+                  [src]="logoTime(jogadorSexto)!"
+                  [alt]="nomeTime(jogadorSexto)"
+                >
+
+                <span
+                  *ngIf="!logoTime(jogadorSexto)"
+                  class="team-placeholder"
+                >
+                  —
+                </span>
+
+              </div>
+
+              <div class="player-name">
+
+                <strong>
+                  {{ nomeJogador(jogadorSexto) }}
+                </strong>
+
+                <small>
+                  {{ nomeTime(jogadorSexto) }}
+                </small>
+
+              </div>
+
+            </div>
+
+            <!-- PLACAR — SOMENTE ADMIN -->
+
+            <input
+              *ngIf="ehAdmin"
+              type="number"
+              min="0"
+              class="score-input"
+              [(ngModel)]="placarQf4.jogador2"
+              placeholder="—"
+            >
+
+          </div>
+
+
+          <!-- CONFIRMAR — SOMENTE ADMIN -->
+
+          <button
+            *ngIf="ehAdmin"
+            type="button"
+            class="confirm-button"
+            (click)="confirmarQf4()"
+            [disabled]="
+              placarQf4.jogador1 === null ||
+              placarQf4.jogador2 === null ||
+              placarQf4.jogador1 === placarQf4.jogador2
+            "
+          >
+            CONFIRMAR RESULTADO
+          </button>
+
+        </article>
+
+      </div>
+
+
+      <!-- =======================================
+           SEMIFINAIS
+      ======================================== -->
+
+      <div class="round semifinals">
+
+        <div class="round-header">
+
+          <span class="round-number">
+            02
+          </span>
+
+          <div>
+
+            <strong>
+              SEMIFINAIS
+            </strong>
+
+            <small>
+              4 classificados
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <!-- =====================================
+             SF 01
+        ====================================== -->
+
+        <article class="match-card semifinal-card">
+
+          <div class="match-header">
+
+            <span>
+              SF 01
+            </span>
+
+            <span class="match-status">
+
+              {{
+                semifinalDisponivel(semifinal1)
+                  ? 'AGUARDANDO RESULTADO'
+                  : 'AGUARDANDO CLASSIFICADOS'
+              }}
+
+            </span>
+
+          </div>
+
+
+          <!-- VENCEDOR QF 01 -->
+
+          <div class="player-row">
+
+            <span class="seed">
+              QF1
+            </span>
+
+            <div class="team">
+
+              <div class="team-logo">
+
+                <img
+                  *ngIf="logoTime(semifinal1?.jogador1)"
+                  [src]="logoTime(semifinal1.jogador1)!"
+                  [alt]="nomeTime(semifinal1.jogador1)"
+                >
+
+                <span
+                  *ngIf="!logoTime(semifinal1?.jogador1)"
+                  class="team-placeholder"
+                >
+                  —
+                </span>
+
+              </div>
+
+              <div class="player-name">
+
+                <strong>
+                  {{
+                    semifinal1?.jogador1
+                      ? nomeJogador(semifinal1.jogador1)
+                      : 'VENCEDOR QF 01'
+                  }}
+                </strong>
+
+                <small>
+                  {{
+                    semifinal1?.jogador1
+                      ? nomeTime(semifinal1.jogador1)
+                      : 'AGUARDANDO'
+                  }}
+                </small>
+
+              </div>
+
+            </div>
+
+            <!-- PLACAR — SOMENTE ADMIN -->
+
+            <input
+              *ngIf="
+                ehAdmin &&
+                semifinal1?.jogador1 &&
+                semifinal1?.jogador2
+              "
+              type="number"
+              min="0"
+              class="score-input"
+              [(ngModel)]="placarSf1.jogador1"
+              placeholder="—"
+            >
+
+          </div>
+
+
+          <!-- VENCEDOR QF 02 -->
+
+          <div class="player-row">
+
+            <span class="seed">
+              QF2
+            </span>
+
+            <div class="team">
+
+              <div class="team-logo">
+
+                <img
+                  *ngIf="logoTime(semifinal1?.jogador2)"
+                  [src]="logoTime(semifinal1.jogador2)!"
+                  [alt]="nomeTime(semifinal1.jogador2)"
+                >
+
+                <span
+                  *ngIf="!logoTime(semifinal1?.jogador2)"
+                  class="team-placeholder"
+                >
+                  —
+                </span>
+
+              </div>
+
+              <div class="player-name">
+
+                <strong>
+                  {{
+                    semifinal1?.jogador2
+                      ? nomeJogador(semifinal1.jogador2)
+                      : 'VENCEDOR QF 02'
+                  }}
+                </strong>
+
+                <small>
+                  {{
+                    semifinal1?.jogador2
+                      ? nomeTime(semifinal1.jogador2)
+                      : 'AGUARDANDO'
+                  }}
+                </small>
+
+              </div>
+
+            </div>
+
+            <!-- PLACAR — SOMENTE ADMIN -->
+
+            <input
+              *ngIf="
+                ehAdmin &&
+                semifinal1?.jogador1 &&
+                semifinal1?.jogador2
+              "
+              type="number"
+              min="0"
+              class="score-input"
+              [(ngModel)]="placarSf1.jogador2"
+              placeholder="—"
+            >
+
+          </div>
+
+
+          <!-- CONFIRMAR — SOMENTE ADMIN -->
+
+          <button
+            *ngIf="
+              ehAdmin &&
+              semifinal1?.jogador1 &&
+              semifinal1?.jogador2
+            "
+            type="button"
+            class="confirm-button"
+            (click)="confirmarSf1()"
+            [disabled]="
+              placarSf1.jogador1 === null ||
+              placarSf1.jogador2 === null ||
+              placarSf1.jogador1 === placarSf1.jogador2
+            "
+          >
+            CONFIRMAR RESULTADO
+          </button>
+
+        </article>
+
+
+        <!-- =====================================
+             SF 02
+        ====================================== -->
+
+        <article class="match-card semifinal-card">
+
+          <div class="match-header">
+
+            <span>
+              SF 02
+            </span>
+
+            <span class="match-status">
+
+              {{
+                semifinalDisponivel(semifinal2)
+                  ? 'AGUARDANDO RESULTADO'
+                  : 'AGUARDANDO CLASSIFICADOS'
+              }}
+
+            </span>
+
+          </div>
+
+
+          <!-- VENCEDOR QF 03 -->
+
+          <div class="player-row">
+
+            <span class="seed">
+              QF3
+            </span>
+
+            <div class="team">
+
+              <div class="team-logo">
+
+                <img
+                  *ngIf="logoTime(semifinal2?.jogador1)"
+                  [src]="logoTime(semifinal2.jogador1)!"
+                  [alt]="nomeTime(semifinal2.jogador1)"
+                >
+
+                <span
+                  *ngIf="!logoTime(semifinal2?.jogador1)"
+                  class="team-placeholder"
+                >
+                  —
+                </span>
+
+              </div>
+
+              <div class="player-name">
+
+                <strong>
+                  {{
+                    semifinal2?.jogador1
+                      ? nomeJogador(semifinal2.jogador1)
+                      : 'VENCEDOR QF 03'
+                  }}
+                </strong>
+
+                <small>
+                  {{
+                    semifinal2?.jogador1
+                      ? nomeTime(semifinal2.jogador1)
+                      : 'AGUARDANDO'
+                  }}
+                </small>
+
+              </div>
+
+            </div>
+
+            <!-- PLACAR — SOMENTE ADMIN -->
+
+            <input
+              *ngIf="
+                ehAdmin &&
+                semifinal2?.jogador1 &&
+                semifinal2?.jogador2
+              "
+              type="number"
+              min="0"
+              class="score-input"
+              [(ngModel)]="placarSf2.jogador1"
+              placeholder="—"
+            >
+
+          </div>
+
+
+          <!-- VENCEDOR QF 04 -->
+
+          <div class="player-row">
+
+            <span class="seed">
+              QF4
+            </span>
+
+            <div class="team">
+
+              <div class="team-logo">
+
+                <img
+                  *ngIf="logoTime(semifinal2?.jogador2)"
+                  [src]="logoTime(semifinal2.jogador2)!"
+                  [alt]="nomeTime(semifinal2.jogador2)"
+                >
+
+                <span
+                  *ngIf="!logoTime(semifinal2?.jogador2)"
+                  class="team-placeholder"
+                >
+                  —
+                </span>
+
+              </div>
+
+              <div class="player-name">
+
+                <strong>
+                  {{
+                    semifinal2?.jogador2
+                      ? nomeJogador(semifinal2.jogador2)
+                      : 'VENCEDOR QF 04'
+                  }}
+                </strong>
+
+                <small>
+                  {{
+                    semifinal2?.jogador2
+                      ? nomeTime(semifinal2.jogador2)
+                      : 'AGUARDANDO'
+                  }}
+                </small>
+
+              </div>
+
+            </div>
+
+            <!-- PLACAR — SOMENTE ADMIN -->
+
+            <input
+              *ngIf="
+                ehAdmin &&
+                semifinal2?.jogador1 &&
+                semifinal2?.jogador2
+              "
+              type="number"
+              min="0"
+              class="score-input"
+              [(ngModel)]="placarSf2.jogador2"
+              placeholder="—"
+            >
+
+          </div>
+
+
+          <!-- CONFIRMAR — SOMENTE ADMIN -->
+
+          <button
+            *ngIf="
+              ehAdmin &&
+              semifinal2?.jogador1 &&
+              semifinal2?.jogador2
+            "
+            type="button"
+            class="confirm-button"
+            (click)="confirmarSf2()"
+            [disabled]="
+              placarSf2.jogador1 === null ||
+              placarSf2.jogador2 === null ||
+              placarSf2.jogador1 === placarSf2.jogador2
+            "
+          >
+            CONFIRMAR RESULTADO
+          </button>
+
+        </article>
+
+      </div>
+
+
+      <!-- =======================================
+           GRANDE FINAL
+      ======================================== -->
+
+      <div class="round final-round">
+
+        <div class="round-header">
+
+          <span class="round-number">
+            03
+          </span>
+
+          <div>
+
+            <strong>
+              GRANDE FINAL
+            </strong>
+
+            <small>
+              2 finalistas
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <article class="match-card final-card">
+
+
+          <div class="final-icon">
+            🏆
+          </div>
+
+
+          <div class="match-header">
+
+            <span>
+              FINAL
+            </span>
+
+            <span class="match-status">
+
+              {{
+                campeao
+                  ? 'FINALIZADA'
+                  : finalDisponivel()
+                    ? 'AGUARDANDO RESULTADO'
+                    : 'AGUARDANDO FINALISTAS'
+              }}
+
+            </span>
+
+          </div>
+
+
+          <!-- FINALISTA 01 -->
+
+          <div class="player-row">
+
+            <span class="seed">
+              SF1
+            </span>
+
+            <div class="team">
+
+              <div class="team-logo">
+
+                <img
+                  *ngIf="logoTime(finalJogador1)"
+                  [src]="logoTime(finalJogador1)!"
+                  [alt]="nomeTime(finalJogador1)"
+                >
+
+                <span
+                  *ngIf="!logoTime(finalJogador1)"
+                  class="team-placeholder"
+                >
+                  —
+                </span>
+
+              </div>
+
+              <div class="player-name">
+
+                <strong>
+                  {{
+                    finalJogador1
+                      ? nomeJogador(finalJogador1)
+                      : 'VENCEDOR SF 01'
+                  }}
+                </strong>
+
+                <small>
+                  {{
+                    finalJogador1
+                      ? nomeTime(finalJogador1)
+                      : 'AGUARDANDO'
+                  }}
+                </small>
+
+              </div>
+
+            </div>
+
+            <!-- PLACAR — SOMENTE ADMIN -->
+
+            <input
+              *ngIf="ehAdmin && finalDisponivel()"
+              type="number"
+              min="0"
+              class="score-input"
+              [(ngModel)]="placarFinal.jogador1"
+              placeholder="—"
+            >
+
+          </div>
+
+
+          <!-- FINALISTA 02 -->
+
+          <div class="player-row">
+
+            <span class="seed">
+              SF2
+            </span>
+
+            <div class="team">
+
+              <div class="team-logo">
+
+                <img
+                  *ngIf="logoTime(finalJogador2)"
+                  [src]="logoTime(finalJogador2)!"
+                  [alt]="nomeTime(finalJogador2)"
+                >
+
+                <span
+                  *ngIf="!logoTime(finalJogador2)"
+                  class="team-placeholder"
+                >
+                  —
+                </span>
+
+              </div>
+
+              <div class="player-name">
+
+                <strong>
+                  {{
+                    finalJogador2
+                      ? nomeJogador(finalJogador2)
+                      : 'VENCEDOR SF 02'
+                  }}
+                </strong>
+
+                <small>
+                  {{
+                    finalJogador2
+                      ? nomeTime(finalJogador2)
+                      : 'AGUARDANDO'
+                  }}
+                </small>
+
+              </div>
+
+            </div>
+
+            <!-- PLACAR — SOMENTE ADMIN -->
+
+            <input
+              *ngIf="ehAdmin && finalDisponivel()"
+              type="number"
+              min="0"
+              class="score-input"
+              [(ngModel)]="placarFinal.jogador2"
+              placeholder="—"
+            >
+
+          </div>
+
+
+          <!-- CONFIRMAR FINAL — SOMENTE ADMIN -->
+
+          <button
+            *ngIf="ehAdmin && finalDisponivel() && !campeao"
+            type="button"
+            class="confirm-button final-confirm"
+            (click)="confirmarFinal()"
+            [disabled]="
+              placarFinal.jogador1 === null ||
+              placarFinal.jogador2 === null ||
+              placarFinal.jogador1 === placarFinal.jogador2
+            "
+          >
+            CONFIRMAR CAMPEÃO
+          </button>
+
+
+        </article>
+
+
+        <!-- =====================================
+             CAMPEÃO
+        ====================================== -->
+
+     <!-- =========================================
+     POPUP DO CAMPEÃO
+========================================== -->
+
+<div
+  class="champion-overlay"
+  *ngIf="campeao && popupCampeaoAberto"
+>
+
+  <div class="champion-modal">
+
+    <!-- FECHAR -->
+    <button
+      type="button"
+      class="champion-close"
+      (click)="fecharPopupCampeao()"
+      aria-label="Fechar"
+    >
+      ×
+    </button>
+
+
+    <!-- FUNDO DECORATIVO -->
+
+    <div class="champion-glow"></div>
+
+    <div class="champion-lines"></div>
+
+
+    <!-- CONTEÚDO -->
+
+    <div class="champion-content">
+
+
+      <!-- TOPO -->
+
+      <div class="champion-top">
+
+        <span class="champion-eyebrow">
+          F12 • FIFA 26 LEAGUE
+        </span>
+
+        <div class="champion-trophy">
+          🏆
+        </div>
+
+        <span class="champion-season">
+          SEASON 01 • 2026
+        </span>
+
+      </div>
+
+
+      <!-- TÍTULO -->
+
+      <div class="champion-title">
+
+        <span>
+          CAMPEÃO
+        </span>
+
+        <h2>
+          PARABÉNS
+        </h2>
+
+      </div>
+
+
+      <!-- FOTO + ESCUDO -->
+
+      <div class="champion-visual">
+
+
+        <!-- FOTO DO CAMPEÃO -->
+
+        <div class="champion-photo-wrapper">
+
+          <div class="champion-photo-frame">
+
+            <img
+              [src]="imagemCampeao"
+              alt="Foto do campeão"
+              class="champion-photo"
+            >
+
+          </div>
+
+        </div>
+
+
+        <!-- ESCUDO -->
+
+        <div class="champion-badge">
+
+          <div class="champion-badge-circle">
+
+            <img
+              *ngIf="logoTime(campeao)"
+              [src]="logoTime(campeao)!"
+              [alt]="nomeTime(campeao)"
+            >
+
+            <span
+              *ngIf="!logoTime(campeao)"
+              class="badge-placeholder"
+            >
+              🏆
+            </span>
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+
+      <!-- INFORMAÇÕES DO CAMPEÃO -->
+
+      <div class="champion-info">
+
+        <span class="champion-label">
+          CAMPEÃO DA FASE ELIMINATÓRIA
+        </span>
+
+        <h3>
+          {{ nomeJogador(campeao) }}
+        </h3>
+
+        <strong class="champion-team-name">
+          {{ nomeTime(campeao) }}
+        </strong>
+
+      </div>
+
+
+      <!-- PREMIAÇÃO -->
+
+      <div class="prize-card">
+
+        <div class="prize-icon">
+          💰
+        </div>
+
+        <div class="prize-text">
+
+          <span>
+            PREMIAÇÃO
+          </span>
+
+          <strong>
+            R$ 600,00
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <!-- WHATSAPP -->
+
+      <div class="champion-contact">
+
+        <p>
+          Sua vitória está garantida.
+        </p>
+
+        <span>
+          Entre em contato pelo WhatsApp para receber
+          sua premiação.
+        </span>
+
+
+        <a
+          class="whatsapp-button"
+          [href]="whatsappPremiacaoUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+
+          <span class="whatsapp-icon">
+            💬
+          </span>
+
+          <span>
+            CHAMAR NO WHATSAPP
+          </span>
+
+        </a>
+
+      </div>
+
+
+      <!-- RODAPÉ -->
+
+      <div class="champion-footer">
+
+        <span>
+          F12 • FIFA 26 LEAGUE
+        </span>
+
+        <span>
+          CAMPEÃO • SEASON 01
+        </span>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

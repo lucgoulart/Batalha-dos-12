@@ -1,0 +1,438 @@
+<div class="news-page">
+
+  <!-- =========================================
+       CABEÇALHO
+  ========================================== -->
+
+  <header class="page-header">
+
+
+<div class="header-title">
+
+  <span class="header-number">
+    05
+  </span>
+
+  <div>
+
+    <span class="header-label">
+      F12 • FIFA 26 LEAGUE
+    </span>
+
+    <h1>
+      F12
+      <strong>NEWS</strong>
+    </h1>
+
+  </div>
+
+</div>
+
+<span class="season">
+  SEASON 01 • 2026
+</span>
+
+
+  </header>
+
+  <!-- =========================================
+       CONTEÚDO
+  ========================================== -->
+
+  <main class="content">
+
+
+<!-- =========================================
+     INTRO
+========================================== -->
+
+<section class="intro">
+
+  <div>
+
+    <span class="section-label">
+      POR DENTRO DA BATALHA
+    </span>
+
+    <h2>
+      TUDO QUE
+      <br>
+      <strong>ACONTECE NA F12.</strong>
+    </h2>
+
+  </div>
+
+  <p>
+    Notícias, destaques, curiosidades e informações
+    sobre os jogadores e tudo que acontece durante
+    a Batalha dos 12.
+  </p>
+
+</section>
+
+
+<!-- =========================================
+     CARREGANDO
+========================================== -->
+
+<div
+  class="news-loading"
+  *ngIf="carregando"
+>
+
+  <span>
+    CARREGANDO NOTÍCIAS...
+  </span>
+
+</div>
+
+
+<!-- =========================================
+     NENHUMA NOTÍCIA
+========================================== -->
+
+<div
+  class="news-empty"
+  *ngIf="!carregando && noticias.length === 0"
+>
+
+  <strong>
+    NENHUMA NOTÍCIA PUBLICADA
+  </strong>
+
+  <span>
+    Em breve teremos novidades da Batalha dos 12.
+  </span>
+
+</div>
+
+
+<!-- =========================================
+     NOTÍCIAS
+========================================== -->
+
+<ng-container
+  *ngIf="!carregando && noticias.length > 0"
+>
+
+
+  <!-- =========================================
+       NOTÍCIA DESTAQUE
+  ========================================== -->
+
+  <section class="featured-news">
+
+    <article class="featured-card">
+
+      <!-- IMAGEM -->
+
+      <div class="featured-image">
+
+        <ng-container
+          *ngIf="
+            noticias[0].imagemUrl;
+            else imagemDestaquePadrao
+          "
+        >
+
+          <img
+            [src]="noticias[0].imagemUrl"
+            [alt]="noticias[0].titulo"
+          >
+
+        </ng-container>
+
+
+        <ng-template #imagemDestaquePadrao>
+
+          <div class="news-image-placeholder">
+
+            <span>
+              F12 NEWS
+            </span>
+
+          </div>
+
+        </ng-template>
+
+
+        <div class="image-overlay"></div>
+
+
+        <span class="featured-number">
+
+          {{
+            noticias[0].numero
+              ? (noticias[0].numero | number:'2.0')
+              : '01'
+          }}
+
+        </span>
+
+
+        <span class="featured-category">
+
+          {{ noticias[0].categoria || 'DESTAQUE' }}
+
+        </span>
+
+      </div>
+
+
+      <!-- CONTEÚDO -->
+
+      <div class="featured-content">
+
+        <span class="news-tag">
+
+          {{ noticias[0].tag || 'F12 NEWS' }}
+
+        </span>
+
+
+        <h2>
+          {{ noticias[0].titulo }}
+        </h2>
+
+
+        <p>
+          {{ noticias[0].resumo }}
+        </p>
+
+
+        <!-- CONTEÚDO COMPLETO -->
+
+        <div class="featured-full-content">
+
+          {{ noticias[0].conteudo }}
+
+        </div>
+
+
+        <!-- DATA -->
+
+        <span
+          class="news-date"
+          *ngIf="noticias[0].publicada_em"
+        >
+
+          Publicada em
+          {{ noticias[0].publicada_em | date:'dd/MM/yyyy' }}
+
+        </span>
+
+
+        <div class="featured-footer">
+
+          <span>
+            F12 NEWS
+          </span>
+
+          <span class="arrow">
+            →
+          </span>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <!-- =========================================
+       TODAS AS NOTÍCIAS
+  ========================================== -->
+
+  <section class="all-news">
+
+    <div class="section-heading">
+
+      <div>
+
+        <span class="section-label">
+          ÚLTIMAS ATUALIZAÇÕES
+        </span>
+
+        <h2>
+          NOTÍCIAS
+        </h2>
+
+      </div>
+
+
+      <span class="news-count">
+
+        {{ noticias.length }}
+        {{ noticias.length === 1 ? 'PUBLICAÇÃO' : 'PUBLICAÇÕES' }}
+
+      </span>
+
+    </div>
+
+
+    <!-- GRID -->
+
+    <div class="news-grid">
+
+
+      <!-- NOTÍCIA -->
+
+      <article
+        class="news-card"
+        *ngFor="let noticia of noticias; let i = index"
+      >
+
+
+        <!-- IMAGEM -->
+
+        <div class="news-image">
+
+          <ng-container
+            *ngIf="
+              noticia.imagemUrl;
+              else imagemNoticiaPadrao
+            "
+          >
+
+            <img
+              [src]="noticia.imagemUrl"
+              [alt]="noticia.titulo"
+            >
+
+          </ng-container>
+
+
+          <ng-template #imagemNoticiaPadrao>
+
+            <div class="news-image-placeholder">
+
+              <span>
+                F12 NEWS
+              </span>
+
+            </div>
+
+          </ng-template>
+
+
+          <div class="image-overlay"></div>
+
+
+          <span class="news-number">
+
+            {{
+              noticia.numero
+                ? (noticia.numero | number:'2.0')
+                : ((i + 1) | number:'2.0')
+            }}
+
+          </span>
+
+        </div>
+
+
+        <!-- CONTEÚDO -->
+
+        <div class="news-content">
+
+
+          <div class="news-top">
+
+            <span class="news-category">
+
+              {{ noticia.categoria || 'NOTÍCIA' }}
+
+            </span>
+
+
+            <span class="news-tag">
+
+              {{ noticia.tag || 'F12 NEWS' }}
+
+            </span>
+
+          </div>
+
+
+          <h3>
+            {{ noticia.titulo }}
+          </h3>
+
+
+          <!-- RESUMO -->
+
+          <p class="news-summary">
+
+            {{ noticia.resumo }}
+
+          </p>
+
+
+          <!-- CONTEÚDO COMPLETO -->
+
+          <div class="news-full-content">
+
+            {{ noticia.conteudo }}
+
+          </div>
+
+
+          <!-- DATA -->
+
+          <span
+            class="news-date"
+            *ngIf="noticia.publicada_em"
+          >
+
+            {{ noticia.publicada_em | date:'dd/MM/yyyy' }}
+
+          </span>
+
+        </div>
+
+
+        <!-- RODAPÉ -->
+
+        <div class="news-footer">
+
+          <span>
+            F12 NEWS
+          </span>
+
+          <span class="arrow">
+            →
+          </span>
+
+        </div>
+
+      </article>
+
+
+    </div>
+
+  </section>
+
+</ng-container>
+
+
+<!-- =========================================
+     RODAPÉ
+========================================== -->
+
+<section class="page-footer">
+
+  <span>
+    ATUALIZADO PELO ADMINISTRADOR
+  </span>
+
+  <strong>
+    A BATALHA CONTINUA.
+  </strong>
+
+</section>
+
+  </main>
+
+</div>

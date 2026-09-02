@@ -1,0 +1,2202 @@
+.classificacao-page {
+  min-height: 100vh;
+
+  background: #f4f4f1;
+
+  color: #161616;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.page-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 45px 6vw 35px;
+
+  background: #111111;
+
+  color: #ffffff;
+}
+
+
+.header-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 25px;
+}
+
+
+.header-number {
+  font-size: 12px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  color: #777777;
+}
+
+
+.header-label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 8px;
+
+  font-weight: 900;
+
+  letter-spacing: 3px;
+
+  color: #888888;
+}
+
+
+.page-header h1 {
+  margin: 0;
+
+  font-size: clamp(25px, 3vw, 42px);
+
+  font-weight: 900;
+
+  letter-spacing: -1px;
+}
+
+
+.page-header h1 strong {
+  font-weight: 900;
+}
+
+
+.season {
+  font-size: 8px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  color: #888888;
+}
+
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.content {
+  width: min(1400px, 92%);
+
+  margin: 0 auto;
+
+  padding: 55px 0 80px;
+}
+
+
+/* =========================================
+   GRID PRINCIPAL
+========================================= */
+
+.top-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.65fr)
+    minmax(340px, 0.75fr);
+
+  gap: 35px;
+
+  align-items: start;
+}
+
+
+/* =========================================
+   TABELA — CAMPEONATO PROFISSIONAL
+========================================= */
+
+.standings-section {
+  min-width: 0;
+}
+
+
+.standings-table {
+  width: 100%;
+
+  background: #0d0d0d;
+
+  color: #ffffff;
+
+  border: 1px solid #262626;
+
+  overflow-x: auto;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.10);
+
+  scrollbar-width: thin;
+
+  scrollbar-color: #3a3a3a #0d0d0d;
+}
+
+
+/* =========================================
+   GRID DA TABELA
+========================================= */
+
+.table-header,
+.table-row {
+
+  display: grid;
+
+  grid-template-columns:
+    52px
+    minmax(220px, 1fr)
+    70px
+    55px
+    55px
+    55px
+    55px
+    55px
+    55px
+    65px
+    130px;
+
+  align-items: center;
+
+  min-width: 850px;
+}
+
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.table-header {
+
+  height: 52px;
+
+  padding: 0 18px;
+
+  background: #151515;
+
+  border-bottom: 1px solid #333333;
+
+  color: #8e8e8e;
+
+  font-size: 8px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.6px;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   DIVISÓRIAS DO CABEÇALHO
+========================================= */
+
+.table-header > span {
+
+  height: 24px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-left: 1px solid #292929;
+}
+
+
+.table-header > span:first-child {
+
+  border-left: none;
+}
+
+
+.table-header .player-title {
+
+  justify-content: flex-start;
+
+  text-align: left;
+
+  padding-left: 14px;
+}
+
+
+/* =========================================
+   PONTOS — DESTAQUE
+========================================= */
+
+.table-header .stat-title[title="Pontos"] {
+
+  color: #ffffff;
+
+  background: #202020;
+}
+
+
+/* =========================================
+   LINHAS
+========================================= */
+
+.table-row {
+
+  position: relative;
+
+  min-height: 70px;
+
+  padding: 0 18px;
+
+  background: #101010;
+
+  border-bottom: 1px solid #292929;
+
+  transition:
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+
+/* =========================================
+   DIVISÓRIAS VERTICAIS
+========================================= */
+
+.table-row > span,
+.table-row > strong,
+.table-row > div:not(.player):not(.last-five) {
+
+  position: relative;
+}
+
+
+.table-row > span:not(.position)::before,
+.table-row > strong.points::before {
+
+  content: "";
+
+  position: absolute;
+
+  left: -1px;
+
+  top: -22px;
+
+  bottom: -22px;
+
+  width: 1px;
+
+  background: #242424;
+}
+
+
+/* =========================================
+   HOVER
+========================================= */
+
+.table-row:hover {
+
+  background: #181818;
+
+  box-shadow:
+    inset 0 0 0 1px #353535;
+}
+
+
+/* =========================================
+   INDICADOR DOS CONFRONTOS
+========================================= */
+
+.table-row::before {
+
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  bottom: 0;
+
+  width: 4px;
+
+  opacity: 1;
+
+  transition:
+    width 0.18s ease;
+}
+
+
+.table-row:hover::before {
+
+  width: 6px;
+}
+
+
+/* 1º × 8º */
+
+.table-row.match-1::before {
+  background: #8065e8;
+}
+
+
+/* 2º × 7º */
+
+.table-row.match-2::before {
+  background: #4d86e5;
+}
+
+
+/* 3º × 6º */
+
+.table-row.match-3::before {
+  background: #35b879;
+}
+
+
+/* 4º × 5º */
+
+.table-row.match-4::before {
+  background: #e49a45;
+}
+
+
+/* =========================================
+   PRIMEIRO COLOCADO
+========================================= */
+
+.first-place {
+
+  background:
+    linear-gradient(
+      90deg,
+      #151515 0%,
+      #111111 55%,
+      #151515 100%
+    );
+}
+
+
+.first-place .position {
+
+  color: #ffffff;
+
+  font-size: 14px;
+}
+
+
+.first-place .position::after {
+
+  content: "●";
+
+  margin-left: 5px;
+
+  font-size: 5px;
+
+  color: #d7b85a;
+}
+
+
+/* =========================================
+   POSIÇÃO
+========================================= */
+
+.position {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 100%;
+
+  font-size: 11px;
+
+  font-weight: 900;
+
+  color: #777777;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   JOGADOR
+========================================= */
+
+.player {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+
+  padding-left: 8px;
+}
+
+
+.player-logo {
+
+  width: 38px;
+
+  height: 38px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  background: #242424;
+
+  border: 1px solid #3b3b3b;
+
+  color: #ffffff;
+
+  font-size: 9px;
+
+  font-weight: 900;
+
+  letter-spacing: 0.5px;
+}
+
+
+.first-place .player-logo {
+
+  background: #303030;
+
+  border-color: #555555;
+}
+
+
+/* =========================================
+   NOME
+========================================= */
+
+.player-info {
+
+  min-width: 0;
+}
+
+
+.player-info strong {
+
+  display: block;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+  color: #ffffff;
+
+  font-size: 10px;
+
+  font-weight: 900;
+
+  letter-spacing: 0.8px;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   PONTOS
+========================================= */
+
+.points {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 100%;
+
+  min-height: 42px;
+
+  background: #1d1d1d;
+
+  color: #ffffff;
+
+  font-size: 18px;
+
+  font-weight: 900;
+
+  letter-spacing: -0.5px;
+}
+
+
+/* =========================================
+   ESTATÍSTICAS
+========================================= */
+
+.table-row > span:not(.position):not(.goal-difference) {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 100%;
+
+  color: #a7a7a7;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   VITÓRIAS
+========================================= */
+
+.table-row .wins-stat {
+
+  color: #53bd83 !important;
+
+  font-weight: 900 !important;
+}
+
+
+/* =========================================
+   DERROTAS
+========================================= */
+
+.table-row .losses-stat {
+
+  color: #e16b6b !important;
+
+  font-weight: 900 !important;
+}
+
+
+/* =========================================
+   SALDO DE GOLS
+========================================= */
+
+.goal-difference {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 100%;
+
+  font-size: 11px;
+
+  font-weight: 900;
+
+  color: #55bd82;
+
+  text-align: center;
+}
+
+
+.goal-difference.negative {
+
+  color: #e06464;
+}
+
+
+/* =========================================
+   ÚLTIMOS 5
+========================================= */
+
+.last-five {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 6px;
+
+  padding-left: 8px;
+}
+
+
+.last-result {
+
+  width: 21px;
+
+  height: 21px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  font-size: 8px;
+
+  font-weight: 900;
+
+  line-height: 1;
+
+  border: 1px solid transparent;
+}
+
+
+.last-result.win {
+
+  background: #198653;
+
+  border-color: #2fa66c;
+
+  color: #ffffff;
+}
+
+
+.last-result.draw {
+
+  background: #4a4a4a;
+
+  border-color: #626262;
+
+  color: #d4d4d4;
+}
+
+
+.last-result.loss {
+
+  background: #a83f3f;
+
+  border-color: #c05252;
+
+  color: #ffffff;
+}
+
+
+.no-results {
+
+  color: #555555;
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   ELIMINADOS — 9º AO 12º
+========================================= */
+
+.table-row.eliminated {
+
+  background: #0b0b0b;
+
+  opacity: 0.72;
+}
+
+
+.table-row.eliminated:hover {
+
+  opacity: 1;
+
+  background: #151515;
+}
+
+
+.table-row.eliminated .position {
+
+  color: #555555;
+}
+
+
+.table-row.eliminated .player-logo {
+
+  background: #1b1b1b;
+
+  border-color: #292929;
+
+  color: #666666;
+}
+
+
+.table-row.eliminated .player-info strong {
+
+  color: #777777;
+}
+
+
+.table-row.eliminated .points {
+
+  background: #151515;
+
+  color: #777777;
+}
+
+
+.table-row.eliminated .last-five {
+
+  opacity: 0.6;
+}
+
+
+/* =========================================
+   CORTE G8
+========================================= */
+
+.cut-line {
+
+  height: 36px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 0 18px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #171717,
+      #202020,
+      #171717
+    );
+
+  color: #ffffff;
+
+  min-width: 850px;
+
+  border-top: 1px solid #383838;
+
+  border-bottom: 1px solid #383838;
+}
+
+
+.cut-line span {
+
+  font-size: 7px;
+
+  font-weight: 900;
+
+  letter-spacing: 2.5px;
+
+  color: #777777;
+}
+
+
+.cut-line strong {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  font-size: 8px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  color: #ffffff;
+}
+
+
+.cut-line strong::before {
+
+  content: "";
+
+  width: 5px;
+
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+}
+
+
+/* =========================================
+   LEGENDA
+========================================= */
+
+.table-index {
+
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 20px;
+
+  padding: 17px 5px 0;
+}
+
+
+.index-item {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  font-size: 7px;
+
+  font-weight: 900;
+
+  letter-spacing: 1px;
+
+  color: #888888;
+}
+
+
+.index-dot {
+
+  width: 7px;
+
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+}
+
+
+.index-dot.qualified {
+  background: #16834a;
+}
+
+
+.index-dot.eliminated {
+  background: #c33a3a;
+}
+
+
+.index-dot.knockout {
+
+  background:
+    linear-gradient(
+      90deg,
+      #7657d9 0%,
+      #7657d9 25%,
+      #3d7bd9 25%,
+      #3d7bd9 50%,
+      #31a36c 50%,
+      #31a36c 75%,
+      #df8a32 75%,
+      #df8a32 100%
+    );
+}
+
+
+/* =========================================
+   SCROLL DA TABELA
+========================================= */
+
+.standings-table::-webkit-scrollbar {
+
+  height: 7px;
+}
+
+
+.standings-table::-webkit-scrollbar-track {
+
+  background: #0d0d0d;
+}
+
+
+.standings-table::-webkit-scrollbar-thumb {
+
+  background: #3a3a3a;
+
+  border-radius: 10px;
+}
+
+
+.standings-table::-webkit-scrollbar-thumb:hover {
+
+  background: #555555;
+}
+
+
+/* =========================================
+   RESULTADOS
+========================================= */
+
+.results-section {
+  min-width: 0;
+}
+
+
+.result-arrows {
+
+  display: flex;
+
+  gap: 5px;
+}
+
+
+.result-arrows button {
+
+  width: 34px;
+
+  height: 34px;
+
+  border: 1px solid #ddddda;
+
+  background: #ffffff;
+
+  cursor: pointer;
+
+  font-size: 15px;
+
+  transition: all 0.2s ease;
+}
+
+
+.result-arrows button:hover {
+
+  background: #111111;
+
+  color: #ffffff;
+}
+
+
+/* =========================================
+   CARD RESULTADO
+========================================= */
+
+.result-card {
+
+  background: #111111;
+
+  color: #ffffff;
+
+  overflow: hidden;
+}
+
+
+.result-top {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 18px 20px;
+
+  border-bottom: 1px solid #2d2d2d;
+
+  font-size: 7px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  color: #888888;
+}
+
+
+.finished {
+  color: #55a878;
+}
+
+
+/* =========================================
+   PARTIDA
+========================================= */
+
+.match {
+
+  display: grid;
+
+  grid-template-columns: 1fr auto 1fr;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 35px 20px;
+}
+
+
+.team {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  text-align: center;
+}
+
+
+.team-logo {
+
+  width: 58px;
+
+  height: 58px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: #242424;
+
+  border: 1px solid #3a3a3a;
+
+  font-size: 11px;
+
+  font-weight: 900;
+}
+
+
+.team strong {
+
+  font-size: 8px;
+
+  letter-spacing: 1px;
+}
+
+
+.team span {
+
+  margin-top: 5px;
+
+  font-size: 6px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+
+  color: #666666;
+}
+
+
+/* =========================================
+   PLACAR
+========================================= */
+
+.score {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+
+.score strong {
+
+  font-size: 30px;
+
+  font-weight: 900;
+}
+
+
+.score span {
+
+  font-size: 15px;
+
+  color: #666666;
+}
+
+
+/* =========================================
+   RODAPÉ RESULTADO
+========================================= */
+
+.result-footer {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 15px 20px;
+
+  background: #191919;
+
+  font-size: 6px;
+
+  font-weight: 900;
+
+  letter-spacing: 1px;
+
+  color: #777777;
+}
+
+
+.result-footer span:last-child {
+  color: #55a878;
+}
+
+
+/* =========================================
+   PAGINAÇÃO
+========================================= */
+
+.result-pagination {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 6px;
+
+  padding-top: 15px;
+}
+
+
+.result-pagination span {
+
+  width: 5px;
+
+  height: 5px;
+
+  background: #cccccc;
+
+  border-radius: 50%;
+}
+
+
+.result-pagination span.active {
+
+  width: 18px;
+
+  border-radius: 5px;
+
+  background: #111111;
+}
+
+
+/* =========================================
+   ÍNDICES DO CAMPEONATO
+========================================= */
+
+.competition-index {
+
+  margin-top: 65px;
+
+  padding-top: 45px;
+
+  border-top: 1px solid #ddddda;
+}
+
+
+.index-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 12px;
+}
+
+
+.index-card {
+
+  min-height: 150px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  padding: 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e1e1dd;
+}
+
+
+.index-number {
+
+  font-size: 8px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  color: #aaaaaa;
+}
+
+
+.index-card > div > strong {
+
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 9px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.5px;
+}
+
+
+.index-card p {
+
+  max-width: 190px;
+
+  margin: 0;
+
+  font-size: 8px;
+
+  line-height: 1.7;
+
+  color: #888888;
+}
+
+
+/* =========================================
+   CARDS DE SITUAÇÃO
+========================================= */
+
+.qualified-card {
+  border-top: 3px solid #16834a;
+}
+
+
+.eliminated-card {
+  border-top: 3px solid #c33a3a;
+}
+
+
+.match-index-card {
+  border-top: 3px solid #7657d9;
+}
+
+
+.knockout-card {
+  border-top: 3px solid #111111;
+}
+
+
+/* =========================================
+   LISTA DE CONFRONTOS
+========================================= */
+
+.match-list {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 8px 15px;
+}
+
+
+.match-index {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+}
+
+
+.match-index > span {
+
+  width: 7px;
+
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+}
+
+
+.match-index strong {
+
+  font-size: 8px;
+
+  font-weight: 900;
+
+  letter-spacing: 1px;
+}
+
+
+.match-1-index > span {
+  background: #7657d9;
+}
+
+
+.match-2-index > span {
+  background: #3d7bd9;
+}
+
+
+.match-3-index > span {
+  background: #31a36c;
+}
+
+
+.match-4-index > span {
+  background: #df8a32;
+}
+
+
+/* =========================================
+   MATA-MATA
+========================================= */
+
+.current-bracket {
+
+  margin-top: 65px;
+
+  padding-top: 45px;
+
+  border-top: 1px solid #ddddda;
+}
+
+
+.bracket-status {
+
+  font-size: 7px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.5px;
+
+  color: #999999;
+}
+
+
+.bracket-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 12px;
+}
+
+
+.bracket-match {
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  min-height: 80px;
+
+  padding: 0 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e1e1dd;
+
+  overflow: hidden;
+}
+
+
+.bracket-match::before {
+
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  bottom: 0;
+
+  width: 4px;
+}
+
+
+.bracket-match.match-1::before {
+  background: #7657d9;
+}
+
+
+.bracket-match.match-2::before {
+  background: #3d7bd9;
+}
+
+
+.bracket-match.match-3::before {
+  background: #31a36c;
+}
+
+
+.bracket-match.match-4::before {
+  background: #df8a32;
+}
+
+
+.match-number {
+
+  font-size: 7px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.5px;
+
+  color: #999999;
+}
+
+
+.bracket-match > div {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+}
+
+
+.bracket-match strong {
+
+  font-size: 8px;
+
+  letter-spacing: 0.8px;
+}
+
+
+.bracket-match > div span {
+
+  color: #aaaaaa;
+
+  font-weight: 900;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .content {
+    width: 94%;
+  }
+
+
+  .top-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .results-section {
+    max-width: 600px;
+  }
+
+}
+
+
+/* =========================================
+   TABLET MENOR
+========================================= */
+
+@media (max-width: 800px) {
+
+  .index-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+
+  .standings-table {
+
+    overflow-x: auto;
+
+    -webkit-overflow-scrolling: touch;
+  }
+
+
+  .table-header,
+  .table-row {
+
+    min-width: 850px;
+  }
+
+
+  .standings-table::-webkit-scrollbar {
+
+    height: 6px;
+  }
+
+
+  .standings-table::-webkit-scrollbar-track {
+
+    background: #0d0d0d;
+  }
+
+
+  .standings-table::-webkit-scrollbar-thumb {
+
+    background: #3a3a3a;
+
+    border-radius: 10px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .page-header {
+
+    padding: 30px 20px;
+
+    align-items: flex-start;
+  }
+
+
+  .header-title {
+    gap: 12px;
+  }
+
+
+  .header-number {
+    font-size: 9px;
+  }
+
+
+  .header-label {
+
+    font-size: 6px;
+
+    letter-spacing: 2px;
+  }
+
+
+  .page-header h1 {
+    font-size: 25px;
+  }
+
+
+  .season {
+    display: none;
+  }
+
+
+  .content {
+
+    width: calc(100% - 30px);
+
+    padding: 35px 0 60px;
+  }
+
+
+  /* =====================================
+     TABELA MOBILE
+  ====================================== */
+
+  .standings-table {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #3a3a3a #0d0d0d;
+  }
+
+
+  .table-header,
+  .table-row {
+
+    min-width: 850px;
+  }
+
+
+  .table-header {
+
+    height: 46px;
+
+    padding: 0 12px;
+
+    font-size: 7px;
+
+    letter-spacing: 1.4px;
+  }
+
+
+  .table-row {
+
+    min-height: 62px;
+
+    padding: 0 12px;
+  }
+
+
+  .player {
+
+    gap: 9px;
+
+    padding-left: 5px;
+  }
+
+
+  .player-logo {
+
+    width: 32px;
+
+    height: 32px;
+
+    font-size: 8px;
+  }
+
+
+  .player-info strong {
+
+    font-size: 8px;
+  }
+
+
+  .position {
+
+    font-size: 10px;
+  }
+
+
+  .points {
+
+    font-size: 16px;
+
+    min-height: 38px;
+  }
+
+
+  .table-row > span:not(.position):not(.goal-difference) {
+
+    font-size: 9px;
+  }
+
+
+  .goal-difference {
+
+    font-size: 10px;
+  }
+
+
+  .last-five {
+
+    gap: 4px;
+  }
+
+
+  .last-result {
+
+    width: 18px;
+
+    height: 18px;
+
+    font-size: 7px;
+  }
+
+
+  .cut-line {
+
+    min-width: 850px;
+
+    padding: 0 12px;
+  }
+
+
+  .cut-line span {
+
+    font-size: 5px;
+
+    letter-spacing: 1.5px;
+  }
+
+
+  /* =====================================
+     ÍNDICES MOBILE
+  ====================================== */
+
+  .table-index {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+  }
+
+
+  /* =====================================
+     RESULTADO MOBILE
+  ====================================== */
+
+  .result-card {
+    width: 100%;
+  }
+
+
+  .match {
+
+    padding: 28px 12px;
+
+    gap: 8px;
+  }
+
+
+  .team-logo {
+
+    width: 48px;
+
+    height: 48px;
+  }
+
+
+  .team strong {
+    font-size: 7px;
+  }
+
+
+  .score strong {
+    font-size: 25px;
+  }
+
+
+  .result-footer {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 7px;
+  }
+
+
+  /* =====================================
+     ÍNDICES MOBILE
+  ====================================== */
+
+  .competition-index,
+  .current-bracket {
+
+    margin-top: 45px;
+
+    padding-top: 35px;
+  }
+
+
+  .index-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .index-card {
+    min-height: 120px;
+  }
+
+
+  .match-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+
+  /* =====================================
+     MATA-MATA MOBILE
+  ====================================== */
+
+  .bracket-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .bracket-match {
+
+    min-height: 70px;
+
+    padding: 0 15px;
+  }
+
+
+  .bracket-match > div {
+    gap: 8px;
+  }
+
+
+  .bracket-match strong {
+    font-size: 7px;
+  }
+
+
+  .bracket-status {
+    display: none;
+  }
+
+  /* =========================================
+   CRITÉRIOS DE DESEMPATE
+   ESTILO REGULAMENTO OFICIAL
+========================================= */
+
+.tiebreak-list {
+
+  display: flex;
+
+  flex-direction: column;
+
+  background: #0d0d0d;
+
+  border: 1px solid #292929;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.08);
+
+}
+
+
+/* =========================================
+   ITEM
+========================================= */
+
+.tiebreak-item {
+
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: 70px 1fr 30px;
+
+  align-items: center;
+
+  min-height: 82px;
+
+  padding: 0 22px;
+
+  background: #101010;
+
+  border-bottom: 1px solid #292929;
+
+  transition:
+    background 0.18s ease,
+    padding-left 0.18s ease;
+
+}
+
+
+/* remove linha do último */
+
+.tiebreak-item:last-child {
+
+  border-bottom: none;
+
+}
+
+
+/* =========================================
+   HOVER
+========================================= */
+
+.tiebreak-item:hover {
+
+  background: #181818;
+
+  padding-left: 27px;
+
+}
+
+
+/* =========================================
+   INDICADOR LATERAL
+========================================= */
+
+.tiebreak-item::before {
+
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  bottom: 0;
+
+  width: 3px;
+
+  background: #333333;
+
+  transition:
+    width 0.18s ease,
+    background 0.18s ease;
+
+}
+
+
+.tiebreak-item:hover::before {
+
+  width: 5px;
+
+  background: #ffffff;
+
+}
+
+
+/* =========================================
+   NÚMERO
+========================================= */
+
+.tiebreak-number {
+
+  display: flex;
+
+  align-items: center;
+
+  height: 42px;
+
+  border-right: 1px solid #292929;
+
+}
+
+
+.tiebreak-number span {
+
+  font-size: 18px;
+
+  font-weight: 900;
+
+  letter-spacing: -0.5px;
+
+  color: #555555;
+
+  transition: color 0.18s ease;
+
+}
+
+
+.tiebreak-item:hover .tiebreak-number span {
+
+  color: #ffffff;
+
+}
+
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.tiebreak-content {
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: 6px;
+
+  padding-left: 22px;
+
+  min-width: 0;
+
+}
+
+
+.tiebreak-content strong {
+
+  display: block;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+  color: #ffffff;
+
+  font-size: 10px;
+
+  font-weight: 900;
+
+  letter-spacing: 0.8px;
+
+  text-transform: uppercase;
+
+}
+
+
+.tiebreak-content small {
+
+  display: block;
+
+  color: #666666;
+
+  font-size: 7px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.8px;
+
+  line-height: 1.5;
+
+}
+
+
+/* =========================================
+   SETA
+========================================= */
+
+.tiebreak-arrow {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #444444;
+
+  font-size: 15px;
+
+  font-weight: 400;
+
+  transition:
+    color 0.18s ease,
+    transform 0.18s ease;
+
+}
+
+
+.tiebreak-item:hover .tiebreak-arrow {
+
+  color: #ffffff;
+
+  transform: translateX(3px);
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .tiebreak-item {
+
+    grid-template-columns: 55px 1fr 20px;
+
+    min-height: 75px;
+
+    padding: 0 15px;
+
+  }
+
+
+  .tiebreak-item:hover {
+
+    padding-left: 19px;
+
+  }
+
+
+  .tiebreak-number {
+
+    height: 38px;
+
+  }
+
+
+  .tiebreak-number span {
+
+    font-size: 15px;
+
+  }
+
+
+  .tiebreak-content {
+
+    gap: 5px;
+
+    padding-left: 15px;
+
+  }
+
+
+  .tiebreak-content strong {
+
+    font-size: 8px;
+
+    letter-spacing: 0.5px;
+
+    white-space: normal;
+
+    line-height: 1.4;
+
+  }
+
+
+  .tiebreak-content small {
+
+    font-size: 6px;
+
+    line-height: 1.4;
+
+  }
+
+
+  .tiebreak-arrow {
+
+    font-size: 12px;
+
+  }
+
+}
+
+}
+.team-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+}

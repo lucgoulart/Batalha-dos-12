@@ -1,0 +1,880 @@
+.resultados-admin {
+  min-height: 100vh;
+  background: #f4f4f4;
+  color: #151515;
+  padding: 40px 50px;
+}
+
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  margin-bottom: 40px;
+  padding-bottom: 25px;
+
+  border-bottom: 1px solid #d8d8d8;
+}
+
+.admin-label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  color: #777;
+}
+
+.admin-header h1 {
+  margin: 0;
+
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.admin-header p {
+  margin: 8px 0 0;
+
+  color: #777;
+
+  font-size: 14px;
+}
+
+.header-info {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  gap: 5px;
+}
+
+.header-info span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+
+  color: #888;
+}
+
+.header-info strong {
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   CONTEÚDO
+========================================================= */
+
+.admin-content {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) 390px;
+
+  gap: 30px;
+
+  align-items: start;
+}
+
+
+/* =========================================================
+   SEÇÃO DE PARTIDAS
+========================================================= */
+
+.matches-section {
+  min-width: 0;
+}
+
+.section-heading {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-end;
+
+  margin-bottom: 20px;
+}
+
+.section-heading span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+
+  color: #888;
+}
+
+.section-heading h2 {
+  margin: 0;
+
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.section-heading > strong {
+  font-size: 11px;
+  letter-spacing: 1px;
+
+  color: #777;
+}
+
+
+/* =========================================================
+   LISTA
+========================================================= */
+
+.matches-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+
+/* =========================================================
+   CARD DA PARTIDA
+========================================================= */
+
+.match-card {
+
+  background: #fff;
+
+  border: 1px solid #dedede;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.match-card:hover {
+
+  border-color: #aaa;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+
+}
+
+.match-card.selected {
+
+  border-color: #111;
+
+  box-shadow: 0 0 0 1px #111;
+
+}
+
+.match-card.finished {
+
+  background: #1f8f4d;
+  border-color: #1f8f4d;
+
+}
+
+.match-card.finished .match-top,
+.match-card.finished .match-body,
+.match-card.finished .match-footer {
+
+  background: #1f8f4d;
+
+}
+
+
+/* =========================================================
+   TOPO DA PARTIDA
+========================================================= */
+
+.match-top {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px 18px;
+
+  border-bottom: 1px solid #ededed;
+
+  background: #fafafa;
+}
+
+.match-top > span:first-child {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+
+  color: #777;
+}
+
+.match-status {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  color: #999;
+}
+
+.match-status.finalized {
+  color: #111;
+}
+
+
+/* =========================================================
+   CORPO DA PARTIDA
+========================================================= */
+
+.match-body {
+  display: grid;
+
+  grid-template-columns: 1fr 90px 1fr;
+
+  align-items: center;
+
+  min-height: 90px;
+
+  padding: 15px 20px;
+}
+
+
+/* =========================================================
+   JOGADORES
+========================================================= */
+
+.team {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  background-color: #000;
+  padding: 5px;
+}
+
+.team.away {
+  justify-content: flex-end;
+
+  text-align: right;
+}
+
+.team-number {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 32px;
+  height: 32px;
+
+  border: 1px solid #ddd;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  color: #555;
+}
+
+.team div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.team strong {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.team span:not(.team-number) {
+  font-size: 10px;
+
+  color: #888;
+}
+
+
+/* =========================================================
+   PLACAR
+========================================================= */
+
+.score {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+}
+
+.score strong {
+  min-width: 25px;
+
+  text-align: center;
+
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.score > span {
+  font-size: 11px;
+  font-weight: 700;
+
+  color: #999;
+}
+
+.score .vs {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  color: #999;
+}
+
+
+/* =========================================================
+   RODAPÉ DA PARTIDA
+========================================================= */
+
+.match-footer {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 11px 18px;
+
+  border-top: 1px solid #ededed;
+}
+
+.match-footer > span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  color: #999;
+}
+
+.match-footer button {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 8px 12px;
+
+  border: 1px solid #d8d8d8;
+
+  background: transparent;
+
+  color: #222;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.match-footer button:hover {
+  background: #111;
+
+  border-color: #111;
+
+  color: #fff;
+}
+
+.match-footer button span {
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   PAINEL DE RESULTADO
+========================================================= */
+
+.result-panel {
+  position: sticky;
+
+  top: 25px;
+
+  background: #fff;
+
+  border: 1px solid #d8d8d8;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================================================
+   CABEÇALHO DO PAINEL
+========================================================= */
+
+.panel-header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 18px;
+
+  background: #111;
+
+  color: #fff;
+}
+
+.panel-header > span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.panel-header button {
+  width: 25px;
+  height: 25px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #fff;
+
+  font-size: 22px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  opacity: 0.7;
+
+  transition: opacity 0.2s ease;
+}
+
+.panel-header button:hover {
+  opacity: 1;
+}
+
+
+/* =========================================================
+   TÍTULO
+========================================================= */
+
+.panel-title {
+  padding: 25px 25px 20px;
+}
+
+.panel-title > span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+
+  color: #888;
+}
+
+.panel-title h2 {
+  margin: 0;
+
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.panel-title h2 strong {
+  display: block;
+}
+
+
+/* =========================================================
+   CONFRONTO SELECIONADO
+========================================================= */
+
+.selected-match {
+  display: grid;
+
+  grid-template-columns: 1fr 35px 1fr;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin: 0 25px;
+
+  padding: 18px 0;
+
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.selected-match > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.selected-match > div.right {
+  text-align: right;
+}
+
+.selected-match span {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.selected-match strong {
+  font-size: 9px;
+  font-weight: 600;
+
+  color: #888;
+}
+
+.selected-vs {
+  text-align: center;
+
+  font-size: 10px !important;
+  font-weight: 800 !important;
+
+  color: #999;
+}
+
+
+/* =========================================================
+   FORMULÁRIO DO PLACAR
+========================================================= */
+
+.score-form {
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: center;
+
+  gap: 15px;
+
+  padding: 25px;
+}
+
+.score-input {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  width: 90px;
+}
+
+.score-input label {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  color: #777;
+}
+
+.score-input input {
+  width: 100%;
+  height: 55px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #d5d5d5;
+
+  background: #fafafa;
+
+  text-align: center;
+
+  font-size: 25px;
+  font-weight: 800;
+
+  color: #111;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.score-input input:focus {
+  border-color: #111;
+
+  background: #fff;
+}
+
+.score-form > span {
+  padding-bottom: 17px;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  color: #999;
+}
+
+
+/* =========================================================
+   TIPO DE RESULTADO
+========================================================= */
+
+.result-type {
+  padding: 0 25px 20px;
+}
+
+.result-type > label {
+  display: block;
+
+  margin-bottom: 9px;
+
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  color: #777;
+}
+
+.type-options {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 6px;
+}
+
+.type-options button {
+  min-height: 38px;
+
+  border: 1px solid #d8d8d8;
+
+  background: #fff;
+
+  color: #777;
+
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.type-options button:hover {
+  border-color: #999;
+
+  color: #222;
+}
+
+.type-options button.active {
+  border-color: #111;
+
+  background: #111;
+
+  color: #fff;
+}
+
+
+/* =========================================================
+   AVISO
+========================================================= */
+
+.panel-warning {
+  margin: 0 25px 20px;
+
+  padding: 14px;
+
+  border-left: 3px solid #111;
+
+  background: #f5f5f5;
+}
+
+.panel-warning strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.panel-warning p {
+  margin: 0;
+
+  font-size: 10px;
+  line-height: 1.5;
+
+  color: #777;
+}
+
+
+/* =========================================================
+   BOTÃO SALVAR
+========================================================= */
+
+.save-result {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  width: calc(100% - 50px);
+
+  margin: 0 25px 25px;
+
+  padding: 15px 17px;
+
+  border: 1px solid #111;
+
+  background: #111;
+
+  color: #fff;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.save-result:hover {
+  background: #fff;
+
+  color: #111;
+}
+
+.save-result span {
+  font-size: 15px;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .admin-content {
+    grid-template-columns: 1fr;
+  }
+
+  .result-panel {
+    position: relative;
+
+    top: auto;
+  }
+
+}
+
+
+@media (max-width: 700px) {
+
+  .resultados-admin {
+    padding: 25px 15px;
+  }
+
+  .admin-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 20px;
+  }
+
+  .header-info {
+    align-items: flex-start;
+  }
+
+  .admin-header h1 {
+    font-size: 30px;
+  }
+
+  .match-body {
+    grid-template-columns: 1fr 60px 1fr;
+
+    padding: 15px 10px;
+  }
+
+  .team {
+    gap: 7px;
+  }
+
+  .team strong {
+    font-size: 11px;
+  }
+
+  .team span:not(.team-number) {
+    font-size: 8px;
+  }
+
+  .team-number {
+    width: 27px;
+    height: 27px;
+
+    font-size: 9px;
+  }
+
+  .score strong {
+    font-size: 21px;
+  }
+
+  .match-footer {
+    padding: 10px;
+  }
+
+  .match-footer button {
+    font-size: 8px;
+  }
+
+  .section-heading h2 {
+    font-size: 20px;
+  }
+
+}
+
+.team-logo {
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+  }
+}

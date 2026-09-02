@@ -1,0 +1,534 @@
+
+.matches {
+  position: relative;
+
+  padding: 140px 5%;
+
+  background: #080808;
+
+  color: #ffffff;
+
+  overflow: hidden;
+}
+
+
+.matches-container {
+  width: 100%;
+
+  max-width: 1200px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.section-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 80px;
+}
+
+
+.section-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+}
+
+
+.section-number {
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  opacity: 0.35;
+}
+
+
+.section-label {
+  position: relative;
+
+  padding-left: 35px;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 5px;
+
+  opacity: 0.6;
+}
+
+
+.section-label::before {
+  content: '';
+
+  position: absolute;
+
+  left: 0;
+
+  top: 50%;
+
+  width: 22px;
+
+  height: 1px;
+
+  background: #ffffff;
+
+  opacity: 0.5;
+}
+
+
+.section-status {
+  font-size: 8px;
+
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  opacity: 0.3;
+}
+
+
+/* =========================================
+   RODADA
+========================================= */
+
+.round-header {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  margin-bottom: 35px;
+
+  padding-bottom: 25px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+.round-label {
+  display: block;
+
+  margin-bottom: 10px;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 4px;
+
+  opacity: 0.35;
+}
+
+
+.round-header h2 {
+  margin: 0;
+
+  font-size: clamp(35px, 5vw, 65px);
+
+  font-weight: 900;
+
+  line-height: 0.9;
+
+  letter-spacing: -3px;
+}
+
+
+.round-header h2 strong {
+  opacity: 0.35;
+}
+
+
+.round-date {
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 3px;
+
+  opacity: 0.4;
+}
+
+
+/* =========================================
+   LISTA DE PARTIDAS
+========================================= */
+
+.matches-list {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+/* =========================================
+   PARTIDA
+========================================= */
+
+.match {
+  min-height: 150px;
+
+  display: grid;
+
+  grid-template-columns: 120px 1fr 50px;
+
+  align-items: center;
+
+  gap: 30px;
+
+  padding: 20px 0;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  transition:
+    padding 0.25s ease,
+    background 0.25s ease;
+}
+
+
+.match:last-child {
+  border-bottom: none;
+}
+
+
+.match:hover {
+  padding-left: 20px;
+
+  padding-right: 20px;
+
+  background: rgba(255, 255, 255, 0.025);
+}
+
+
+/* =========================================
+   INFORMAÇÕES DA PARTIDA
+========================================= */
+
+.match-info {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+
+.match-number {
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  opacity: 0.3;
+}
+
+
+.match-time {
+  font-size: 13px;
+
+  font-weight: 900;
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================================
+   TIMES / JOGADORES
+========================================= */
+
+.match-teams {
+  display: grid;
+
+  grid-template-columns: 1fr 80px 1fr;
+
+  align-items: center;
+
+  gap: 20px;
+}
+
+
+.team {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+
+.team-home {
+  text-align: right;
+}
+
+
+.team-away {
+  text-align: left;
+}
+
+
+.team-name {
+  font-size: clamp(20px, 3vw, 34px);
+
+  font-weight: 900;
+
+  letter-spacing: -1px;
+}
+
+
+.team-label {
+  font-size: 7px;
+
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  opacity: 0.25;
+}
+
+
+/* =========================================
+   VS
+========================================= */
+
+.versus {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+.versus span {
+  font-size: 10px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  opacity: 0.25;
+}
+
+
+/* =========================================
+   SETA
+========================================= */
+
+.match-arrow {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  font-size: 22px;
+
+  opacity: 0.25;
+
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+
+.match:hover .match-arrow {
+  transform: translateX(7px);
+
+  opacity: 1;
+}
+
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.matches-footer {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding-top: 30px;
+}
+
+
+.matches-footer > span {
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 3px;
+
+  opacity: 0.3;
+}
+
+
+.matches-footer button {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #ffffff;
+
+  font-size: 9px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  cursor: pointer;
+
+  transition: opacity 0.25s ease;
+}
+
+
+.matches-footer button span {
+  font-size: 18px;
+
+  transition: transform 0.25s ease;
+}
+
+
+.matches-footer button:hover {
+  opacity: 0.6;
+}
+
+
+.matches-footer button:hover span {
+  transform: translateX(5px);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .matches {
+    padding: 100px 25px;
+  }
+
+
+  .section-header {
+    margin-bottom: 55px;
+  }
+
+
+  .section-status {
+    display: none;
+  }
+
+
+  .round-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 20px;
+  }
+
+
+  .round-header h2 {
+    font-size: 48px;
+  }
+
+
+  .round-date {
+    font-size: 8px;
+  }
+
+
+  .match {
+    min-height: 140px;
+
+    grid-template-columns: 55px 1fr 20px;
+
+    gap: 10px;
+
+    padding: 20px 0;
+  }
+
+
+  .match:hover {
+    padding-left: 5px;
+
+    padding-right: 5px;
+  }
+
+
+  .match-teams {
+    grid-template-columns: 1fr 35px 1fr;
+
+    gap: 8px;
+  }
+
+
+  .team-name {
+    font-size: 17px;
+
+    letter-spacing: -0.5px;
+  }
+
+
+  .team-label {
+    font-size: 6px;
+
+    letter-spacing: 2px;
+  }
+
+
+  .match-time {
+    font-size: 11px;
+  }
+
+
+  .versus span {
+    font-size: 8px;
+  }
+
+
+  .match-arrow {
+    font-size: 16px;
+  }
+
+
+  .matches-footer {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 25px;
+  }
+  
+}
+
+
+.team-logo {
+width: 32px;
+height: 32px;
+object-fit: contain;
+flex-shrink: 0;
+}
