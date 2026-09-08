@@ -1426,7 +1426,7 @@
 
   padding: 0 20px;
 
-  background: #ffffff;
+  background: #000;
 
   border: 1px solid #e1e1dd;
 
@@ -2199,4 +2199,30 @@
   height: 38px;
   object-fit: contain;
   flex-shrink: 0;
+}
+
+.bracket-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bracket-player img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.bracket-player .position {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bracket-player > span:last-child {
+  white-space: nowrap;
+}
+
+.bracket-vs {
+  margin: 0 10px;
 }

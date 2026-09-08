@@ -698,150 +698,274 @@
          MATA-MATA ATUAL
     ========================================== -->
 
-    <section class="current-bracket">
+   <section class="current-bracket">
 
-      <div class="section-heading">
+  <div class="section-heading">
 
-        <div>
+    <div>
 
-          <span class="section-label">
-            PROJEÇÃO EM TEMPO REAL
+      <span class="section-label">
+        PROJEÇÃO EM TEMPO REAL
+      </span>
+
+      <h2>
+        MATA-MATA ATUAL
+      </h2>
+
+    </div>
+
+    <span class="bracket-status">
+      BASEADO NA CLASSIFICAÇÃO ATUAL
+    </span>
+
+  </div>
+
+
+  <div class="bracket-grid">
+
+
+    <!-- ===================================================== -->
+    <!-- QF 01 -->
+    <!-- ===================================================== -->
+
+    <div class="bracket-match match-1">
+
+      <span class="match-number">
+        QF 01
+      </span>
+
+      <div>
+
+        <strong class="bracket-player">
+
+          <span class="position">
+            1º
           </span>
 
-          <h2>
-            MATA-MATA ATUAL
-          </h2>
+          <img
+            *ngIf="jogadorPrimeiro?.jogador?.team?.logo_url"
+            [src]="jogadorPrimeiro?.jogador?.team?.logo_url"
+            [alt]="jogadorPrimeiro?.jogador?.team?.name || ''"
+          >
 
-        </div>
+          <span>
+            {{ jogadorPrimeiro?.jogador?.nome || '—' }}
+          </span>
 
-        <span class="bracket-status">
-          BASEADO NA CLASSIFICAÇÃO ATUAL
+        </strong>
+
+
+        <span class="bracket-vs">
+          ×
         </span>
 
-      </div>
 
+        <strong class="bracket-player">
 
-      <div class="bracket-grid">
-
-
-        <!-- QF 01 -->
-
-        <div class="bracket-match match-1">
-
-          <span class="match-number">
-            QF 01
+          <span class="position">
+            8º
           </span>
 
-          <div>
+          <img
+            *ngIf="jogadorOitavo?.jogador?.team?.logo_url"
+            [src]="jogadorOitavo?.jogador?.team?.logo_url"
+            [alt]="jogadorOitavo?.jogador?.team?.name || ''"
+          >
 
-            <strong>
-              1º
-              {{ jogadorPrimeiro?.jogador?.nome || '—' }}
-            </strong>
-
-            <span>
-              ×
-            </span>
-
-            <strong>
-              8º
-              {{ jogadorOitavo?.jogador?.nome || '—' }}
-            </strong>
-
-          </div>
-
-        </div>
-
-
-        <!-- QF 02 -->
-
-        <div class="bracket-match match-4">
-
-          <span class="match-number">
-            QF 02
+          <span>
+            {{ jogadorOitavo?.jogador?.nome || '—' }}
           </span>
 
-          <div>
-
-            <strong>
-              4º
-              {{ jogadorQuarto?.jogador?.nome || '—' }}
-            </strong>
-
-            <span>
-              ×
-            </span>
-
-            <strong>
-              5º
-              {{ jogadorQuinto?.jogador?.nome || '—' }}
-            </strong>
-
-          </div>
-
-        </div>
-
-
-        <!-- QF 03 -->
-
-        <div class="bracket-match match-2">
-
-          <span class="match-number">
-            QF 03
-          </span>
-
-          <div>
-
-            <strong>
-              2º
-              {{ jogadorSegundo?.jogador?.nome || '—' }}
-            </strong>
-
-            <span>
-              ×
-            </span>
-
-            <strong>
-              7º
-              {{ jogadorSetimo?.jogador?.nome || '—' }}
-            </strong>
-
-          </div>
-
-        </div>
-
-
-        <!-- QF 04 -->
-
-        <div class="bracket-match match-3">
-
-          <span class="match-number">
-            QF 04
-          </span>
-
-          <div>
-
-            <strong>
-              3º
-              {{ jogadorTerceiro?.jogador?.nome || '—' }}
-            </strong>
-
-            <span>
-              ×
-            </span>
-
-            <strong>
-              6º
-              {{ jogadorSexto?.jogador?.nome || '—' }}
-            </strong>
-
-          </div>
-
-        </div>
+        </strong>
 
       </div>
 
-    </section>
+    </div>
+
+
+
+    <!-- ===================================================== -->
+    <!-- QF 02 -->
+    <!-- ===================================================== -->
+
+    <div class="bracket-match match-4">
+
+      <span class="match-number">
+        QF 02
+      </span>
+
+      <div>
+
+        <strong class="bracket-player">
+
+          <span class="position">
+            4º
+          </span>
+
+          <img
+            *ngIf="jogadorQuarto?.jogador?.team?.logo_url"
+            [src]="jogadorQuarto?.jogador?.team?.logo_url"
+            [alt]="jogadorQuarto?.jogador?.team?.name || ''"
+          >
+
+          <span>
+            {{ jogadorQuarto?.jogador?.nome || '—' }}
+          </span>
+
+        </strong>
+
+
+        <span class="bracket-vs">
+          ×
+        </span>
+
+
+        <strong class="bracket-player">
+
+          <span class="position">
+            5º
+          </span>
+
+          <img
+            *ngIf="jogadorQuinto?.jogador?.team?.logo_url"
+            [src]="jogadorQuinto?.jogador?.team?.logo_url"
+            [alt]="jogadorQuinto?.jogador?.team?.name || ''"
+          >
+
+          <span>
+            {{ jogadorQuinto?.jogador?.nome || '—' }}
+          </span>
+
+        </strong>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- ===================================================== -->
+    <!-- QF 03 -->
+    <!-- ===================================================== -->
+
+    <div class="bracket-match match-2">
+
+      <span class="match-number">
+        QF 03
+      </span>
+
+      <div>
+
+        <strong class="bracket-player">
+
+          <span class="position">
+            2º
+          </span>
+
+          <img
+            *ngIf="jogadorSegundo?.jogador?.team?.logo_url"
+            [src]="jogadorSegundo?.jogador?.team?.logo_url"
+            [alt]="jogadorSegundo?.jogador?.team?.name || ''"
+          >
+
+          <span>
+            {{ jogadorSegundo?.jogador?.nome || '—' }}
+          </span>
+
+        </strong>
+
+
+        <span class="bracket-vs">
+          ×
+        </span>
+
+
+        <strong class="bracket-player">
+
+          <span class="position">
+            7º
+          </span>
+
+          <img
+            *ngIf="jogadorSetimo?.jogador?.team?.logo_url"
+            [src]="jogadorSetimo?.jogador?.team?.logo_url"
+            [alt]="jogadorSetimo?.jogador?.team?.name || ''"
+          >
+
+          <span>
+            {{ jogadorSetimo?.jogador?.nome || '—' }}
+          </span>
+
+        </strong>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- ===================================================== -->
+    <!-- QF 04 -->
+    <!-- ===================================================== -->
+
+    <div class="bracket-match match-3">
+
+      <span class="match-number">
+        QF 04
+      </span>
+
+      <div>
+
+        <strong class="bracket-player">
+
+          <span class="position">
+            3º
+          </span>
+
+          <img
+            *ngIf="jogadorTerceiro?.jogador?.team?.logo_url"
+            [src]="jogadorTerceiro?.jogador?.team?.logo_url"
+            [alt]="jogadorTerceiro?.jogador?.team?.name || ''"
+          >
+
+          <span>
+            {{ jogadorTerceiro?.jogador?.nome || '—' }}
+          </span>
+
+        </strong>
+
+
+        <span class="bracket-vs">
+          ×
+        </span>
+
+
+        <strong class="bracket-player">
+
+          <span class="position">
+            6º
+          </span>
+
+          <img
+            *ngIf="jogadorSexto?.jogador?.team?.logo_url"
+            [src]="jogadorSexto?.jogador?.team?.logo_url"
+            [alt]="jogadorSexto?.jogador?.team?.name || ''"
+          >
+
+          <span>
+            {{ jogadorSexto?.jogador?.nome || '—' }}
+          </span>
+
+        </strong>
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+</section>
 
   </ng-container>
 
