@@ -171,6 +171,7 @@
 
         <div class="team-player">
 
+
           <!-- ESCUDO DO TIME -->
 
           <img
@@ -183,7 +184,6 @@
             "
             alt=""
           >
-
 
           <!-- NOME DO JOGADOR -->
 
@@ -232,19 +232,10 @@
         <div class="team-player">
 
 
-          <!-- NOME DO JOGADOR -->
-
-          <span class="team-name">
-
-            {{ getNomeJogador(
-              partida.jogadorForaId
-            ) }}
-
-          </span>
-
-
+          
+          
           <!-- ESCUDO DO TIME -->
-
+          
           <img
             *ngIf="
               getJogador(partida.jogadorForaId)?.team?.logo_url
@@ -256,7 +247,16 @@
             alt=""
           >
 
-        </div>
+<!-- NOME DO JOGADOR -->
+
+<span class="team-name">
+
+  {{ getNomeJogador(
+    partida.jogadorForaId
+  ) }}
+
+</span>
+</div>
 
       </div>
 

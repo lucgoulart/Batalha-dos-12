@@ -482,25 +482,28 @@
 
 
   .team-player {
-    display: flex;
+  display: flex;
 
-    align-items: center;
+  flex-direction: column;
 
-    gap: 8px;
+  align-items: center;
 
-    min-width: 0;
-  }
+  justify-content: center;
+
+  gap: 7px;
+
+  min-width: 0;
+
+  width: 100%;
+}
 
 
-  .team-home .team-player {
-    justify-content: flex-end;
-  }
+.team-home .team-player,
+.team-away .team-player {
+  justify-content: center;
 
-
-  .team-away .team-player {
-    justify-content: flex-start;
-  }
-
+  text-align: center;
+}
 
   .team-name {
     min-width: 0;
