@@ -1,7 +1,6 @@
 <div class="admin">
 
   <!-- HEADER -->
-
   <header class="admin-header">
 
     <div class="brand">
@@ -11,19 +10,16 @@
       </div>
 
       <div class="brand-info">
-
         <span>
-          Efootball LEAGUE
+          EFOOTBALL LEAGUE
         </span>
 
         <strong>
           PAINEL ADMINISTRATIVO
         </strong>
-
       </div>
 
     </div>
-
 
     <div class="header-right">
 
@@ -31,10 +27,7 @@
         SEASON 01 • 2026
       </span>
 
-      <a
-        routerLink="/"
-        class="back-site"
-      >
+      <a routerLink="/" class="back-site">
         VOLTAR AO SITE
         <span>→</span>
       </a>
@@ -43,14 +36,10 @@
 
   </header>
 
-
   <!-- CONTEÚDO -->
-
   <main class="admin-content">
 
-
     <!-- TÍTULO -->
-
     <section class="welcome">
 
       <div>
@@ -73,11 +62,10 @@
 
     </section>
 
-
     <!-- INDICADORES -->
-
     <section class="overview">
 
+      <!-- JOGADORES -->
       <article class="overview-card">
 
         <span class="card-number">
@@ -90,18 +78,18 @@
             12
           </strong>
 
-         <span
+          <span
             routerLink="/admin/jogadores"
             class="admin-menu-link"
-            >
+          >
             JOGADORES
-            </span>
+          </span>
 
         </div>
 
       </article>
 
-
+      <!-- TURNO -->
       <article class="overview-card">
 
         <span class="card-number">
@@ -111,18 +99,18 @@
         <div class="card-info">
 
           <strong>
-            12
+            66
           </strong>
 
           <span>
-            PAGAMENTOS
+            PARTIDAS • TURNO
           </span>
 
         </div>
 
       </article>
 
-
+      <!-- TOTAL DE PARTIDAS -->
       <article class="overview-card">
 
         <span class="card-number">
@@ -132,18 +120,18 @@
         <div class="card-info">
 
           <strong>
-            66
+            132
           </strong>
 
-          <span  routerLink="/admin/partidas">
-            PARTIDAS
+          <span routerLink="/admin/partidas" class="admin-menu-link">
+            PARTIDAS • TOTAL
           </span>
 
         </div>
 
       </article>
 
-
+      <!-- RESULTADOS -->
       <article class="overview-card highlight">
 
         <span class="card-number">
@@ -153,13 +141,14 @@
         <div class="card-info">
 
           <strong>
-            0
+            132
           </strong>
 
-         <span
+          <span
             routerLink="/admin/resultados"
-            class="admin-menu-link">
-            RESULTADOS
+            class="admin-menu-link"
+          >
+            RESULTADOS PENDENTES
           </span>
 
         </div>
@@ -168,9 +157,7 @@
 
     </section>
 
-
     <!-- MÓDULOS -->
-
     <section class="modules">
 
       <div class="section-header">
@@ -193,12 +180,9 @@
 
       </div>
 
-
       <div class="modules-grid">
 
-
         <!-- JOGADORES -->
-
         <a
           routerLink="/admin/jogadores"
           class="module-card"
@@ -227,9 +211,9 @@
             </h2>
 
             <p>
-              Cadastre participantes,
-              confirme pagamentos e
-              defina os times sorteados.
+              Cadastre os 12 participantes,
+              gerencie seus dados e defina
+              os times sorteados.
             </p>
 
           </div>
@@ -248,9 +232,7 @@
 
         </a>
 
-
         <!-- PARTIDAS -->
-
         <a
           routerLink="/admin/partidas"
           class="module-card"
@@ -279,9 +261,9 @@
             </h2>
 
             <p>
-              Defina datas, horários e
-              acompanhe todas as partidas
-              do campeonato.
+              Gerencie as 132 partidas do campeonato,
+              divididas em 66 jogos de turno
+              e 66 de returno.
             </p>
 
           </div>
@@ -300,9 +282,7 @@
 
         </a>
 
-
         <!-- RESULTADOS -->
-
         <a
           routerLink="/admin/resultados"
           class="module-card"
@@ -331,9 +311,9 @@
             </h2>
 
             <p>
-              Registre placares e faça
-              a atualização automática
-              da classificação.
+              Registre os placares das partidas
+              e atualize automaticamente
+              a classificação geral.
             </p>
 
           </div>
@@ -352,9 +332,7 @@
 
         </a>
 
-
         <!-- NOTÍCIAS -->
-
         <a
           routerLink="/admin/noticias"
           class="module-card"
@@ -408,9 +386,7 @@
 
     </section>
 
-
     <!-- STATUS -->
-
     <section class="system-status">
 
       <div class="status-indicator">
@@ -422,7 +398,7 @@
       </div>
 
       <span>
-        F12 • FIFA 26 LEAGUE
+        F12 • EFOOTBALL LEAGUE
       </span>
 
       <span>
@@ -431,17 +407,11 @@
 
     </section>
 
-
   </main>
 
 </div>
 
-
-
-<!-- =========================================
-     BLOQUEIO ADMINISTRATIVO
-========================================== -->
-
+<!-- BLOQUEIO ADMINISTRATIVO -->
 <div
   class="admin-lock"
   *ngIf="!autenticado"
@@ -497,7 +467,7 @@
     </div>
 
     <span class="lock-footer">
-      F12 • FIFA 26 LEAGUE
+      F12 • EFOOTBALL LEAGUE
     </span>
 
   </div>
