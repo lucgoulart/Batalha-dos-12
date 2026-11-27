@@ -681,3 +681,19 @@
   object-fit: contain;
   flex-shrink: 0;
 }
+
+
+.player-logo{
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #fff;
+    border: 1px solid #3b3b3b;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}

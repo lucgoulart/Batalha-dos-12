@@ -1,30 +1,21 @@
 <div class="regulamento-page">
 
-  <!-- =========================================
-       CABEÇALHO
-  ========================================== -->
-
+  <!-- CABEÇALHO -->
   <header class="page-header">
 
     <div class="header-title">
-
-      <span class="header-number">
-        06
-      </span>
+      <span class="header-number">06</span>
 
       <div>
-
         <span class="header-label">
-          F12 • FIFA 26 LEAGUE
+           EFOOTBALL LEAGUE
         </span>
 
         <h1>
           O
           <strong>REGULAMENTO</strong>
         </h1>
-
       </div>
-
     </div>
 
     <span class="season">
@@ -33,22 +24,12 @@
 
   </header>
 
-
-  <!-- =========================================
-       CONTEÚDO
-  ========================================== -->
-
   <main class="content">
 
-
-    <!-- =========================================
-         INTRO
-    ========================================== -->
-
+    <!-- INTRO -->
     <section class="intro">
 
       <div>
-
         <span class="section-label">
           REGRAS OFICIAIS
         </span>
@@ -58,56 +39,21 @@
           <br>
           <strong>REGRAS CLARAS.</strong>
         </h2>
-
       </div>
 
       <p>
         Todas as informações necessárias para participar,
-        disputar e acompanhar a Batalha dos 12.
+        disputar e acompanhar a Batalha dos 12 no eFootball.
       </p>
 
     </section>
 
-
-    <!-- =========================================
-         PREMIAÇÃO
-    ========================================== -->
-
-    <section class="prize">
-
-      <div class="prize-content">
-
-        <span class="prize-label">
-          PREMIAÇÃO OFICIAL
-        </span>
-
-        <span class="prize-value">
-          R$ 600
-        </span>
-
-        <strong>
-          PARA O CAMPEÃO
-        </strong>
-
-      </div>
-
-      <div class="prize-number">
-        01
-      </div>
-
-    </section>
-
-
-    <!-- =========================================
-         REGRAS
-    ========================================== -->
-
+    <!-- REGRAS -->
     <section class="rules-section">
 
       <div class="section-heading">
 
         <div>
-
           <span class="section-label">
             LEIA ANTES DE JOGAR
           </span>
@@ -115,7 +61,6 @@
           <h2>
             REGRAS DA COMPETIÇÃO
           </h2>
-
         </div>
 
         <span class="rules-count">
@@ -123,7 +68,6 @@
         </span>
 
       </div>
-
 
       <div class="rules-grid">
 
@@ -134,18 +78,14 @@
         >
 
           <div class="rule-top">
-
             <span class="rule-number">
               {{ regra.numero }}
             </span>
 
             <span class="rule-line"></span>
-
           </div>
 
-
           <div class="rule-content">
-
             <h3>
               {{ regra.titulo }}
             </h3>
@@ -153,7 +93,6 @@
             <p>
               {{ regra.texto }}
             </p>
-
           </div>
 
         </article>
@@ -162,125 +101,99 @@
 
     </section>
 
+    <!-- TIMES BRASILEIROS -->
+    <section class="teams-section">
 
-    <!-- =========================================
-         TIMES
-    ========================================== -->
+      <div class="section-heading">
 
-   <!-- =========================================
-     TIMES
-========================================= -->
+        <div>
+          <span class="section-label">
+            EQUIPES OFICIAIS
+          </span>
 
-<section class="teams-section">
-
-  <div class="section-heading">
-
-    <div>
-
-      <span class="section-label">
-        SORTEIO OFICIAL
-      </span>
-
-      <h2>
-        OS 12 TIMES
-      </h2>
-
-    </div>
-
-    <span class="rules-count">
-      12 EQUIPES
-    </span>
-
-  </div>
-
-
-  <!-- CARREGANDO -->
-
-  <div
-    class="teams-loading"
-    *ngIf="carregandoTimes"
-  >
-
-    CARREGANDO TIMES...
-
-  </div>
-
-
-  <!-- ERRO -->
-
-  <div
-    class="teams-error"
-    *ngIf="!carregandoTimes && erroTimes"
-  >
-
-    {{ erroTimes }}
-
-  </div>
-
-
-  <!-- TIMES -->
-
-  <div
-    class="teams-grid"
-    *ngIf="!carregandoTimes && !erroTimes"
-  >
-
-    <div
-      class="team-card"
-      *ngFor="let time of times; let i = index"
-    >
-
-      <span class="team-number">
-        {{ (i + 1).toString().padStart(2, '0') }}
-      </span>
-
-
-      <div class="team-logo-container">
-
-        <img
-          *ngIf="time.logo_url"
-          [src]="time.logo_url"
-          [alt]="time.name"
-          class="team-logo"
-        >
-
-        <div
-          *ngIf="!time.logo_url"
-          class="team-logo-placeholder"
-        >
-          —
+          <h2>
+            OS 12 TIMES BRASILEIROS
+          </h2>
         </div>
 
-      </div>
-
-
-      <div class="team-info">
-
-        <strong style="font-size: 1.2rem;">
-          {{ time.name }}
-        </strong>
-
-        <span *ngIf="time.short_name">
-          {{ time.short_name }}
+        <span class="rules-count">
+          12 EQUIPES
         </span>
 
       </div>
 
-    </div>
+      <!-- CARREGANDO -->
+      <div
+        class="teams-loading"
+        *ngIf="carregandoTimes"
+      >
+        CARREGANDO TIMES...
+      </div>
 
-  </div>
+      <!-- ERRO -->
+      <div
+        class="teams-error"
+        *ngIf="!carregandoTimes && erroTimes"
+      >
+        {{ erroTimes }}
+      </div>
 
-</section>
+      <!-- TIMES -->
+      <div
+        class="teams-grid"
+        *ngIf="!carregandoTimes && !erroTimes"
+      >
 
+        <div
+          class="team-card"
+          *ngFor="let time of times; let i = index"
+        >
 
-    <!-- =========================================
-         AVISO FINAL
-    ========================================== -->
+          <span class="team-number">
+            {{ (i + 1).toString().padStart(2, '0') }}
+          </span>
 
+          <div class="team-logo-container">
+
+            <img
+              *ngIf="time.logo_url"
+              [src]="time.logo_url"
+              [alt]="time.name"
+              class="team-logo"
+            >
+
+            <div
+              *ngIf="!time.logo_url"
+              class="team-logo-placeholder"
+            >
+              —
+            </div>
+
+          </div>
+
+          <div class="team-info">
+
+            <strong style="font-size: 1.2rem;">
+              {{ time.name }}
+            </strong>
+
+            <span *ngIf="time.short_name">
+              {{ time.short_name }}
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- AVISO FINAL -->
     <section class="final-notice">
 
       <span class="notice-number">
-        F12
+        EFOOTBALL
       </span>
 
       <div>
@@ -305,15 +218,11 @@
 
     </section>
 
-
-    <!-- =========================================
-         RODAPÉ
-    ========================================== -->
-
+    <!-- RODAPÉ -->
     <section class="page-footer">
 
       <span>
-        F12 • FIFA 26 LEAGUE • SEASON 01
+        F12 • EFOOTBALL LEAGUE • SEASON 01
       </span>
 
       <strong>
@@ -326,11 +235,7 @@
 
 </div>
 
-
-<!-- =========================================
-     SUPORTE
-========================================= -->
-
+<!-- SUPORTE -->
 <section class="support">
 
   <div class="support-icon">
@@ -367,7 +272,7 @@
   </div>
 
   <span class="support-number">
-    F12
+    EFOOTBALL 
   </span>
 
 </section>

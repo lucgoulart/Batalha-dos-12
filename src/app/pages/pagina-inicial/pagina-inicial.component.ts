@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 
 import { CampeonatoService } from '../../services/campeonato.service';
 import { Jogador } from '../../models/jogador';
+import { SupabaseService } from '../../services/supabase.service';
 
 @Component({
   selector: 'app-pagina-inicial',
@@ -9,6 +10,7 @@ import { Jogador } from '../../models/jogador';
   styleUrls: ['./pagina-inicial.component.scss']
 })
 export class PaginaInicialComponent implements OnInit {
+  mataMataLiberado = false;
 
   menuAberto = false;
 
@@ -174,54 +176,52 @@ export class PaginaInicialComponent implements OnInit {
   ];
 
 
-  constructor(
-    private campeonatoService: CampeonatoService
-  ) {}
+ constructor(
+  private campeonatoService: CampeonatoService,
+  private supabaseService: SupabaseService
+) {}
 
+ngOnInit(): void {
 
-  ngOnInit(): void {
+  this.verificarLiberacaoMataMata();
 
-    const partidas =
-      this.campeonatoService.gerarPartidasPontosCorridos(
-        this.jogadoresTeste
+  const partidas =
+    this.campeonatoService.gerarPartidasPontosCorridos(
+      this.jogadoresTeste
+    );
+
+  console.log('TOTAL DE PARTIDAS:', partidas.length);
+  console.log('PARTIDAS:', partidas);
+
+  const rodadas = new Map<number, number>();
+
+  partidas.forEach(partida => {
+    const quantidade = rodadas.get(partida.rodada) || 0;
+
+    rodadas.set(
+      partida.rodada,
+      quantidade + 1
+    );
+  });
+
+  console.log('PARTIDAS POR RODADA:', rodadas);
+}
+
+  async verificarLiberacaoMataMata(): Promise<void> {
+  try {
+    const partidas = await this.supabaseService.listarPartidas();
+
+    this.mataMataLiberado =
+      partidas.length === 132 &&
+      partidas.every(
+        partida => partida.status === 'FINALIZADA'
       );
 
-
-    console.log(
-      'TOTAL DE PARTIDAS:',
-      partidas.length
-    );
-
-
-    console.log(
-      'PARTIDAS:',
-      partidas
-    );
-
-
-    const rodadas = new Map<number, number>();
-
-
-    partidas.forEach(partida => {
-
-      const quantidade =
-        rodadas.get(partida.rodada) || 0;
-
-
-      rodadas.set(
-        partida.rodada,
-        quantidade + 1
-      );
-
-    });
-
-
-    console.log(
-      'PARTIDAS POR RODADA:',
-      rodadas
-    );
-
+  } catch (error) {
+    console.error('Erro ao verificar conclusão do campeonato:', error);
+    this.mataMataLiberado = false;
   }
+}
 
 
   abrirMenu(): void {
@@ -236,5 +236,14 @@ export class PaginaInicialComponent implements OnInit {
     this.menuAberto = false;
 
   }
+
+  clicarMataMata(event: MouseEvent): void {
+  if (!this.mataMataLiberado) {
+    event.preventDefault();
+    return;
+  }
+
+  this.fecharMenu();
+}
 
 }

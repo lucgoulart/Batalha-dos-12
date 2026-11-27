@@ -90,18 +90,17 @@
             (click)="alternarRodada(rodada)"
           >
 
-            <div class="round-title">
+   <div class="round-title">
 
-              <span>
-                RODADA
-              </span>
+  <span>
+    {{ getNomeEtapaRodada(rodada) }}
+  </span>
 
-              <strong>
-                {{ rodada | number:'2.0' }}
-              </strong>
+  <strong>
+    RODADA {{ rodada | number:'2.0' }}
+  </strong>
 
-            </div>
-
+</div>
 
             <div class="round-summary">
 

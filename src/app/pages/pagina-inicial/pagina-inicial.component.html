@@ -1,4 +1,4 @@
-<div class="home">
+<!-- <div class="home">
 
   <header class="header">
     <div class="logo">
@@ -130,5 +130,196 @@
 <app-ultimos-resultados></app-ultimos-resultados>
 <app-classificacao></app-classificacao>
 <app-f12-news></app-f12-news>
+
+</div> -->
+
+
+
+
+<div class="home">
+
+  <!-- CABEÇALHO -->
+  <header class="header">
+
+    <a class="logo" routerLink="/">
+      <span class="logo-f12">EFOOTBALL<span class="logo-dot">.</span></span>
+      <span class="logo-subtitle">BATALHA DOS 12</span>
+    </a>
+
+    <div class="header-league">
+      <span class="league-indicator"></span>
+      EFOOTBALL 
+    </div>
+
+    <button
+      class="menu-button"
+      type="button"
+      aria-label="Abrir menu"
+      (click)="abrirMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </header>
+
+  <!-- MENU -->
+  <nav class="menu" [class.menu-aberto]="menuAberto">
+
+    <div class="menu-header">
+
+      <div class="logo">
+        <span class="logo-f12">F12<span class="logo-dot">.</span></span>
+        <span class="logo-subtitle">BATALHA DOS 12</span>
+      </div>
+
+      <button
+        class="menu-close"
+        type="button"
+        aria-label="Fechar menu"
+        (click)="fecharMenu()"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+
+    <div class="menu-content">
+
+      <a routerLink="/" (click)="fecharMenu()">
+        <span class="menu-number">01</span>
+        <span>INÍCIO</span>
+      </a>
+
+      <a routerLink="/classificacao-geral" (click)="fecharMenu()">
+        <span class="menu-number">02</span>
+        <span>CLASSIFICAÇÃO</span>
+      </a>
+
+      <a routerLink="/partidas" (click)="fecharMenu()">
+        <span class="menu-number">03</span>
+        <span>PARTIDAS</span>
+      </a>
+
+      <a
+        *ngIf="mataMataLiberado"
+        routerLink="/mata-mata"
+        (click)="fecharMenu()"
+      >
+        <span class="menu-number">03</span>
+        <span>MATA MATA</span>
+      </a>
+
+      <a
+        *ngIf="!mataMataLiberado"
+        class="menu-desabilitado"
+        aria-disabled="true"
+      >
+        <span class="menu-number">03</span>
+        <span>MATA MATA</span>
+      </a>
+
+      <a routerLink="/jogadores" (click)="fecharMenu()">
+        <span class="menu-number">04</span>
+        <span>JOGADORES</span>
+      </a>
+
+      <!-- <a routerLink="/f12-news-geral" (click)="fecharMenu()">
+        <span class="menu-number">05</span>
+        <span>F12 NEWS</span>
+      </a> -->
+
+      <a routerLink="/regulamento" (click)="fecharMenu()">
+        <span class="menu-number">06</span>
+        <span>REGULAMENTO</span>
+      </a>
+
+      <a class="admin-link" routerLink="/admin" (click)="fecharMenu()">
+        ACESSO ADMINISTRATIVO
+      </a>
+
+    </div>
+
+    <div class="menu-footer">
+      <span>F12 • EFOOTBALL</span>
+      <span>TEMPORADA 2026</span>
+    </div>
+
+  </nav>
+
+  <!-- BANNER PRINCIPAL -->
+  <main class="hero">
+
+    <div class="hero-background"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-background-number">12</div>
+
+    <div class="hero-content">
+
+      <div class="hero-tag">
+        <span class="tag-line"></span>
+        <span>CAMPEONATO BRASILEIRO • TEMPORADA 2026</span>
+      </div>
+
+      <div class="hero-kicker">
+        A DISPUTA PELO TOPO COMEÇA AQUI
+      </div>
+
+      <h1>
+        BATALHA
+        <strong>DOS <span>12</span></strong>
+      </h1>
+
+      <div class="hero-divider">
+        <span></span>
+      </div>
+
+      <p class="description">
+        12 PARTICIPANTES
+        <span>•</span>
+        22 RODADAS
+        <span>•</span>
+        1 CAMPEÃO
+      </p>
+
+      <button
+        class="cta-button"
+        type="button"
+        routerLink="/classificacao-geral"
+      >
+        <span>ACOMPANHAR CAMPEONATO</span>
+        <span class="arrow">→</span>
+      </button>
+
+    </div>
+
+    <div class="hero-season">
+      <div>
+        <span class="season-label">MODALIDADE</span>
+        <strong>EFOOTBALL</strong>
+      </div>
+
+      <div>
+        <span class="season-label">TEMPORADA</span>
+        <strong>2026</strong>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <span>F12 • BATALHA DOS 12</span>
+      <span>O CAMINHO ATÉ O TÍTULO</span>
+    </div>
+
+  </main>
+
+  <!-- SEÇÕES EXISTENTES -->
+  <app-o-campeonato></app-o-campeonato>
+  <app-proximas-partidas></app-proximas-partidas>
+  <app-ultimos-resultados></app-ultimos-resultados>
+  <app-classificacao></app-classificacao>
+  <!-- <app-f12-news></app-f12-news> -->
 
 </div>

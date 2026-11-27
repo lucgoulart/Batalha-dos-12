@@ -1,3 +1,4 @@
+
 import { Component, OnInit } from '@angular/core';
 
 import { Jogador } from '../../../models/jogador';
@@ -28,193 +29,260 @@ export class PartidasAdminComponent implements OnInit {
 
   horarioPartida: string = '';
 
-
   constructor(
-  private campeonatoService: CampeonatoService,
-  private supabaseService: SupabaseService
-) {}
+    private campeonatoService: CampeonatoService,
+    private supabaseService: SupabaseService
+  ) {}
 
   async ngOnInit(): Promise<void> {
-
     await this.carregarDados();
-
   }
 
+  /**
+   * Carrega jogadores e partidas do Supabase.
+   * Completa automaticamente os confrontos que estiverem faltando.
+   */
+  private async carregarDados(): Promise<void> {
 
- private async carregarDados(): Promise<void> {
+    try {
 
-  try {
+      // 1. Busca os jogadores reais
+      const jogadoresBanco =
+        await this.supabaseService.listarJogadores();
 
-    // 1. Busca os jogadores reais
-    const jogadoresBanco =
-      await this.supabaseService.listarJogadores();
+      this.jogadores = jogadoresBanco.map((jogador: any) => ({
 
-    this.jogadores =
-  jogadoresBanco.map((jogador: any) => ({
+        id: jogador.id,
+        numero: jogador.numero,
+        nome: jogador.nome,
+        whatsapp: jogador.whatsapp || '',
+        userFifa: jogador.user_fifa || '',
+        time: jogador.time || '',
+        teamId: jogador.team_id || null,
+        team: jogador.teams || null,
+        pagamentoConfirmado: jogador.pagamento ?? false,
+        ativo: jogador.ativo ?? true
 
-    id: jogador.id,
-
-    numero: jogador.numero,
-
-    nome: jogador.nome,
-
-    whatsapp:
-      jogador.whatsapp || '',
-
-    userFifa:
-      jogador.user_fifa || '',
-
-    time:
-      jogador.time || '',
-
-    teamId:
-      jogador.team_id || null,
-
-    team:
-      jogador.teams || null,
-
-    pagamentoConfirmado:
-      jogador.pagamento ?? false,
-
-    ativo:
-      jogador.ativo ?? true
-
-  }));
+      }));
 
 
-    // 2. Busca as partidas existentes
-    const partidasBanco =
-      await this.supabaseService.listarPartidas();
+      // 2. Busca todas as partidas existentes
+      const partidasBanco =
+        await this.supabaseService.listarPartidas();
 
 
-    // 3. Se já existem partidas, usa elas
-    if (partidasBanco.length > 0) {
-
-      this.partidas =
-        partidasBanco.map((partida: any) => ({
-
-          id: partida.id,
-
-          rodada: partida.rodada,
-
-          jogadorCasaId:
-            partida.jogador_casa_id,
-
-          jogadorForaId:
-            partida.jogador_fora_id,
-
-          fase:
-            partida.fase,
-
-          data:
-            partida.data || undefined,
-
-          horario:
-            partida.horario || undefined,
-
-          golsCasa:
-            partida.gols_casa ?? undefined,
-
-          golsFora:
-            partida.gols_fora ?? undefined,
-
-          status:
-            partida.status,
-
-          tipoResultado:
-            partida.tipo_resultado || undefined,
-
-          vencedorId:
-            partida.vencedor_id || undefined,
-
-          comprovanteUrl:
-            partida.comprovante_url || undefined
-
-        }));
-
-    } else {
-
-      // 4. Primeira execução:
-      // gera as 66 partidas
-      const partidasGeradas =
+      // 3. Gera o calendário completo esperado
+      const partidasGeradas: Partida[] =
         this.campeonatoService.gerarPartidasPontosCorridos(
           this.jogadores
         );
 
 
-      // 5. Salva no Supabase
-      const partidasCriadas =
-        await this.supabaseService.criarPartidas(
-          partidasGeradas
+      // Para 12 jogadores, esperamos 132 partidas
+      if (partidasGeradas.length !== 132) {
+
+        throw new Error(
+          `O calendário gerado possui ${partidasGeradas.length} partidas. ` +
+          'O esperado para 12 jogadores é 132.'
+        );
+
+      }
+
+
+      // 4. Separa as partidas de pontos corridos já cadastradas
+      const partidasPontosCorridosBanco =
+        partidasBanco.filter(
+          (partida: any) =>
+            partida.fase === 'PONTOS_CORRIDOS'
         );
 
 
-      // 6. Converte o retorno do banco
-      this.partidas =
-        partidasCriadas.map((partida: any) => ({
+      // 5. Cria uma identificação única para cada confronto
+      const criarChavePartida = (
+        partida: {
+          rodada: number;
+          jogadorCasaId: string;
+          jogadorForaId: string;
+        }
+      ): string => {
 
-          id: partida.id,
+        return [
+          partida.rodada,
+          partida.jogadorCasaId,
+          partida.jogadorForaId
+        ].join('|');
+
+      };
+
+
+      // 6. Identifica os confrontos já existentes
+      const chavesExistentes = new Set<string>();
+
+      partidasPontosCorridosBanco.forEach((partida: any) => {
+
+        const chave = criarChavePartida({
 
           rodada: partida.rodada,
+          jogadorCasaId: partida.jogador_casa_id,
+          jogadorForaId: partida.jogador_fora_id
 
-          jogadorCasaId:
-            partida.jogador_casa_id,
+        });
 
-          jogadorForaId:
-            partida.jogador_fora_id,
+        if (chavesExistentes.has(chave)) {
 
-          fase:
-            partida.fase,
+          throw new Error(
+            `Foi encontrada uma partida duplicada na rodada ${partida.rodada}.`
+          );
 
-          data:
-            partida.data || undefined,
+        }
 
-          horario:
-            partida.horario || undefined,
+        chavesExistentes.add(chave);
 
-          golsCasa:
-            partida.gols_casa ?? undefined,
+      });
 
-          golsFora:
-            partida.gols_fora ?? undefined,
 
-          status:
-            partida.status,
+      // 7. Confere se todas as partidas existentes fazem parte
+      // do calendário esperado
+      const chavesGeradas = new Set(
+        partidasGeradas.map(partida =>
+          criarChavePartida(partida)
+        )
+      );
 
-          tipoResultado:
-            partida.tipo_resultado || undefined,
+      for (const partida of partidasPontosCorridosBanco) {
 
-          vencedorId:
-            partida.vencedor_id || undefined,
+        const chave = criarChavePartida({
 
-          comprovanteUrl:
-            partida.comprovante_url || undefined
+          rodada: partida.rodada,
+          jogadorCasaId: partida.jogador_casa_id,
+          jogadorForaId: partida.jogador_fora_id
 
-        }));
+        });
+
+        if (!chavesGeradas.has(chave)) {
+
+          throw new Error(
+            `A partida da rodada ${partida.rodada} não corresponde ` +
+            'ao calendário atual. Nenhuma partida nova foi inserida.'
+          );
+
+        }
+
+      }
+
+
+      // 8. Descobre quais partidas ainda não existem no banco
+      const partidasFaltantes = partidasGeradas.filter(partida => {
+
+        const chave = criarChavePartida(partida);
+
+        return !chavesExistentes.has(chave);
+
+      });
+
+
+      // 9. Insere somente as partidas que estão faltando
+      let partidasCriadas: any[] = [];
+
+      if (partidasFaltantes.length > 0) {
+
+        partidasCriadas =
+          await this.supabaseService.criarPartidas(
+            partidasFaltantes
+          );
+
+        console.log(
+          `${partidasCriadas.length} partidas adicionadas ao calendário.`
+        );
+
+      } else {
+
+        console.log(
+          'Calendário completo. Nenhuma partida precisou ser criada.'
+        );
+
+      }
+
+
+      // 10. Converte as partidas existentes do banco
+      const partidasExistentes: Partida[] =
+        partidasBanco.map((partida: any) =>
+          this.converterPartidaBanco(partida)
+        );
+
+
+      // 11. Converte as partidas recém-criadas
+      const novasPartidas: Partida[] =
+        partidasCriadas.map((partida: any) =>
+          this.converterPartidaBanco(partida)
+        );
+
+
+      // 12. Junta as partidas existentes com as novas
+      this.partidas = [
+        ...partidasExistentes,
+        ...novasPartidas
+      ];
+
+
+      // 13. Organiza o calendário
+      this.organizarPartidasPorRodada();
+
+    } catch (error) {
+
+      console.error(
+        'Erro ao carregar dados das partidas:',
+        error
+      );
+
+      alert(
+        'Não foi possível carregar o calendário. ' +
+        'Confira o console para identificar o problema.'
+      );
 
     }
 
+  }
 
-    // 7. Organiza as partidas
-    this.organizarPartidasPorRodada();
 
-  } catch (error) {
+  /**
+   * Converte uma partida do formato do Supabase
+   * para o model utilizado pelo Angular.
+   */
+  private converterPartidaBanco(partida: any): Partida {
 
-    console.error(
-      'Erro ao carregar dados das partidas:',
-      error
-    );
+    return {
 
-    alert(
-      'Não foi possível carregar o calendário.'
-    );
+      id: partida.id,
+
+      rodada: partida.rodada,
+
+      jogadorCasaId: partida.jogador_casa_id,
+
+      jogadorForaId: partida.jogador_fora_id,
+
+      fase: partida.fase,
+
+      data: partida.data || undefined,
+
+      horario: partida.horario || undefined,
+
+      golsCasa: partida.gols_casa ?? undefined,
+
+      golsFora: partida.gols_fora ?? undefined,
+
+      status: partida.status,
+
+      tipoResultado: partida.tipo_resultado || undefined,
+
+      vencedorId: partida.vencedor_id || undefined,
+
+      comprovanteUrl: partida.comprovante_url || undefined
+
+    };
 
   }
 
-}
-
-
-  
 
   /**
    * Organiza as partidas por rodada.
@@ -237,7 +305,51 @@ export class PartidasAdminComponent implements OnInit {
 
 
     this.rodadas = Object.keys(this.partidasPorRodada)
-      .map(numero => Number(numero));
+      .map(numero => Number(numero))
+      .sort((a, b) => a - b);
+
+
+    // Mantém a primeira rodada aberta
+    if (
+      this.rodadaAberta === 0 ||
+      !this.rodadas.includes(this.rodadaAberta)
+    ) {
+
+      this.rodadaAberta = this.rodadas[0] || 1;
+
+    }
+
+  }
+
+
+  /**
+   * Identifica se a rodada pertence ao returno.
+   */
+  isReturno(rodada: number): boolean {
+
+    return rodada >= 12 && rodada <= 22;
+
+  }
+
+
+  /**
+   * Retorna o nome da etapa da competição.
+   */
+  getNomeEtapaRodada(rodada: number): string {
+
+    if (rodada >= 1 && rodada <= 11) {
+
+      return 'TURNO';
+
+    }
+
+    if (rodada >= 12 && rodada <= 22) {
+
+      return 'RETURNO';
+
+    }
+
+    return 'MATA-MATA';
 
   }
 
@@ -323,7 +435,6 @@ export class PartidasAdminComponent implements OnInit {
 
     try {
 
-      // Salva o agendamento no Supabase
       const partidaAtualizada =
         await this.supabaseService.atualizarAgendamentoPartida(
           this.partidaSelecionada.id,
@@ -332,7 +443,6 @@ export class PartidasAdminComponent implements OnInit {
         );
 
 
-      // Atualiza a partida localmente
       this.partidaSelecionada.data =
         partidaAtualizada.data || undefined;
 
@@ -356,14 +466,12 @@ export class PartidasAdminComponent implements OnInit {
 
       this.fecharPainel();
 
-
     } catch (error) {
 
       console.error(
         'Erro ao salvar agendamento:',
         error
       );
-
 
       alert(
         'Não foi possível salvar o agendamento.'
@@ -372,6 +480,7 @@ export class PartidasAdminComponent implements OnInit {
     }
 
   }
+
 
   /**
    * Retorna o jogador através do ID.
@@ -436,67 +545,82 @@ export class PartidasAdminComponent implements OnInit {
 
   }
 
+
+  /**
+   * Reseta a competição.
+   */
   async resetarCompeticao(): Promise<void> {
 
-  const confirmar = confirm(
-    'ATENÇÃO!\n\n' +
-    'Isso irá apagar TODOS os jogadores e TODAS as partidas da competição atual.\n\n' +
-    'Essa ação não pode ser desfeita.\n\n' +
-    'Deseja realmente zerar a competição?'
-  );
+    const confirmar = confirm(
+      'ATENÇÃO!\n\n' +
+      'Isso irá apagar TODOS os jogadores e TODAS as partidas da competição atual.\n\n' +
+      'Essa ação não pode ser desfeita.\n\n' +
+      'Deseja realmente zerar a competição?'
+    );
 
-  if (!confirmar) {
-    return;
+    if (!confirmar) {
+
+      return;
+
+    }
+
+
+    const confirmarNovamente = confirm(
+      'CONFIRMAÇÃO FINAL\n\n' +
+      'Todos os jogadores e partidas serão apagados.\n\n' +
+      'Clique em OK somente se você realmente deseja começar uma nova competição.'
+    );
+
+    if (!confirmarNovamente) {
+
+      return;
+
+    }
+
+
+    try {
+
+      const resultado =
+        await this.supabaseService.resetarCompeticao();
+
+      console.log(
+        'Competição resetada:',
+        resultado
+      );
+
+      alert(
+        `Competição zerada com sucesso!\n\n` +
+        `Jogadores apagados: ${resultado.jogadores_apagados}\n` +
+        `Partidas apagadas: ${resultado.partidas_apagadas}`
+      );
+
+
+      this.jogadores = [];
+
+      this.partidas = [];
+
+      this.partidasPorRodada = {};
+
+      this.rodadas = [];
+
+      this.rodadaAberta = 1;
+
+      this.partidaSelecionada = null;
+
+    } catch (error) {
+
+      console.error(
+        'Erro ao resetar competição:',
+        error
+      );
+
+      alert(
+        'Não foi possível zerar a competição.\n\n' +
+        'Nenhum dado deve ser considerado apagado até confirmar no banco.'
+      );
+
+    }
+
   }
-
-  const confirmarNovamente = confirm(
-    'CONFIRMAÇÃO FINAL\n\n' +
-    'Todos os jogadores e partidas serão apagados.\n\n' +
-    'Clique em OK somente se você realmente deseja começar uma nova competição.'
-  );
-
-  if (!confirmarNovamente) {
-    return;
-  }
-
-  try {
-
-    const resultado =
-      await this.supabaseService.resetarCompeticao();
-
-    console.log(
-      'Competição resetada:',
-      resultado
-    );
-
-    alert(
-      `Competição zerada com sucesso!\n\n` +
-      `Jogadores apagados: ${resultado.jogadores_apagados}\n` +
-      `Partidas apagadas: ${resultado.partidas_apagadas}`
-    );
-
-    // Limpa os dados da tela
-    this.jogadores = [];
-    this.partidas = [];
-    this.partidasPorRodada = {};
-    this.rodadas = [];
-    this.rodadaAberta = 1;
-    this.partidaSelecionada = null;
-
-  } catch (error) {
-
-    console.error(
-      'Erro ao resetar competição:',
-      error
-    );
-
-    alert(
-      'Não foi possível zerar a competição.\n\n' +
-      'Nenhum dado deve ser considerado apagado até confirmar no banco.'
-    );
-
-  }
-
-}
 
 }

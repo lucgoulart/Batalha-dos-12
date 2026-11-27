@@ -947,3 +947,116 @@
   }
 
 }
+
+.round-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.round-list {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  padding: 8px 2px 14px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #c49a45 #222;
+}
+
+.round-list::-webkit-scrollbar {
+  height: 6px;
+}
+
+.round-list::-webkit-scrollbar-track {
+  background: #222;
+  border-radius: 10px;
+}
+
+.round-list::-webkit-scrollbar-thumb {
+  background: #c49a45;
+  border-radius: 10px;
+}
+
+.round-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.round-arrow {
+  flex: 0 0 38px;
+  height: 38px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .round-selector {
+    gap: 6px;
+  }
+
+  .round-list {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .round-selector {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  .round-list {
+    display: flex;
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: scroll !important;
+    overflow-y: hidden;
+    flex-wrap: nowrap;
+    gap: 8px;
+    white-space: nowrap;
+
+    /* Rolagem pelo toque */
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+
+    /* Permite visualizar a barra */
+    scrollbar-width: thin;
+    scrollbar-color: #c49a45 #222;
+  }
+
+  .round-list::-webkit-scrollbar {
+    display: block;
+    height: 5px;
+  }
+
+  .round-list::-webkit-scrollbar-thumb {
+    background: #c49a45;
+    border-radius: 10px;
+  }
+
+  .round-button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .round-arrow {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 38px;
+  }
+}

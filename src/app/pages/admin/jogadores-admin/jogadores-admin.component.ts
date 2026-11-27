@@ -816,13 +816,11 @@ private async verificarInicioCompeticao(): Promise<void> {
 
 
     // Segurança adicional
-    if (partidasGeradas.length !== 66) {
-
-      throw new Error(
-        `Calendário inválido. Esperado: 66 partidas. Gerado: ${partidasGeradas.length}.`
-      );
-
-    }
+   if (partidasGeradas.length !== 132) {
+  throw new Error(
+    `Calendário inválido. Esperado: 132 partidas. Gerado: ${partidasGeradas.length}.`
+  );
+}
 
 
     // Salva as partidas no Supabase

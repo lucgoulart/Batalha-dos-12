@@ -25,179 +25,190 @@ export class RegulamentoComponent implements OnInit {
 
   regras = [
 
-    {
-      numero: '01',
-      titulo: 'INSCRIÇÃO E PAGAMENTO',
-      texto: `
-        O participante estará oficialmente inscrito na competição somente após
-        a confirmação do pagamento da taxa de inscrição no valor de R$ 50,00.
-        Após a confirmação do pagamento pelo administrador, o participante
-        será incluído no grupo oficial do campeonato.
-      `
-    },
+  {
+    numero: '01',
+    titulo: 'INSCRIÇÃO GRATUITA',
+    texto: `
+      A participação na Batalha dos 12 é totalmente gratuita.
+      Não haverá cobrança de taxa de inscrição ou qualquer
+      pagamento obrigatório para participar da competição.
 
-    {
-      numero: '02',
-      titulo: 'ACESSO À COMPETIÇÃO',
-      texto: `
-        Havendo vagas disponíveis, o administrador realizará a inclusão do
-        participante na plataforma do videogame utilizando o seu usuário
-        informado no momento da inscrição.
-      `
-    },
+      Após a confirmação da inscrição pelo administrador,
+      o participante será incluído no grupo oficial do campeonato.
+    `
+  },
 
-    {
-      numero: '03',
-      titulo: 'PREMIAÇÃO',
-      texto: `
-        O campeão da Batalha dos 12 receberá a premiação total de
-        R$ 600,00.
-      `,
-      destaque: true
-    },
+  {
+    numero: '02',
+    titulo: 'ACESSO À COMPETIÇÃO',
+    texto: `
+      Havendo vagas disponíveis, o administrador realizará a inclusão
+      do participante na plataforma do videogame utilizando o seu
+      usuário informado no momento da inscrição.
+    `
+  },
 
-    {
-      numero: '04',
-      titulo: 'AGENDAMENTO DAS PARTIDAS',
-      texto: `
-        As partidas deverão ser combinadas diretamente entre os jogadores,
-        de acordo com a disponibilidade de ambos.
+  {
+    numero: '03',
+    titulo: 'OBJETIVO DA COMPETIÇÃO',
+    texto: `
+      A Batalha dos 12 tem como objetivo promover uma competição
+      amistosa e equilibrada, reunindo os participantes em busca
+      do título de campeão.
 
-        Será obrigatória a realização de uma partida por semana.
+      Não haverá premiação em dinheiro ou qualquer recompensa financeira.
+      O principal objetivo é a diversão, a competitividade e o espírito
+      esportivo entre os participantes.
+    `,
+    destaque: true
+  },
 
-        Todas as partidas serão geradas pelo sistema e poderão ser
-        consultadas na aba "PARTIDAS".
-      `
-    },
+  {
+    numero: '04',
+    titulo: 'AGENDAMENTO DAS PARTIDAS',
+    texto: `
+      As partidas deverão ser combinadas diretamente entre os jogadores,
+      de acordo com a disponibilidade de ambos.
 
-    {
-      numero: '05',
-      titulo: 'AUSÊNCIA E W.O.',
-      texto: `
-        Caso um dos jogadores não compareça no dia e horário previamente
-        combinado para a partida, o adversário poderá solicitar a vitória
-        por W.O.
+      Será obrigatória a realização de uma partida por semana.
 
-        O jogador deverá manter registros da combinação realizada para que,
-        em caso de necessidade, o administrador possa analisar a situação.
-      `
-    },
+      Todas as partidas serão geradas pelo sistema e poderão ser
+      consultadas na aba "PARTIDAS".
+    `
+  },
 
-    {
-      numero: '06',
-      titulo: 'QUEDA DE CONEXÃO',
-      texto: `
-        Caso um jogador perca a conexão durante a partida e saia do jogo,
-        a partida poderá ser considerada derrota por 3x0 para o jogador
-        que perdeu a conexão.
+  {
+    numero: '05',
+    titulo: 'AUSÊNCIA E W.O.',
+    texto: `
+      Caso um dos jogadores não compareça no dia e horário previamente
+      combinado para a partida, o adversário poderá solicitar a vitória
+      por W.O.
 
-        Entretanto, caso o adversário reconheça o problema e concorde
-        em reiniciar a partida, os jogadores poderão realizar uma nova
-        partida normalmente.
+      O jogador deverá manter registros da combinação realizada para que,
+      em caso de necessidade, o administrador possa analisar a situação.
+    `
+  },
 
-        Essa decisão deverá ser tomada em comum acordo entre os dois
-        jogadores.
-      `
-    },
+  {
+    numero: '06',
+    titulo: 'QUEDA DE CONEXÃO',
+    texto: `
+      Caso um jogador perca a conexão durante a partida e saia do jogo,
+      a partida poderá ser considerada derrota por 3x0 para o jogador
+      que perdeu a conexão.
 
-    {
-      numero: '07',
-      titulo: 'COMPROVAÇÃO DO RESULTADO',
-      texto: `
-        Após o término da partida, o jogador vencedor deverá enviar uma
-        foto ou captura de tela do encerramento da partida no grupo oficial
-        do campeonato.
+      Entretanto, caso o adversário reconheça o problema e concorde
+      em reiniciar a partida, os jogadores poderão realizar uma nova
+      partida normalmente.
 
-        A comprovação será utilizada pelo administrador para atualizar
-        o resultado e os registros da competição.
-      `
-    },
+      Essa decisão deverá ser tomada em comum acordo entre os dois
+      jogadores.
+    `
+  },
 
-    {
-      numero: '08',
-      titulo: 'SORTEIO DOS TIMES',
-      texto: `
-        Os participantes receberão, por sorteio, uma das 12 equipes
-        previamente selecionadas para a competição e deverão utilizar
-        o time sorteado durante toda a competição.
+  {
+    numero: '07',
+    titulo: 'COMPROVAÇÃO DO RESULTADO',
+    texto: `
+      Após o término da partida, o jogador vencedor deverá enviar uma
+      foto ou captura de tela do encerramento da partida no grupo oficial
+      do campeonato.
 
-        O sorteio será realizado de forma imparcial e deverá ser
-        apresentado aos participantes para garantir a transparência
-        do processo.
-      `
-    },
+      A comprovação será utilizada pelo administrador para atualizar
+      o resultado e os registros da competição.
+    `
+  },
 
-    {
-      numero: '09',
-      titulo: 'TIMES DISPONÍVEIS',
-      texto: `
-        As equipes selecionadas para o sorteio são as 12 equipes
-        apresentadas abaixo.
-      `
-    },
+  {
+    numero: '08',
+    titulo: 'SORTEIO DOS TIMES',
+    texto: `
+      Os participantes receberão, por sorteio, uma das 12 equipes
+      brasileiras previamente selecionadas para a competição e deverão
+      utilizar o time sorteado durante toda a competição.
 
-    {
-      numero: '10',
-      titulo: 'POR QUE ESSES TIMES?',
-      texto: `
-        Foi realizada uma análise criteriosa para selecionar os 12 times
-        que estarão disponíveis para o sorteio, considerando fatores como
-        geral (OVR), ataque, meio-campo, defesa, média geral, estilo de jogo
-        e equilíbrio competitivo entre todas as equipes.
+      O sorteio será realizado de forma imparcial e deverá ser
+      apresentado aos participantes para garantir a transparência
+      do processo.
+    `
+  },
 
-        O objetivo é evitar que uma equipe seja muito mais forte que outra,
-        proporcionando uma competição mais equilibrada.
-      `
-    },
+  {
+    numero: '09',
+    titulo: 'TIMES DISPONÍVEIS',
+    texto: `
+      A competição contará exclusivamente com 12 clubes brasileiros,
+      apresentados nesta página.
 
-    {
-      numero: '11',
-      titulo: 'EMPATE NO MATA-MATA',
-      texto: `
-        Diferente da fase de pontos corridos, as partidas do mata-mata
-        precisam obrigatoriamente ter um vencedor, pois apenas um dos
-        jogadores poderá avançar para a próxima fase.
+      Somente essas equipes estarão disponíveis para o sorteio
+      e participação no campeonato.
+    `
+  },
 
-        Como as partidas serão disputadas no modo Amistoso Online do
-        FIFA 26, que não possui disputa de pênaltis, caso uma partida
-        termine empatada, nenhum jogador será considerado vencedor.
+  {
+    numero: '10',
+    titulo: 'EQUILÍBRIO ENTRE AS EQUIPES',
+    texto: `
+      Os 12 clubes brasileiros foram selecionados considerando
+      características como avaliação geral (OVR), ataque,
+      meio-campo, defesa e estilo de jogo.
 
-        Nesse caso, os dois participantes deverão combinar uma nova
-        data e horário para realizar uma nova partida, que será disputada
-        até que um dos jogadores consiga a vitória.
+      O objetivo é proporcionar confrontos equilibrados,
+      evitando grandes diferenças de desempenho entre as equipes
+      e garantindo uma competição mais justa.
+    `
+  },
 
-        A nova partida deverá ser realizada dentro do prazo estabelecido
-        para a rodada. O resultado válido para a classificação será o da
-        partida em que houver um vencedor.
-      `
-    },
+  {
+    numero: '11',
+    titulo: 'EMPATE NO MATA-MATA',
+    texto: `
+      Diferente da fase de pontos corridos, as partidas do mata-mata
+      precisam obrigatoriamente ter um vencedor, pois apenas um dos
+      jogadores poderá avançar para a próxima fase.
 
-    {
-      numero: '12',
-      titulo: 'ACESSO À PLATAFORMA',
-      texto: `
-        O participante poderá acompanhar a classificação, partidas,
-        jogadores, notícias e demais informações do campeonato através
-        do endereço oficial da plataforma.
-      `
-    },
+      Como as partidas serão disputadas no modo Amistoso Online
+      do eFootball, caso uma partida termine empatada e não haja
+      possibilidade de disputa de pênaltis, nenhum jogador será
+      considerado vencedor.
 
-    {
-      numero: '13',
-      titulo: 'CRITÉRIOS DE DESEMPATE NOS PONTOS CORRIDOS',
-      texto: `
-        Se dois ou mais jogadores terminarem o campeonato com o mesmo
-        número de pontos, a ordem na tabela será definida pelos seguintes
-        critérios, em ordem:
+      Nesse caso, os dois participantes deverão combinar uma nova
+      data e horário para realizar uma nova partida, que será disputada
+      até que um dos jogadores consiga a vitória.
 
-        01 • Maior número de vitórias
-        02 • Maior saldo de gols (gols marcados menos gols sofridos)
-        03 • Maior número de gols marcados
-        04 • Confronto direto
-      `
-    }
+      A nova partida deverá ser realizada dentro do prazo estabelecido
+      para a rodada. O resultado válido para a classificação será o da
+      partida em que houver um vencedor.
+    `
+  },
 
-  ];
+  {
+    numero: '12',
+    titulo: 'ACESSO À PLATAFORMA',
+    texto: `
+      O participante poderá acompanhar a classificação, partidas,
+      jogadores, notícias e demais informações do campeonato através
+      do endereço oficial da plataforma.
+    `
+  },
+
+  {
+    numero: '13',
+    titulo: 'CRITÉRIOS DE DESEMPATE NOS PONTOS CORRIDOS',
+    texto: `
+      Se dois ou mais jogadores terminarem o campeonato com o mesmo
+      número de pontos, a ordem na tabela será definida pelos seguintes
+      critérios, em ordem:
+
+      01 • Maior número de vitórias
+      02 • Maior saldo de gols (gols marcados menos gols sofridos)
+      03 • Maior número de gols marcados
+      04 • Confronto direto
+    `
+  }
+
+];
 
 
   /* =========================================

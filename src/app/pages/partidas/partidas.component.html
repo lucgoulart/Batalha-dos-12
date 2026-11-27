@@ -15,7 +15,7 @@
       <div>
 
         <span class="header-label">
-          F12 • FIFA 26 LEAGUE
+          EFOOTBALL • 26 LEAGUE
         </span>
 
         <h1>
@@ -62,7 +62,7 @@
 
       <p>
         Cada jogador enfrenta todos os outros
-        uma vez. Ao final das 11 rodadas,
+        em partidas de turno e returno. Ao final das 22 rodadas,
         os oito melhores avançam para o mata-mata.
       </p>
 
@@ -156,49 +156,45 @@
       </div>
 
 
-      <div class="round-selector">
+ <div class="round-selector">
 
-        <!-- ANTERIOR -->
+  <!-- ANTERIOR -->
+  <button
+    type="button"
+    class="round-arrow"
+    (click)="rodadaAnterior()"
+    aria-label="Rodada anterior"
+  >
+    ←
+  </button>
 
-        <button
-          type="button"
-          (click)="rodadaAnterior()"
-        >
-          ←
-        </button>
+  <!-- LISTA DE RODADAS -->
+  <div class="round-list">
 
+    <button
+      type="button"
+      class="round-button"
+      *ngFor="let rodada of rodadas"
+      [class.active]="rodada === rodadaSelecionada"
+      (click)="selecionarRodada(rodada)"
+    >
+      RODADA
+      {{ rodada.toString().padStart(2, '0') }}
+    </button>
 
-        <!-- LISTA DE RODADAS -->
+  </div>
 
-        <div class="round-list">
+  <!-- PRÓXIMA -->
+  <button
+    type="button"
+    class="round-arrow"
+    (click)="proximaRodada()"
+    aria-label="Próxima rodada"
+  >
+    →
+  </button>
 
-          <button
-            type="button"
-            *ngFor="let rodada of rodadas"
-            [class.active]="
-              rodada === rodadaSelecionada
-            "
-            (click)="selecionarRodada(rodada)"
-          >
-
-            RODADA
-            {{ rodada.toString().padStart(2, '0') }}
-
-          </button>
-
-        </div>
-
-
-        <!-- PRÓXIMA -->
-
-        <button
-          type="button"
-          (click)="proximaRodada()"
-        >
-          →
-        </button>
-
-      </div>
+</div>
 
     </section>
 

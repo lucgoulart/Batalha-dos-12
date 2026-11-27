@@ -45,79 +45,92 @@ export class CampeonatoService {
   // =========================================================
   // PARTIDAS
   // =========================================================
+gerarPartidasPontosCorridos(
+  jogadores: Jogador[]
+): Partida[] {
 
-  gerarPartidasPontosCorridos(
-    jogadores: Jogador[]
-  ): Partida[] {
+  const partidasTurno: Partida[] = [];
 
-    const partidas: Partida[] = [];
+  const lista = [...jogadores];
 
-    const lista = [...jogadores];
+  const totalJogadores = lista.length;
 
-    const totalJogadores = lista.length;
+  if (totalJogadores < 2) {
+    return [];
+  }
 
+  if (totalJogadores % 2 !== 0) {
+    console.error(
+      'O número de jogadores precisa ser par.'
+    );
+    return [];
+  }
 
-    if (totalJogadores < 2) {
+  const quantidadeRodadas = totalJogadores - 1;
+  const partidasPorRodada = totalJogadores / 2;
 
-      return [];
+  let numeroPartida = 1;
 
-    }
+  const jogadoresRotacao = lista.slice(0, -1);
+  const jogadorFixo = lista[lista.length - 1];
 
+  // =========================================
+  // TURNO
+  // =========================================
 
-    if (totalJogadores % 2 !== 0) {
+  for (
+    let rodada = 1;
+    rodada <= quantidadeRodadas;
+    rodada++
+  ) {
 
-      console.error(
-        'O número de jogadores precisa ser par.'
-      );
+    const adversarioFixo =
+      jogadoresRotacao[
+        (rodada - 1) % jogadoresRotacao.length
+      ];
 
-      return [];
+    partidasTurno.push({
 
-    }
+      id: `partida-${numeroPartida++}`,
 
+      rodada,
 
-    const quantidadeRodadas =
-      totalJogadores - 1;
+      jogadorCasaId: jogadorFixo.id,
 
+      jogadorForaId: adversarioFixo.id,
 
-    const partidasPorRodada =
-      totalJogadores / 2;
+      fase: 'PONTOS_CORRIDOS',
 
+      status: 'AGUARDANDO_DATA'
 
-    let numeroPartida = 1;
-
-
-    const jogadoresRotacao =
-      lista.slice(0, -1);
-
-
-    const jogadorFixo =
-      lista[lista.length - 1];
-
+    });
 
     for (
-      let rodada = 1;
-      rodada <= quantidadeRodadas;
-      rodada++
+      let i = 1;
+      i < partidasPorRodada;
+      i++
     ) {
 
-      const adversarioFixo =
+      const jogadorCasa =
         jogadoresRotacao[
-          (rodada - 1) %
+          (rodada - 1 + i) % jogadoresRotacao.length
+        ];
+
+      const jogadorFora =
+        jogadoresRotacao[
+          (rodada - 1 - i + jogadoresRotacao.length) %
           jogadoresRotacao.length
         ];
 
+      partidasTurno.push({
 
-      partidas.push({
-
-        id: `partida-${numeroPartida}`,
+        id: `partida-${numeroPartida++}`,
 
         rodada,
 
-        jogadorCasaId:
-          jogadorFixo.id,
+        jogadorCasaId: jogadorCasa.id,
 
-        jogadorForaId:
-          adversarioFixo.id,
+        jogadorForaId: jogadorFora.id,
 
         fase: 'PONTOS_CORRIDOS',
 
@@ -125,61 +138,38 @@ export class CampeonatoService {
 
       });
 
-
-      numeroPartida++;
-
-
-      for (
-        let i = 1;
-        i < partidasPorRodada;
-        i++
-      ) {
-
-        const jogadorCasa =
-          jogadoresRotacao[
-            (rodada - 1 + i) %
-            jogadoresRotacao.length
-          ];
-
-
-        const jogadorFora =
-          jogadoresRotacao[
-            (rodada - 1 - i +
-              jogadoresRotacao.length) %
-            jogadoresRotacao.length
-          ];
-
-
-        partidas.push({
-
-          id: `partida-${numeroPartida}`,
-
-          rodada,
-
-          jogadorCasaId:
-            jogadorCasa.id,
-
-          jogadorForaId:
-            jogadorFora.id,
-
-          fase: 'PONTOS_CORRIDOS',
-
-          status: 'AGUARDANDO_DATA'
-
-        });
-
-
-        numeroPartida++;
-
-      }
-
     }
-
-
-    return partidas;
 
   }
 
+  // =========================================
+  // RETURNO
+  // Inverte os mandos de campo
+  // =========================================
+
+  const partidasReturno: Partida[] =
+    partidasTurno.map(partida => ({
+
+      id: `partida-${numeroPartida++}`,
+
+      rodada: partida.rodada + quantidadeRodadas,
+
+      jogadorCasaId: partida.jogadorForaId,
+
+      jogadorForaId: partida.jogadorCasaId,
+
+      fase: 'PONTOS_CORRIDOS',
+
+      status: 'AGUARDANDO_DATA'
+
+    }));
+
+  return [
+    ...partidasTurno,
+    ...partidasReturno
+  ];
+
+}
 
   obterPartidas(): Partida[] {
 
@@ -578,7 +568,7 @@ export class CampeonatoService {
   }
 
 
-  // =========================================================
+   // =========================================================
   // QUARTAS DE FINAL
   // =========================================================
 
@@ -586,65 +576,53 @@ export class CampeonatoService {
     classificacao: Jogador[]
   ): Partida[] {
 
-    if (
-      classificacao.length < 8
-    ) {
+    // Só libera o mata-mata após as 132 partidas.
+    if (!this.pontosCorridosConcluidos()) {
+
+      console.warn(
+        'O mata-mata só poderá começar após a conclusão das 22 rodadas.'
+      );
 
       return [];
 
     }
 
+    if (classificacao.length < 8) {
+      return [];
+    }
 
     const confrontos = [
-
       [0, 7],
-
       [1, 6],
-
       [2, 5],
-
       [3, 4]
-
     ];
 
+    return confrontos.map((confronto, index) => {
 
-    return confrontos.map(
-      (confronto, index) => {
+      const jogadorCasa =
+        classificacao[confronto[0]];
 
-        const jogadorCasa =
-          classificacao[
-            confronto[0]
-          ];
+      const jogadorFora =
+        classificacao[confronto[1]];
 
+      return {
 
-        const jogadorFora =
-          classificacao[
-            confronto[1]
-          ];
+        id: `quartas-${index + 1}`,
 
+        rodada: 23,
 
-        return {
+        jogadorCasaId: jogadorCasa.id,
 
-          id:
-            `quartas-${index + 1}`,
+        jogadorForaId: jogadorFora.id,
 
-          rodada: 12,
+        fase: 'QUARTAS',
 
-          jogadorCasaId:
-            jogadorCasa.id,
+        status: 'AGUARDANDO_DATA'
 
-          jogadorForaId:
-            jogadorFora.id,
+      };
 
-          fase: 'QUARTAS',
-
-          status:
-            'AGUARDANDO_DATA'
-
-        };
-
-      }
-    );
+    });
 
   }
 
@@ -657,14 +635,9 @@ export class CampeonatoService {
     quartas: Partida[]
   ): Partida[] {
 
-    if (
-      quartas.length !== 4
-    ) {
-
+    if (quartas.length !== 4) {
       return [];
-
     }
-
 
     return [
 
@@ -672,7 +645,7 @@ export class CampeonatoService {
 
         id: 'semifinal-1',
 
-        rodada: 13,
+        rodada: 24,
 
         jogadorCasaId:
           quartas[0].vencedorId || '',
@@ -682,17 +655,15 @@ export class CampeonatoService {
 
         fase: 'SEMIFINAL',
 
-        status:
-          'AGUARDANDO_DATA'
+        status: 'AGUARDANDO_DATA'
 
       },
-
 
       {
 
         id: 'semifinal-2',
 
-        rodada: 13,
+        rodada: 24,
 
         jogadorCasaId:
           quartas[1].vencedorId || '',
@@ -702,8 +673,7 @@ export class CampeonatoService {
 
         fase: 'SEMIFINAL',
 
-        status:
-          'AGUARDANDO_DATA'
+        status: 'AGUARDANDO_DATA'
 
       }
 
@@ -720,20 +690,15 @@ export class CampeonatoService {
     semifinais: Partida[]
   ): Partida | null {
 
-    if (
-      semifinais.length !== 2
-    ) {
-
+    if (semifinais.length !== 2) {
       return null;
-
     }
-
 
     return {
 
       id: 'final',
 
-      rodada: 14,
+      rodada: 25,
 
       jogadorCasaId:
         semifinais[0].vencedorId || '',
@@ -743,10 +708,29 @@ export class CampeonatoService {
 
       fase: 'FINAL',
 
-      status:
-        'AGUARDANDO_DATA'
+      status: 'AGUARDANDO_DATA'
 
     };
+
+  }
+
+
+  // =========================================================
+  // VERIFICAÇÃO DO TÉRMINO DOS PONTOS CORRIDOS
+  // =========================================================
+
+  private pontosCorridosConcluidos(): boolean {
+
+    const partidas = this.partidas.filter(
+      partida => partida.fase === 'PONTOS_CORRIDOS'
+    );
+
+    return (
+      partidas.length === 132 &&
+      partidas.every(
+        partida => partida.status === 'FINALIZADA'
+      )
+    );
 
   }
 

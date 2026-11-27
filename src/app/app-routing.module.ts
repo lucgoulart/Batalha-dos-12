@@ -12,6 +12,8 @@ import { ResultadosAdminComponent } from './pages/admin/resultados-admin/resulta
 import { NoticiasAdminComponent } from './pages/admin/noticias-admin/noticias-admin.component';
 import { PartidasAdminComponent } from './pages/admin/partidas-admin/partidas-admin.component';
 import { AdminGuard} from './guards/admin.guard';
+import { MataMataComponent } from './pages/mata-mata/mata-mata.component';
+import { MataMataGuard } from './guards/mata-mata.guard';
 
 const routes: Routes = [
   {
@@ -23,6 +25,12 @@ const routes: Routes = [
     path: 'classificacao-geral',
     component: ClassificacaoGeralComponent,
   },
+
+{
+  path: 'mata-mata',
+  component: MataMataComponent,
+  canActivate: [MataMataGuard]
+},
 
   {
     path: 'partidas',
